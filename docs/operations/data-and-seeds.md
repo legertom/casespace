@@ -1,7 +1,7 @@
 ---
 title: Data and seeds
 audience: engineering
-updated: 2026-10-02
+updated: 2026-11-30
 code:
   - scripts/seed.ts
   - scripts/demo-data.ts
@@ -47,8 +47,11 @@ it — see [people, roster, and ELT](../concepts/people-and-elt.md).
 
 Drizzle. `pnpm db:generate` writes a migration from schema changes;
 `pnpm db:migrate` applies it. The production build runs `drizzle-kit migrate`
-before `next build`, so **deploys migrate themselves** — you rarely run
-migrate against production by hand.
+before `next build`, so **production deploys migrate themselves**, and you
+rarely run migrate against production by hand. Preview builds skip it,
+because they share the production database. A migration reaches production
+when its PR merges, not when its branch is pushed. See
+[deploying](deploy.md#rules-that-surprise-people).
 
 **An empty database is the exception.** `pnpm db:migrate` runs every pending
 migration in one transaction, and the full chain can't share one: 0013 adds

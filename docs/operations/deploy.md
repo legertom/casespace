@@ -1,17 +1,21 @@
 ---
 title: Deploying
 audience: engineering
-updated: 2026-10-02
+updated: 2026-11-30
 code:
   - vercel.json
   - package.json
   - drizzle.config.ts
+  - scripts/build-migrate.ts
+  - src/lib/build-migrations.ts
 ---
 
 # Deploying
 
-Vercel. The build is `drizzle-kit migrate && next build`, so **deploys
-migrate themselves**.
+Vercel. The build is `tsx scripts/build-migrate.ts && next build`. The
+first step runs `drizzle-kit migrate` on production builds only, so
+**production deploys migrate themselves and preview deploys don't**. The
+build log says which one happened before `next build` starts.
 
 ## First-time setup
 
@@ -87,7 +91,9 @@ genuinely wins, and this is the safe way to apply a migration locally:
 DATABASE_URL=postgresql://localhost:5432/casespace pnpm db:migrate
 ```
 
-Never run `pnpm db:migrate` bare on that machine.
+Never run `pnpm db:migrate` bare on that machine. A local `pnpm build`
+migrates too, because only Vercel previews skip, so the same caution applies
+to it.
 
 ### Rolling back a role change
 
@@ -98,6 +104,33 @@ role, which fails every permission check — so they degrade to **read-only**,
 not to elevated access. To close the app back up without a deploy, use the
 `open_to_employees` switch in
 [authentication](../integrations/auth.md#the-kill-switch).
+
+## Rules that surprise people
+
+**Preview builds don't migrate, so a schema change can break its own
+preview.** The Neon integration has preview branching off, which means every
+preview deployment uses the production `DATABASE_URL`. When every build
+migrated, pushing a branch was enough to change the production database:
+on 2026-11-20 a PR's preview build applied its migration to production while
+the PR was still open. So only production builds migrate now (the rule is in
+`src/lib/build-migrations.ts`). The price: a preview of a PR that adds or
+changes columns runs the new code against the old schema and can error until
+it merges. That's expected, not a bug in the PR. Turning on Neon preview
+branching (a database branch for each preview) would fix both problems, but
+the option looked unavailable on the Free plan.
+
+**A Vercel build that can't tell production from a preview fails.** It reads
+`VERCEL_ENV`, which Vercel exposes only while "Automatically expose System
+Environment Variables" is on in the project settings. Without it the build
+stops at the migration step with that message instead of guessing. Guessing
+"skip" would let production deploy new code onto an un-migrated database
+without a word, and guessing "migrate" would let previews migrate production
+again. While the build is failed, the deployment that's already live keeps
+serving.
+
+**`pnpm db:migrate` still migrates wherever it's pointed.** The rule only
+covers the build. Applying a migration by hand works as it always has, with
+the same care about [what local points at](#because-local-points-at-production).
 
 ## Related
 
