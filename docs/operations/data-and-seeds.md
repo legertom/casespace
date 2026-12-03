@@ -1,7 +1,7 @@
 ---
 title: Data and seeds
 audience: engineering
-updated: 2026-11-30
+updated: 2026-12-02
 code:
   - scripts/seed.ts
   - scripts/demo-data.ts
@@ -55,7 +55,8 @@ when its PR merges, not when its branch is pushed. See
 
 **An empty database is the exception.** `pnpm db:migrate` runs every pending
 migration in one transaction, and the full chain can't share one: 0013 adds
-the `employee` role and 0016 uses it. Build a database from nothing with
+the `employee` role and 0016 uses it, and 0023 adds the `roi_scored`
+notification kind and 0025 uses it. Build a database from nothing with
 `pnpm db:migrate:steps`, which applies one migration per transaction and
 leaves drizzle's records as `db:migrate` expects them. See
 [backup and restore](backup.md#rules-that-surprise-people).
