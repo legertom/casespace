@@ -419,6 +419,12 @@ export function roiGaps(uc: RoiFields): string[] {
  * move the program's numbers or its credit. Status has its own table
  * (status_changes); everything else on the worksheet changes silently,
  * deliberately: a trail drowning in text edits is a trail nobody reads.
+ *
+ * `roi` is the actual ROI measurement, as one line (actualRoiLine in
+ * lib/roi-scored): a row when the numbers the 15 is confirmed against
+ * arrive, change, or are removed — not one per ROI field, and never for the
+ * prose around them. Until 2026-12-02 scoring a record left no trace in its
+ * Activity at all. Appended last: array order is the Postgres enum order.
  */
 export const AUDITED_FIELDS = [
   "in_program",
@@ -429,6 +435,7 @@ export const AUDITED_FIELDS = [
   "gate_tool",
   "gate_adoption",
   "gate_owner",
+  "roi",
 ] as const;
 export type AuditedField = (typeof AUDITED_FIELDS)[number];
 

@@ -162,6 +162,20 @@
       "when": 1795212664404,
       "tag": "0022_chloe_hunter_name",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796263908898,
+      "tag": "0023_roi_scored",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796263914602,
+      "tag": "0024_ring_ready_backlog",
+      "breakpoints": true
     }
   ]
 }

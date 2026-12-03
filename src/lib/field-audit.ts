@@ -4,9 +4,9 @@
  * written by the service in the same transaction as the change; see
  * AUDITED_FIELDS in domain.ts for what is and isn't recorded.
  *
- * Values arrive as display strings (names, "true"/"false"), never ids: the
- * trail has to stay readable after roster and directory changes. Null means
- * "none".
+ * Values arrive as display strings (names, "true"/"false", the ROI
+ * measurement as one line), never ids: the trail has to stay readable after
+ * roster and directory changes. Null means "none".
  */
 import type { AuditedField } from "./domain";
 
@@ -41,6 +41,12 @@ export function describeFieldChange(
       if (toValue === null)
         return `ELT allocation cleared (was ${fromValue}'s)`;
       return `ELT share: ${fromValue} → ${toValue}`;
+    case "roi":
+      // The values are whole lines ("20% in year one · payback …"), so a
+      // change reads new-then-old rather than as an arrow between two lines.
+      if (fromValue === null) return `ROI scored: ${toValue}`;
+      if (toValue === null) return `ROI measurement removed (was ${fromValue})`;
+      return `ROI re-scored: ${toValue} (was ${fromValue})`;
     default:
       return `${toValue === "true" ? "Gate met" : "Gate unmet"}: ${GATE_NAMES[field]}`;
   }

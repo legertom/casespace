@@ -16,9 +16,11 @@ import {
 } from "@/db/schema";
 import { newUseCaseNotifications } from "@/lib/new-use-case-notifications";
 import {
-  readyToConfirmBell,
-  type ReadinessFields,
-} from "@/lib/ready-to-confirm";
+  actualRoiLine,
+  ROI_BELL_KINDS,
+  roiBell,
+  type ScoredFields,
+} from "@/lib/roi-scored";
 import {
   canSetStatus,
   suggestEltOrg,
@@ -152,11 +154,12 @@ async function suggestedEltOrgId(
 }
 
 /**
- * What readiness to confirm reads: status, membership, and the ROI
- * checklist. Every write that can move one of them reads them back through
- * this and hands both sides to syncReadyBell.
+ * What the two ROI bells read: status, membership, the ROI checklist (ready
+ * to confirm), and the numbers the actual ROI is computed from (scored).
+ * Every write that can move one of them reads them back through this and
+ * hands both sides to syncRoiBells.
  */
-const READINESS_COLUMNS = {
+const ROI_BELL_COLUMNS = {
   status: useCases.status,
   inProgram: useCases.inProgram,
   successCriterion: useCases.successCriterion,
@@ -168,52 +171,62 @@ const READINESS_COLUMNS = {
   netImpactStatement: useCases.netImpactStatement,
   isPositive: useCases.isPositive,
   roiStatus: useCases.roiStatus,
+  valueType: useCases.valueType,
+  baselineUnit: useCases.baselineUnit,
+  baselinePeriod: useCases.baselinePeriod,
+  buildHours: useCases.buildHours,
+  maintenanceHoursPerYear: useCases.maintenanceHoursPerYear,
 };
 
 /**
- * Ring or settle the ready-to-confirm bell after a write that may have moved
- * a record into or out of ready — the rule is readyToConfirmBell's. Runs in
- * the write's transaction so the bell and the change land together. Admins
- * come from the table, as for a new record: an admin previewing as someone
- * else is still an admin.
+ * Ring or settle the admins' ROI bells after a write that may have scored a
+ * record, changed its numbers, or moved it into or out of ready — the rule
+ * is roiBell's, for both kinds at once. Runs in the write's transaction so
+ * the bell and the change land together. Admins come from the table, as for
+ * a new record: an admin previewing as someone else is still an admin.
  */
-async function syncReadyBell(
+async function syncRoiBells(
   tx: DbTx,
   useCaseId: string,
   actorId: string,
-  before: ReadinessFields,
-  after: ReadinessFields,
+  before: ScoredFields,
+  after: ScoredFields,
 ): Promise<void> {
   const admins = await tx
     .select({ id: users.id })
     .from(users)
     .where(eq(users.role, "admin"));
-  const plan = readyToConfirmBell({
+  const plan = roiBell({
     before,
     after,
     actorId,
     adminUserIds: admins.map((a) => a.id),
   });
   if (!plan) return;
-  const thisRecord = and(
-    eq(notifications.useCaseId, useCaseId),
-    eq(notifications.kind, "ready_to_confirm"),
-  );
+  const thisRecord = eq(notifications.useCaseId, useCaseId);
   if (plan.kind === "settle") {
     await tx
       .update(notifications)
       .set({ readAt: new Date() })
-      .where(and(thisRecord, isNull(notifications.readAt)));
+      .where(
+        and(
+          thisRecord,
+          inArray(notifications.kind, [...plan.notifications]),
+          isNull(notifications.readAt),
+        ),
+      );
     return;
   }
-  // Replace, not add: one ready row per admin per record, however many times
-  // it comes back.
-  await tx.delete(notifications).where(thisRecord);
+  // Replace, not add: one ROI row per admin per record, across both kinds
+  // and however many times it rings.
+  await tx
+    .delete(notifications)
+    .where(and(thisRecord, inArray(notifications.kind, [...ROI_BELL_KINDS])));
   if (plan.recipients.length > 0) {
     await tx.insert(notifications).values(
       plan.recipients.map((userId) => ({
         userId,
-        kind: "ready_to_confirm" as const,
+        kind: plan.notification,
         useCaseId,
         actorId,
       })),
@@ -490,7 +503,7 @@ export async function updateUseCase(
       // Read-and-lock before the write: two saves racing to finish the ROI
       // checklist must not both see "not ready" and both ring the bell.
       const [before] = await tx
-        .select(READINESS_COLUMNS)
+        .select(ROI_BELL_COLUMNS)
         .from(useCases)
         .where(eq(useCases.id, id))
         .for("update");
@@ -498,9 +511,23 @@ export async function updateUseCase(
         .update(useCases)
         .set(patch)
         .where(eq(useCases.id, id))
-        .returning(READINESS_COLUMNS);
+        .returning(ROI_BELL_COLUMNS);
       if (before && after) {
-        await syncReadyBell(tx, id, actor.id, before, after);
+        await syncRoiBells(tx, id, actor.id, before, after);
+        // The measurement arriving, changing, or going away is part of the
+        // record's story at any status — written from the locked before and
+        // the saved after, so the trail cannot disagree with the row.
+        const was = actualRoiLine(before);
+        const now = actualRoiLine(after);
+        if (was !== now) {
+          await tx.insert(fieldChanges).values({
+            useCaseId: id,
+            field: "roi",
+            fromValue: was,
+            toValue: now,
+            changedById: actor.id,
+          });
+        }
       }
     }
 
@@ -608,7 +635,7 @@ export async function setStatus(
       .update(useCases)
       .set(patch)
       .where(and(eq(useCases.id, id), eq(useCases.status, from)))
-      .returning(READINESS_COLUMNS);
+      .returning(ROI_BELL_COLUMNS);
     if (!moved) {
       throw new ValidationError(
         "This record's status changed while you were looking at it — reload the page and try again.",
@@ -616,7 +643,7 @@ export async function setStatus(
     }
     // A move changes status and perhaps membership; the ROI checklist is the
     // same on both sides of it.
-    await syncReadyBell(
+    await syncRoiBells(
       tx,
       id,
       actor.id,
@@ -666,9 +693,9 @@ export async function rejectAtQualifiedGate(
       .update(useCases)
       .set({ status: "launched", rejectionReason: reason, qualifiedAt: null })
       .where(eq(useCases.id, id))
-      .returning(READINESS_COLUMNS);
+      .returning(ROI_BELL_COLUMNS);
     if (after) {
-      await syncReadyBell(tx, id, actor.id, { ...after, status: from }, after);
+      await syncRoiBells(tx, id, actor.id, { ...after, status: from }, after);
     }
     await tx.insert(statusChanges).values({
       useCaseId: id,
@@ -712,9 +739,9 @@ export async function setProgramMembership(
       .update(useCases)
       .set({ inProgram })
       .where(eq(useCases.id, id))
-      .returning(READINESS_COLUMNS);
+      .returning(ROI_BELL_COLUMNS);
     if (after) {
-      await syncReadyBell(
+      await syncRoiBells(
         tx,
         id,
         actor.id,

@@ -19,6 +19,10 @@
  * cannot disagree with the record. Only the bell needs to know when it
  * *changed*, and readyToConfirmBell answers that from the record before and
  * after a write.
+ *
+ * Ready is the late signal. The service does not call readyToConfirmBell
+ * directly: roiBell (lib/roi-scored) does, and weighs it against the earlier
+ * "scored" bell so one write never rings twice.
  */
 import { roiGaps, type RoiFields, type UcStatus } from "./domain";
 
@@ -65,10 +69,25 @@ export function readyToConfirmBell(input: ReadyBellInput): ReadyBellPlan {
   const is = isReadyToConfirm(input.after);
   if (was === is) return null;
   if (!is) return { kind: "settle" };
+  return {
+    kind: "ring",
+    recipients: adminsToTell(input.actorId, input.adminUserIds),
+  };
+}
+
+/**
+ * Who an admin bell goes to: every admin except whoever made the write.
+ * Unlinked ids are dropped and nobody is listed twice. Shared with the
+ * ROI-scored bell (lib/roi-scored) so the two cannot disagree about it.
+ */
+export function adminsToTell(
+  actorId: string,
+  adminUserIds: readonly (string | null | undefined)[],
+): string[] {
   const seen = new Set<string>();
-  for (const id of input.adminUserIds) {
-    if (!id || id === input.actorId) continue;
+  for (const id of adminUserIds) {
+    if (!id || id === actorId) continue;
     seen.add(id);
   }
-  return { kind: "ring", recipients: [...seen] };
+  return [...seen];
 }

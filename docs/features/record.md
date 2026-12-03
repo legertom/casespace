@@ -4,7 +4,7 @@ surface:
   - /use-cases/[id]
   - /use-cases/[id]/edit
 audience: everyone
-updated: 2026-10-30
+updated: 2026-12-02
 code:
   - src/app/(app)/use-cases/[id]/page.tsx
   - src/app/(app)/use-cases/[id]/edit/page.tsx
@@ -28,6 +28,8 @@ code:
   - src/components/use-case-form.tsx
   - src/components/status-badge.tsx
   - src/lib/ready-to-confirm.ts
+  - src/lib/roi-scored.ts
+  - src/lib/field-audit.ts
 ---
 
 # The record page
@@ -70,8 +72,9 @@ whoever owns it.
 - **[Linked workflows](linked-workflows.md)**.
 - **Activity** — the record's story in one stream: every status change,
   every change to a field that moves the numbers or the credit (program
-  membership, owner, authors, ELT allocation, the four documented gates),
-  and every [comment](comments.md), interleaved oldest-first, with the
+  membership, owner, authors, ELT allocation, the four documented gates,
+  and the actual ROI measurement), and every [comment](comments.md),
+  interleaved oldest-first, with the
   comment box at the bottom where the story ends. Status and field events
   stay compact one-liners; comments keep their cards and their threading.
   Ordinary worksheet edits are deliberately not logged — a trail drowning in
@@ -92,6 +95,24 @@ than assuming.
 
 ## Rules that surprise people
 
+**Scoring a record leaves a line in Activity; rewording it does not.** When
+the actual ROI arrives, changes, or is removed, Activity gets one line with
+the measurement as the page shows it — "*ROI scored: 20% in year one ·
+payback about 10 months · 96 hours saved a year*", or "*ROI re-scored: …
+(was …)*". It is one line for the measurement, not one per ROI field, and
+it is written only when that line would read differently: entering a
+baseline before there is an actual, or editing the net-impact sentence,
+adds nothing. Until 2026-12-02 scoring left no trace here at all, which is
+why nobody could say when a record's numbers went in. The same save
+[notifies the admins](notifications.md#who-hears-that-an-roi-was-scored)
+when the record is launched and in the program.
+
+**A record with an actual number opens on it.** Success & ROI unfolds the
+step that matches the record's stage, but once an actual after-value exists
+it opens *On the revisit date — actual ROI*, whatever the status or the
+revisit date say. At Launched the measurement used to sit folded shut
+under the expected-ROI step.
+
 **Ready to confirm shows to everyone, not just admins.** It is the next
 decision of Kate's, but it is read from the status and ROI checklist this
 page already shows everyone, so hiding it would hide nothing — and it tells
@@ -99,8 +120,16 @@ the people on the record that their part is done and the ball is in Kate's
 court. It is a statement of whose turn it is, not a prize. It appears
 exactly when *Review the ROI for confirmation* replaces *Score the ROI with
 the Coach* on a Qualified record, and a test holds the two together. On a
-ready record the ROI panel stops saying *Tell Kate: @mention her* — she
+ready record the ROI panel says only that it is waiting on Kate — she
 already has it on her bell and her dashboard.
+
+**The ROI panel asks for an @mention only where no bell rings.** A launched
+program record with an actual number says the admins are notified whenever
+the numbers go in or change, so there is no need to chase. It is worded as
+what happens rather than "Kate was told", because a record scored before
+2 December 2026 never rang. *Tell Kate: @mention her* is left for the
+records the scored bell does not cover: community records, and ones not yet
+launched.
 
 **Ready to confirm is not a precondition.** Kate can confirm a record
 without the badge — the checklist warns, never blocks. And a Qualified

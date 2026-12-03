@@ -132,6 +132,8 @@ function line(n: NotificationRow): string {
       return `${actor} logged ${n.useCaseTitle}`;
     case "ready_to_confirm":
       return `${actor} made ${n.useCaseTitle} ready for Confirmed Positive ROI`;
+    case "roi_scored":
+      return `${actor} scored the ROI on ${n.useCaseTitle}`;
     default:
       return `${actor} commented on ${n.useCaseTitle}`;
   }

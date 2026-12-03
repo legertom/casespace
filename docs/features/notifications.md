@@ -1,7 +1,7 @@
 ---
 title: Notifications
 audience: everyone
-updated: 2026-10-30
+updated: 2026-12-02
 code:
   - src/components/notifications/notification-bell.tsx
   - src/components/hover-menu.tsx
@@ -9,6 +9,7 @@ code:
   - src/lib/link-notifications.ts
   - src/lib/new-use-case-notifications.ts
   - src/lib/ready-to-confirm.ts
+  - src/lib/roi-scored.ts
   - src/server/use-case-service.ts
   - src/server/notification-queries.ts
   - src/server/actions-notifications.ts
@@ -27,6 +28,7 @@ A bell in the header. **In-app only** — Casespace sends no email.
 | `comment` | A new comment on a record you're part of |
 | `link` | Someone linked a record you're credited on to another |
 | `new_use_case` | Someone logged a **program** use case — **admins only** |
+| `roi_scored` | Someone put an **actual ROI number** on a launched program record, or changed it — **admins only** |
 | `ready_to_confirm` | A program record became **ready for Confirmed Positive ROI** — **admins only** |
 
 ## Who hears about a comment
@@ -71,6 +73,25 @@ is a record nobody can qualify.
 
 Nobody else is told. Everyone else meets new records on the casebook, which
 is open to all. An admin who logs a record is not told about their own.
+
+## Who hears that an ROI was scored
+
+**Every admin except whoever made the change**, when a program record at
+**Launched or Qualified** gets an actual after-value, or has one and the
+numbers behind it change: the baseline, the actual, the period or unit, the
+build hours, the maintenance hours, or the kind of value. The bell reads
+"*Jen scored the ROI on Offboarding Retro*" and opens the record at its
+Success & ROI section, with the actual figures unfolded.
+
+This is the early word. It does not wait for the
+[ROI checklist](../concepts/gates-and-roi.md) to be complete, and it does not
+need the record to be Qualified — leads score at Launched, and Kate confirms
+from there as often as not. It fires from any door that edits a record: the
+page, the full form, a Coach proposal card, REST, MCP.
+
+It also rings when a record that already carries a number is launched, or
+is brought into the program: that is the first moment the score is waiting
+on anyone.
 
 ## Who hears that a record is ready to confirm
 
@@ -129,6 +150,31 @@ again. The earlier notification is replaced rather than joined by a second,
 so each admin holds at most one ready notification per record. The rule is
 `readyToConfirmBell` in `src/lib/ready-to-confirm.ts`, and its tests walk
 through each case.
+
+**Scored and ready share one row.** An admin never holds two ROI
+notifications for the same record. The write that completes the checklist
+usually also puts the last number in, and it rings *ready* only, the more
+specific of the two. If a ready record's numbers are later revised, the row
+is replaced by a fresh, unread *scored* one. Until 2026-12-02 that revision
+rang nothing, because the record was "still ready", and a re-scored record
+could sit unannounced. Both kinds go quiet together once the record is
+confirmed, loses its number, drops back before Launched, or leaves the
+program.
+
+**Fixing the words rings nobody.** The scored bell watches the numbers the
+actual ROI is computed from. Editing the net-impact sentence, the method,
+the success criterion, or a checklist tick is not a new measurement. The
+ticks are what *ready to confirm* watches instead.
+
+**Records scored before 2 December 2026 never rang.** The bell fires on the
+write that puts a number in or changes it, so a record that already had its
+number that day is silent until the number next changes. The one record
+that was already *ready* got a one-time notification when this shipped
+(migration `0024`); scored-but-not-ready ones did not.
+
+**A record logged with its numbers already in rings only as a new record.**
+One bell per write: admins hear "*logged*", and find the score when they
+open it.
 
 **It goes to every admin, not to Kate by name.** Qualifying and confirming
 are admin decisions, and the bell follows the role rather than one account,
