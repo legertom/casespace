@@ -54,9 +54,9 @@ no longer waits for the record to be Qualified or for every box on the ROI
 checklist to be ticked, which is where scores used to sit unnoticed. The
 record's Activity now shows it too, with a line like *ROI scored: 20% in
 year one · payback about 10 months · 96 hours saved a year*, so anyone can
-see when a measurement arrived and how it changed. The one record that was
-already ready for Kate before notifications existed now has its
-notification as well.
+see when a measurement arrived and how it changed. Records that were
+already scored or ready before this shipped have each been sent to the
+admins once, so nothing is left waiting unseen.
 
 ### Accepting a Coach edit no longer clears your credits, tools, or links
 

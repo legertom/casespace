@@ -6,9 +6,10 @@
  * `pnpm db:migrate` (drizzle-kit) runs every pending migration inside a
  * single transaction. That is fine for a deploy, which has one or two
  * pending. It cannot build an empty database: 0013 adds the `employee` role
- * and 0016 uses it, and Postgres will not let a transaction use an enum value
- * that the same transaction added. Production never noticed because those two
- * shipped in separate deploys.
+ * and 0016 uses it (and likewise 0023 and 0025, for the `roi_scored`
+ * notification kind), and Postgres will not let a transaction use an enum
+ * value that the same transaction added. Production never noticed because
+ * each pair shipped in separate deploys.
  *
  * So this is the way to create the schema from nothing — a new environment,
  * or the first step of rebuilding from a backup (docs/operations/backup.md).

@@ -5,7 +5,7 @@ surface:
   - /api/backup
   - /api/backup/[name]
 audience: admin
-updated: 2026-10-02
+updated: 2026-12-02
 code:
   - src/app/(app)/backup/page.tsx
   - src/app/api/backup/route.ts
@@ -171,8 +171,9 @@ is not something to leave on a web page.
 **`pnpm db:migrate` cannot build an empty database.** drizzle-kit applies
 every pending migration in one transaction. Migration 0013 adds the `employee`
 role and 0016 uses it, and Postgres won't let a transaction use an enum value
-it has just added. Production never noticed, because those shipped in separate
-deploys. `pnpm db:migrate:steps` applies one migration per transaction and
+it has just added. Migrations 0023 and 0025 are a second such pair, for the
+`roi_scored` notification kind. Production never noticed, because each pair
+shipped in separate deploys. `pnpm db:migrate:steps` applies one migration per transaction and
 keeps drizzle's own records, so `pnpm db:migrate` and the deploy build carry
 on from where it stops.
 

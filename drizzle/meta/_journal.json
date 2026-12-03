@@ -176,6 +176,13 @@
       "when": 1796263914602,
       "tag": "0024_ring_ready_backlog",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796268125803,
+      "tag": "0025_ring_scored_backlog",
+      "breakpoints": true
     }
   ]
 }

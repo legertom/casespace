@@ -166,11 +166,15 @@ actual ROI is computed from. Editing the net-impact sentence, the method,
 the success criterion, or a checklist tick is not a new measurement. The
 ticks are what *ready to confirm* watches instead.
 
-**Records scored before 2 December 2026 never rang.** The bell fires on the
-write that puts a number in or changes it, so a record that already had its
-number that day is silent until the number next changes. The one record
-that was already *ready* got a one-time notification when this shipped
-(migration `0024`); scored-but-not-ready ones did not.
+**Records scored before the bell shipped were announced once, by
+migration.** The bell fires on the write that puts a number in or changes
+it, so a record that already had its number on 2 December 2026 never made
+that write and would have stayed silent until its numbers next changed. Two
+one-time migrations closed the gap: `0024` sent *ready to confirm* for the
+record that was already ready, and `0025` sent *scored* for the three that
+had numbers but were not ready. Those rows name whoever logged the record
+as the actor, because nothing recorded who entered the numbers back then.
+A record scored and confirmed before that date never rang at all.
 
 **A record logged with its numbers already in rings only as a new record.**
 One bell per write: admins hear "*logged*", and find the score when they
