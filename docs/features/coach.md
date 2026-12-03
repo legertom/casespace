@@ -4,7 +4,7 @@ surface:
   - /coach
   - /api/coach
 audience: everyone
-updated: 2026-10-30
+updated: 2026-12-02
 code:
   - src/app/(app)/coach/page.tsx
   - src/app/api/coach/route.ts
@@ -220,6 +220,21 @@ The system prompt also tells it not to propose to viewers at all, and to point
 them at the AI Lead for their team instead.
 
 ## Rules that surprise people
+
+**A proposed edit changes what its card lists, and nothing else.** That is
+the promise on the card, and until 2026-12-02 it was false. Every accepted
+edit also cleared the record's authors, tools, links, approaches and
+workflow steps — fields the card never showed. The edit was validated with
+the new-record schema made optional, and under Zod 4 a defaulted field is
+filled in even when optional, so an edit naming one ROI number arrived with
+five empty lists attached, and an empty list means "clear it". Edits now
+have their own schema with no defaults (`proposalChangesSchema`), and a
+test asserts that nothing appears in a parsed edit that was not put there.
+The Coach can still clear a list on purpose, and then the card says so in
+as many words — "*none — applying this clears the list*" — instead of
+showing a blank. Credit lost this way is in each record's Activity ("*Credit
+cleared (was …)*"); tools, links, approaches and steps were never logged,
+and come back only from a [backup](../operations/backup.md).
 
 **Text lands in the composer, not in a sent message.** Every "ask the Coach
 about this" path prefills the box and leaves the caret at the end. You add

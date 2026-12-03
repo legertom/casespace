@@ -188,10 +188,47 @@ export const proposalSchema = z.object({
 
 export type Proposal = z.infer<typeof proposalSchema>;
 
+/** A proposal's list field as declared above, minus its default. */
+function withoutDefault<T extends z.ZodType>(field: z.ZodDefault<T>): T {
+  const bare = field.unwrap();
+  return field.description ? bare.describe(field.description) : bare;
+}
+
+/**
+ * A proposed edit to an existing record: every proposal field optional, and
+ * an absent field *stays absent*.
+ *
+ * This is deliberately not `proposalSchema.partial()`. Zod 4 fills a
+ * `.default()` in even behind `.partial()`, so an edit that named only
+ * `postValue` parsed with `authors: []`, `aiTools: []`, `urls: []`,
+ * `approaches: []` and `currentSteps: []` attached — and an empty list in a
+ * patch means "clear it". Until 2026-12-02 every accepted Coach edit, and
+ * every MCP `update_use_case`, silently wiped the record's credit, tools,
+ * links, approaches and steps that way. A new record wants those defaults; an
+ * edit must not have them.
+ *
+ * Every door that edits by proposal parses with this one schema — the Coach's
+ * tool, the accept action, and MCP — and proposal.test.ts asserts that
+ * nothing appears in a parsed edit that was not put there, so the next
+ * `.default()` added above cannot repeat it.
+ */
+const { shape } = proposalSchema;
+export const proposalChangesSchema = proposalSchema
+  .extend({
+    authors: withoutDefault(shape.authors),
+    aiTools: withoutDefault(shape.aiTools),
+    urls: withoutDefault(shape.urls),
+    approaches: withoutDefault(shape.approaches),
+    currentSteps: withoutDefault(shape.currentSteps),
+  })
+  .partial();
+
+export type ProposalChanges = z.infer<typeof proposalChangesSchema>;
+
 export const updateProposalSchema = z.object({
   id: z.string().describe("The use case id"),
   reason: z.string().describe("One sentence on why this edit"),
-  changes: proposalSchema.partial(),
+  changes: proposalChangesSchema,
 });
 
 export type UpdateProposal = z.infer<typeof updateProposalSchema>;
@@ -200,9 +237,13 @@ export type UpdateProposal = z.infer<typeof updateProposalSchema>;
  * Map a partial proposal to a patch — only the provided keys change. Team
  * name resolution happens at the caller (needs the database). Status is
  * deliberately excluded: status moves through the logged transition flow.
+ *
+ * A list that is present and empty clears that list, which is why the edit
+ * must be parsed with proposalChangesSchema: nothing may be present here
+ * that the proposal did not name.
  */
 export function proposalPatchToUpdateInput(
-  c: Partial<Proposal>,
+  c: ProposalChanges,
 ): import("@/lib/use-case-input").UseCaseUpdateInput {
   const patch: import("@/lib/use-case-input").UseCaseUpdateInput = {};
   if (c.title) patch.title = c.title;

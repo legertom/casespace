@@ -2,7 +2,7 @@
 title: MCP server
 surface: /api/mcp
 audience: everyone
-updated: 2026-10-21
+updated: 2026-12-02
 code:
   - src/app/api/mcp/route.ts
   - src/lib/ai/proposal.ts
@@ -32,6 +32,14 @@ claude mcp add --transport http casespace https://<your-domain>/api/mcp --header
 | `get_progress` | The full scoreboard — counts, targets, in flight, pipeline, per-org and per-team splits, attention flags |
 
 ## Rules that surprise people
+
+**A list you leave out is left alone; an empty list clears it.**
+`update_use_case` changes only the fields you pass. To clear a record's
+`authors`, `aiTools`, `urls`, `approaches` or `currentSteps`, pass `[]` for
+it — and don't pass `[]` for one you mean to keep. Before 2026-12-02 this
+tool cleared all five on every call, whatever you passed: see
+[the Coach](../features/coach.md#rules-that-surprise-people), which shared
+the bug.
 
 **Status isn't settable from MCP.** `update_use_case` deliberately leaves it
 alone — status changes happen in the app so the history stays complete and
