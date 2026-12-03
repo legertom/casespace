@@ -18,7 +18,8 @@ export interface NotificationRow {
     | "mention"
     | "link"
     | "new_use_case"
-    | "ready_to_confirm";
+    | "ready_to_confirm"
+    | "roi_scored";
   useCaseId: string;
   commentId: string | null;
   actorName: string | null;

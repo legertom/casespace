@@ -1,7 +1,7 @@
 ---
 title: Taxonomy — departments, approaches, ratings, links, URLs
 audience: everyone
-updated: 2026-10-30
+updated: 2026-12-02
 code:
   - src/lib/domain.ts
   - src/db/schema.ts
@@ -93,9 +93,17 @@ that is a security rule rather than a formatting preference.
 ## Notification kinds
 
 `comment` · `reply` · `mention` · `link` · `new_use_case` ·
-`ready_to_confirm` — most specific wins among the comment kinds.
-`new_use_case` and `ready_to_confirm` go to admins only. See
+`ready_to_confirm` · `roi_scored` — most specific wins among the comment
+kinds, and `ready_to_confirm` outranks `roi_scored` for the same record.
+`new_use_case`, `ready_to_confirm` and `roi_scored` go to admins only. See
 [notifications](../features/notifications.md).
+
+## Audited fields
+
+`in_program` · `owner` · `authors` · `elt_org` · `gate_named` · `gate_tool` ·
+`gate_adoption` · `gate_owner` · `roi` — the record fields whose changes get
+a line in [Activity](../features/record.md). `roi` is the actual ROI
+measurement as a whole, not one entry per ROI field.
 
 ## Related
 

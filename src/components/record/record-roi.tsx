@@ -14,6 +14,7 @@ import {
   type RoiStep,
 } from "@/lib/roi";
 import { isReadyToConfirm } from "@/lib/ready-to-confirm";
+import { isScored } from "@/lib/roi-scored";
 import type { UseCaseDetail } from "@/server/use-case-queries";
 import { Empty } from "@/components/record/empty";
 import { InlineField } from "@/components/record/inline-field";
@@ -46,6 +47,7 @@ export function RecordRoi({
     status: uc.status,
     revisitOn: uc.revisitOn,
     today: etDateString(new Date()),
+    postValue: uc.postValue,
   });
   const expected = expectedRoi(uc);
   const actual = actualRoi(uc);
@@ -60,7 +62,8 @@ export function RecordRoi({
   };
 
   return (
-    <section>
+    // The "scored" bell lands here — see openNotificationAction.
+    <section id="roi" className="scroll-mt-6">
       <h2 className="font-serif text-2xl">Success &amp; ROI</h2>
       <p className="mt-1 max-w-prose text-sm text-ink-muted">
         Kate&rsquo;s method in three steps. Hours, never dollars.{" "}
@@ -435,6 +438,14 @@ export function RecordRoi({
               Ready to confirm &mdash; nothing left to do here. It&rsquo;s
               waiting on Kate, whose confirmation is what counts toward the
               15.
+            </p>
+          ) : isScored(uc) ? (
+            // Worded as what happens, not as what happened: a record scored
+            // before 2026-12-02 never rang, and this must stay true for it.
+            <p className="border-t border-hairline pt-3 text-xs text-ink-faint">
+              The program&rsquo;s admins are notified whenever these numbers
+              go in or change, so there is no need to chase. Kate&rsquo;s
+              confirmation is what counts toward the 15.
             </p>
           ) : (
             uc.postValue !== null && (

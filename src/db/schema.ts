@@ -105,6 +105,7 @@ export const notificationKindEnum = pgEnum("notification_kind", [
   "link",
   "new_use_case",
   "ready_to_confirm",
+  "roi_scored",
 ]);
 
 /** How one workflow relates to another — see LINK_KINDS in lib/domain. */
@@ -498,8 +499,9 @@ export const auditedFieldEnum = pgEnum("audited_field", AUDITED_FIELDS);
 
 /**
  * The audit trail for the fields that move the program's numbers or its
- * credit: program membership, owner, authors, ELT allocation, and the four
- * documented gates. Status has its own table above. Values are display
+ * credit: program membership, owner, authors, ELT allocation, the four
+ * documented gates, and the actual ROI measurement (as one line). Status has
+ * its own table above. Values are display
  * strings, not ids, so the trail stays readable after roster and directory
  * changes; null means "none". Written in the same transaction as the change.
  */
@@ -870,13 +872,14 @@ export const useCaseComments = pgTable(
  * Rows are written inline by the action that causes them.
  *
  * At most one of commentId / linkId is set, and it says what the row is
- * about: a comment on the record, or a link made to it. A "new_use_case" or
- * "ready_to_confirm" row has neither — the record itself is the whole news.
- * useCaseId is always the record the recipient lands on.
+ * about: a comment on the record, or a link made to it. A "new_use_case",
+ * "ready_to_confirm" or "roi_scored" row has neither — the record itself is
+ * the whole news. useCaseId is always the record the recipient lands on.
  *
- * "ready_to_confirm" keeps at most one row per admin per record: becoming
- * ready again replaces it, and leaving ready marks it read — see
- * readyToConfirmBell in lib/ready-to-confirm.
+ * "ready_to_confirm" and "roi_scored" share one row per admin per record:
+ * ringing either replaces whatever ROI row is there, and the record leaving
+ * that state marks it read — see roiBell in lib/roi-scored, which plans both
+ * from readyToConfirmBell in lib/ready-to-confirm and its own scored rule.
  */
 export const notifications = pgTable(
   "notifications",

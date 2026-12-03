@@ -293,6 +293,18 @@ describe("roiStepFor — which step opens first", () => {
     expect(roiStepFor({ status: "launched", revisitOn: "2026-12-01", today })).toBe(2);
   });
 
+  it("opens actual ROI wherever a measurement already exists", () => {
+    expect(
+      roiStepFor({ status: "launched", revisitOn: null, today, postValue: 2 }),
+    ).toBe(3);
+    expect(
+      roiStepFor({ status: "in_testing", revisitOn: "2026-12-01", today, postValue: 0 }),
+    ).toBe(3);
+    expect(
+      roiStepFor({ status: "launched", revisitOn: null, today, postValue: null }),
+    ).toBe(2);
+  });
+
   it("opens actual ROI for Kate's two stages", () => {
     expect(roiStepFor({ status: "qualified", revisitOn: null, today })).toBe(3);
     expect(roiStepFor({ status: "confirmed_positive_roi", revisitOn: null, today })).toBe(3);

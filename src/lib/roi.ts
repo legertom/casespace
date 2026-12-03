@@ -269,7 +269,11 @@ export function netImpactDraft(f: RoiFigures): string {
  *   1. Before you build — the plan (baseline, how you'll measure)
  *   2. At launch — expected ROI (build hours, expected after, revisit date)
  *   3. On the revisit date — actual ROI
- * All three are always shown; this says which one opens first.
+ * All three are always shown; this says which one opens first. A record
+ * that already has an actual number opens on it, whatever its status or
+ * dates say: the measurement is what a reader — or an admin arriving from
+ * the "scored" bell — came to see, and at Launched it used to sit folded
+ * shut under step 2.
  */
 export type RoiStep = 1 | 2 | 3;
 
@@ -285,8 +289,11 @@ export function roiStepFor(args: {
   revisitOn: string | null | undefined;
   /** YYYY-MM-DD. */
   today: string;
+  /** The actual after-value, when the caller has the record to hand. */
+  postValue?: number | null;
 }): RoiStep {
   const { status, revisitOn, today } = args;
+  if (args.postValue != null) return 3;
   if (status === "qualified" || status === "confirmed_positive_roi") return 3;
   if (revisitOn && revisitOn <= today) return 3;
   if (status === "in_testing" || status === "launched") return 2;

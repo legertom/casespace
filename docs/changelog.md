@@ -44,6 +44,20 @@ in-app report it came from.
 
 ## 2026-12-02
 
+### Admins hear when a record's ROI is scored, and it shows in Activity
+Requested by: Tom Leger
+
+When you put an actual ROI number on a launched use case, or change one,
+the program's admins now get a notification that takes them straight to
+the figures — no need to @mention Kate or wonder whether she saw it. It
+no longer waits for the record to be Qualified or for every box on the ROI
+checklist to be ticked, which is where scores used to sit unnoticed. The
+record's Activity now shows it too, with a line like *ROI scored: 20% in
+year one · payback about 10 months · 96 hours saved a year*, so anyone can
+see when a measurement arrived and how it changed. The one record that was
+already ready for Kate before notifications existed now has its
+notification as well.
+
 ### Accepting a Coach edit no longer clears your credits, tools, or links
 
 Applying an edit the Coach proposed used to empty the record's authors,

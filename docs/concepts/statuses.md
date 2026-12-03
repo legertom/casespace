@@ -1,7 +1,7 @@
 ---
 title: Statuses
 audience: everyone
-updated: 2026-10-30
+updated: 2026-12-02
 code:
   - src/lib/domain.ts
   - src/lib/ready-to-confirm.ts
@@ -75,6 +75,12 @@ when it gets there. Nothing is left for the record's people to do; the next
 move is Kate's. It is not a status — nothing stores it, it is read live from
 the record (`isReadyToConfirm()` in `src/lib/ready-to-confirm.ts`) — and it
 doesn't gate anything: Kate can still confirm a record without it.
+
+Ready is the late signal. The early one is
+[*scored*](../features/notifications.md#who-hears-that-an-roi-was-scored):
+admins are notified as soon as a launched program record has an actual ROI
+number, Qualified or not, checklist complete or not. It has no badge and is
+not a status either.
 
 ## Every change is logged
 

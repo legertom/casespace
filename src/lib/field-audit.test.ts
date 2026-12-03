@@ -42,6 +42,22 @@ describe("field-change sentences", () => {
     );
   });
 
+  it("reads the ROI measurement arriving, changing, and going away", () => {
+    const first = "20% in year one · payback about 10 months · 96 hours saved a year";
+    const second = "35% in year one · payback about 9 months · 108 hours saved a year";
+    expect(describeFieldChange("roi", null, first)).toBe(
+      `ROI scored: ${first}`,
+    );
+    // New, then old: both values are whole lines, so an arrow between them
+    // would be unreadable.
+    expect(describeFieldChange("roi", first, second)).toBe(
+      `ROI re-scored: ${second} (was ${first})`,
+    );
+    expect(describeFieldChange("roi", first, null)).toBe(
+      `ROI measurement removed (was ${first})`,
+    );
+  });
+
   it("has a sentence for every audited field", () => {
     for (const field of AUDITED_FIELDS) {
       expect(describeFieldChange(field, "a", "b")).toBeTruthy();

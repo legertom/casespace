@@ -1,7 +1,7 @@
 ---
 title: Gates and ROI evidence
 audience: everyone
-updated: 2026-10-21
+updated: 2026-12-02
 code:
   - src/lib/domain.ts
   - src/lib/roi.ts
@@ -119,6 +119,13 @@ number. Its tests are the workshop's own worked examples.
 
 ## Rules that surprise people
 
+- **Admins hear about a score before the checklist is complete.** The
+  checklist decides *ready to confirm*; it does not decide whether anyone is
+  told. An actual number on a launched program record
+  [notifies the admins](../features/notifications.md#who-hears-that-an-roi-was-scored)
+  the moment it goes in or changes, ticks or no ticks. The checklist turned
+  out to be a poor tripwire on its own: people enter their numbers and stop,
+  not realising "criterion met" and "measured" are separate ticks.
 - **Build hours are deliberately not on the ROI checklist.** A record with no
   estimate has no gap: `roiComplete()` and `roiGaps()` ignore `buildHours`,
   and no status change ever blocks on it. Putting it on the checklist would
