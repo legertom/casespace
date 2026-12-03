@@ -434,11 +434,23 @@ export function UpdateProposalCard({
   const isApplied = done || settled === UPDATED;
   const isDecided = decided || settled !== undefined;
 
+  // An empty list in an edit clears that list on the record. It has to say
+  // so: a blank line next to "authors" is not something a person can agree
+  // to, and their click is the only thing standing between it and the record.
   const changeList = Object.entries(changes)
     .filter(([, v]) => v !== undefined)
     .map(([k, v]) => ({
       field: k,
-      value: Array.isArray(v) ? v.join("; ") : String(v ?? "—"),
+      clears: Array.isArray(v) && v.length === 0,
+      value: Array.isArray(v)
+        ? v
+            .map((x) =>
+              typeof x === "object" && x !== null && "url" in x
+                ? String(x.url)
+                : String(x),
+            )
+            .join("; ")
+        : String(v ?? "—"),
     }));
 
   return (
@@ -451,7 +463,15 @@ export function UpdateProposalCard({
         {changeList.map((c) => (
           <div key={c.field} className="flex gap-2 text-sm">
             <dt className="w-40 shrink-0 text-ink-faint">{c.field}</dt>
-            <dd className="min-w-0 break-words">{c.value}</dd>
+            <dd className="min-w-0 break-words">
+              {c.clears ? (
+                <span className="text-accent">
+                  none — applying this clears the list
+                </span>
+              ) : (
+                c.value
+              )}
+            </dd>
           </div>
         ))}
       </dl>

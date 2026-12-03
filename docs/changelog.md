@@ -42,6 +42,17 @@ in-app report it came from.
 
 ---
 
+## 2026-12-02
+
+### Accepting a Coach edit no longer clears your credits, tools, or links
+
+Applying an edit the Coach proposed used to empty the record's authors,
+tools, links, approaches, and workflow steps, even when the edit was only
+about ROI. That is fixed: an edit now changes exactly what its card lists.
+If your record lost its credits this way, the names are still in its
+Activity as *Credit cleared (was …)* and can be added back from there. The
+same fix applies to updates made through the MCP server.
+
 ## 2026-10-30
 
 ### See which records are ready for Kate to confirm their ROI

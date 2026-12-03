@@ -11,6 +11,7 @@ import { getDb } from "@/db/client";
 import { pats, users } from "@/db/schema";
 import type { CurrentUser } from "@/lib/current-user";
 import {
+  proposalChangesSchema,
   proposalPatchToUpdateInput,
   proposalSchema,
   proposalToCreateInput,
@@ -77,7 +78,7 @@ const handler = createMcpHandler(
           "Update fields on an existing use case you created, own, or authored. Only the provided fields change. Status is not changed here — that happens in the app so the history stays complete.",
         inputSchema: z.object({
           id: z.string().describe("The use case id"),
-          changes: proposalSchema.partial(),
+          changes: proposalChangesSchema,
         }),
       },
       async ({ id, changes }, ctx) => {

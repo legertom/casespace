@@ -8,6 +8,7 @@ import {
   gatewayOptions,
 } from "@/lib/ai/config";
 import {
+  proposalChangesSchema,
   proposalPatchToUpdateInput,
   proposalSchema,
   proposalToCreateInput,
@@ -137,7 +138,9 @@ export async function acceptUpdateProposalAction(
   rawChanges: unknown,
 ): Promise<AcceptResult> {
   const user = await requireUser();
-  const parsed = proposalSchema.partial().safeParse(rawChanges);
+  // Not proposalSchema.partial(): that fills in empty lists the proposal
+  // never named, and an empty list clears. See proposalChangesSchema.
+  const parsed = proposalChangesSchema.safeParse(rawChanges);
   if (!parsed.success) return { error: "That proposal didn't validate." };
   const c = parsed.data;
 
