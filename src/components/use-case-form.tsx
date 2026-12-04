@@ -869,7 +869,9 @@ export function UseCaseForm({
               role="note"
               className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm"
             >
-              <span className="min-w-0 flex-1 text-ink-muted">
+              {/* A real basis, not flex-1's zero: on a phone the button
+                  wraps below instead of crushing the sentence beside it. */}
+              <span className="min-w-0 grow basis-64 text-ink-muted">
                 {ELAPSED_TIME_NUDGE}
               </span>
               <button
