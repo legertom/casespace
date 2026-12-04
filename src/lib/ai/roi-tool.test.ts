@@ -33,8 +33,21 @@ describe("calculate_roi — the Coach's calculator", () => {
     const out = calculateRoiForCoach({ ...mpr, valueType: "revenue" });
     expect(out.computed).toBe(false);
     if (out.computed) return;
-    expect(out.missing).toBe("not_time_saved");
+    expect(out.missing).toBe("revenue_case");
     expect(out.explanation).toMatch(/counts and rates/);
+  });
+
+  it("refuses to turn an outcome's elapsed days into hours saved", () => {
+    const out = calculateRoiForCoach({
+      ...mpr,
+      valueType: "outcome",
+      baselineValue: 5.5,
+      afterValue: 2,
+    });
+    expect(out.computed).toBe(false);
+    if (out.computed) return;
+    expect(out.missing).toBe("outcome_case");
+    expect(out.explanation).toMatch(/not hours anyone spent/);
   });
 
   it("names the first missing input instead of guessing it", () => {

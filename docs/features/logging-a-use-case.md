@@ -6,7 +6,7 @@ surface:
   - /use-cases/new/review
   - /use-cases/from-notes
 audience: everyone
-updated: 2026-10-21
+updated: 2026-12-04
 code:
   - src/app/(app)/use-cases/new/page.tsx
   - src/app/(app)/use-cases/new/form/page.tsx
@@ -73,7 +73,10 @@ expected after-value, build and maintenance hours, the revisit date, the
 measurement method — keeps the hours, and drops the dollar amounts the
 module prints, before the model sees anything. What it finds wins over what
 the model guesses; the prose lines are left to the model. The module's own
-computed ROI line is ignored: Casespace recomputes from the inputs.
+computed ROI line is ignored: Casespace recomputes from the inputs. The
+module only knows Productivity and Revenue, so a Productivity entry whose
+baseline isn't in hours ("5.5 days/case") arrives with no value type rather
+than as time saved — those days are not hours, and you choose.
 
 ### 3. Just the form
 
@@ -107,7 +110,8 @@ read-only line pointing at the record page, where every change is logged.
 
 The section is laid out as
 [Kate's method](../concepts/gates-and-roi.md#kates-method-in-hours):
-**1 · Before you build** (what kind of value, how you'll know, the baseline
+**1 · Before you build** (what kind of value — time saved, an outcome, or
+revenue — how you'll know, the baseline
 with its period and whether you measured or estimated it, how you'll
 measure), **2 · At launch** (hours spent building, the expected after-value,
 maintenance, the revisit date), **3 · On the revisit date** (the actual
@@ -117,7 +121,11 @@ other two are a click away, and every field is optional.
 
 For a time-saved case the form works the ROI out as you type — year one,
 payback, year two — in hours, never dollars, and *Use the numbers* drafts a
-net-impact sentence from them for you to edit. The *hours spent building*
+net-impact sentence from them for you to edit. Time saved means hands-on
+hours people spend; if what improves is how long something takes end to
+end — days a case stays open — pick **Outcome**, give it a unit like "days
+per case", and the form shows the change instead of an ROI (a time-saved
+measure that sounds like elapsed time gets a nudge to switch). The *hours spent building*
 question is a rough estimate and
 [never gates anything](../concepts/gates-and-roi.md#build-hours). Everything
 here can also be added later, inline on the record's ROI panel.

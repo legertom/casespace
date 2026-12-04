@@ -1,13 +1,14 @@
 ---
 title: Gates and ROI evidence
 audience: everyone
-updated: 2026-12-02
+updated: 2026-12-04
 code:
   - src/lib/domain.ts
   - src/lib/roi.ts
   - src/lib/gap-flags.ts
   - src/components/record/gate-toggle.tsx
   - src/components/record/roi-readout.tsx
+  - src/components/record/outcome-readout.tsx
 ---
 
 # Gates and ROI evidence
@@ -68,7 +69,7 @@ the Success & ROI section on the form and the record page follows it as
 three steps:
 
 1. **Before you build — the plan.** What kind of value (`valueType`: time
-   saved or revenue, or null for "not sure yet"), how you'll know it worked
+   saved, outcome or revenue, or null for "not sure yet"), how you'll know it worked
    (`successCriterion`), what you're measuring (`baselineMetric`), the
    baseline with its period (`baselineValue`, `baselineUnit`,
    `baselinePeriod` — per week, month, quarter or year), whether it was
@@ -106,6 +107,16 @@ without a dollar figure anywhere in the product. It is also an assumption,
 stated under every readout: an hour of build time and an hour of saved time
 are treated as worth the same, which is exactly what the workshop does.
 
+An **outcome** case is something that gets faster or better end to end —
+how long an IDM case stays open, turnaround, a same-day resolution rate.
+Its unit is free text and carries its own basis ("days per case", "% of
+tickets"), there is no period, and the result is the change in that unit:
+*5.5 → 2 days per case (64% lower)*, from `outcomeChange()`. Which way is
+better is read off the expected value (below the baseline means lower is
+better), so there is no field for it; a rate's change is said in points.
+No ROI percentage is ever computed for an outcome. Build hours stay on the
+record as the cost it is weighed against.
+
 A **revenue** case is counts and rates — a win rate from 50% to 55%, "about
 two and a half more deals a year". Turning that into a percentage needs a
 deal value, and deal values are dollars, so the percentage belongs in
@@ -136,11 +147,31 @@ number. Its tests are the workshop's own worked examples.
   expected value, maintenance: none of them is in `roiComplete()` or
   `roiGaps()`. The bar for the 15 is what it was. Expected ROI is planning
   information; `computeGapFlags()` prompts a launched time-saved record for
-  it, and that is as far as it goes.
+  it (and a launched outcome for its expected change), and that is as far
+  as it goes.
 - **ROI is computed in hours, and only for time-saved cases.** Not because
   revenue matters less — because the percentage needs dollars and the
   product carries none. A revenue case is reported in the audience's
   language.
+- **Elapsed time is never hours saved.** A case that stays open 5.5 days
+  is not 5.5 hours of anyone's time, so a measure on the calendar — days
+  open, turnaround, time to resolve — is an **outcome**, reported as its
+  change, with no ROI percentage. Until 2026-12 the form only offered time
+  saved and revenue, fixed time saved's unit to hours, and computed an ROI
+  from whatever was typed, so an IDM workflow's case-open days came out as
+  a confident hours ROI. A time-saved measure that reads like elapsed time
+  now gets a nudge toward Outcome (`looksLikeElapsedTime()`); it never
+  blocks. A workflow that does both — cases close faster *and* agents spend
+  fewer hands-on hours — takes the outcome on its record, and the hours go
+  on their own linked time-saved record, so each record has one measure.
+- **The baseline is a number; the unit sits beside it.** "5.5 days per
+  case" is 5.5 in the value box and "days per case" in the unit box. The
+  box stays numeric because the before/after comparison needs a number.
+- **Changing the kind of value resets a fixed unit.** Time saved is always
+  "hours" and revenue always "%", whatever was sent. Moving a record to
+  Outcome or "not sure yet" drops a unit the old type fixed — so "hours"
+  doesn't follow it — and the period goes too, since only time saved has
+  one (`unitAfterTypeChange()`, `periodFor()`).
 - **The baseline is editable at every stage.** It used to hide behind "not
   yet measurable", which is precisely the stage Kate's step 1 says to write
   it down at. All three steps are always rendered now.

@@ -267,6 +267,24 @@ describe("the measurement as a line in the Activity trail", () => {
     ).toBe("0.02 tickets, no baseline");
   });
 
+  it("reads an outcome as its change in its own unit — never as hours saved", () => {
+    const idm = {
+      ...scored,
+      valueType: "outcome" as const,
+      baselineMetric: "Average elapsed days an IDM case stays open",
+      baselineValue: 5.5,
+      postValue: 2,
+      baselineUnit: "days per case",
+      baselinePeriod: null,
+    };
+    expect(actualRoiLine(idm)).toBe("5.5 → 2 days per case (64% lower)");
+    expect(actualRoiLine(idm)).not.toMatch(/hour|year one|payback/);
+    // No baseline yet: the plain fallback, still in its own unit.
+    expect(actualRoiLine({ ...idm, baselineValue: null })).toBe(
+      "2 days per case, no baseline",
+    );
+  });
+
   it("carries no dollar figure", () => {
     expect(actualRoiLine(scored)).not.toMatch(/\$/);
   });

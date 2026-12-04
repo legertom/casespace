@@ -4,7 +4,14 @@ import {
   documentedGatesComplete,
   roiGaps,
 } from "@/lib/domain";
-import { actualRoi, expectedRoi, type RoiResult } from "@/lib/roi";
+import {
+  actualChange,
+  actualRoi,
+  expectedChange,
+  expectedRoi,
+  type OutcomeChange,
+  type RoiResult,
+} from "@/lib/roi";
 import type { UseCaseRow } from "./use-case-queries";
 
 /**
@@ -22,6 +29,18 @@ export function toApiRoiFigures(r: RoiResult) {
     paybackMonths: f.paybackMonths,
     yearTwoRoiPct: f.yearTwoRoiPct,
     twoYearRoiPct: f.twoYearRoiPct,
+  };
+}
+
+/** An outcome's change in its own unit, or null (not an outcome, or not enough numbers). */
+export function toApiOutcomeChange(c: OutcomeChange | null) {
+  if (!c) return null;
+  return {
+    before: c.before,
+    after: c.after,
+    delta: c.delta,
+    pctChange: c.pctChange,
+    onPlan: c.onPlan,
   };
 }
 
@@ -92,6 +111,11 @@ export function toApiUseCase(uc: UseCaseRow) {
       /** In hours, time-saved cases only; `missing` says why otherwise. */
       expected: toApiRoiFigures(expectedRoi(uc)),
       actual: toApiRoiFigures(actualRoi(uc)),
+      /** Outcome cases only: the change in the measure's own unit. Never hours. */
+      change: {
+        expected: toApiOutcomeChange(expectedChange(uc)),
+        actual: toApiOutcomeChange(actualChange(uc)),
+      },
       measurementMethod: uc.measurementMethod,
       netImpactStatement: uc.netImpactStatement,
       isPositive: uc.isPositive,

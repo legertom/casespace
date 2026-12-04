@@ -18,19 +18,24 @@ import {
   type UcStatus,
 } from "@/lib/domain";
 import {
+  actualChange,
   actualRoi,
   BASELINE_PERIODS,
   baselineUnitFor,
+  ELAPSED_TIME_NUDGE,
+  expectedChange,
   expectedRoi,
   fmtPct,
+  looksLikeElapsedTime,
   netImpactDraft,
+  outcomeImpactDraft,
   pctRemoved,
   ROI_STEP_TITLES,
   ROI_TRAINING_URL,
   roiStepFor,
+  VALUE_TYPE_CHOICES,
   VALUE_TYPE_DESCRIPTIONS,
   VALUE_TYPE_LABELS,
-  VALUE_TYPES,
   type BaselinePeriod,
   type RoiStep,
   type ValueType,
@@ -38,6 +43,7 @@ import {
 import type { PersonRef, UseCaseCreateInput } from "@/lib/use-case-input";
 import { ErrorNote } from "./error-note";
 import { PeoplePicker, type PersonOption } from "./people-picker";
+import { OutcomeReadout } from "./record/outcome-readout";
 import { RoiReadout } from "./record/roi-readout";
 import { cleanUrls, toRows, UrlRows } from "./use-case-url-rows";
 
@@ -227,7 +233,12 @@ export function UseCaseForm({
   const [baselineValue, setBaselineValue] = useState(
     initial.baselineValue?.toString() ?? "",
   );
-  const [baselineUnit, setBaselineUnit] = useState(initial.baselineUnit ?? "");
+  // The free-text unit. A fixed type's unit ("hours", "%") is not the
+  // person's own words, so it doesn't seed the box — otherwise switching a
+  // time-saved record to Outcome would arrive with "hours" already in it.
+  const [baselineUnit, setBaselineUnit] = useState(
+    baselineUnitFor(initial.valueType) ? "" : (initial.baselineUnit ?? ""),
+  );
   const [baselinePeriod, setBaselinePeriod] = useState<BaselinePeriod>(
     initial.baselinePeriod ?? "month",
   );
@@ -291,9 +302,11 @@ export function UseCaseForm({
     ? eltOrgs.find((o) => o.departments.includes(department))
     : undefined;
 
-  // The unit follows the value type: hours, a rate, or whatever they wrote.
+  // The unit follows the value type: hours, a rate, or whatever they wrote —
+  // an outcome's unit, or one written while unsure.
   const fixedUnit = baselineUnitFor(valueType || null);
   const unitLabel = fixedUnit ?? (baselineUnit.trim() || "");
+  const outcome = valueType === "outcome";
   const perPeriod = valueType === "time_saved" ? ` per ${baselinePeriod}` : "";
   const roiFields = {
     valueType: valueType || null,
@@ -306,7 +319,11 @@ export function UseCaseForm({
   };
   const expected = expectedRoi(roiFields);
   const actual = actualRoi(roiFields);
+  const expChange = expectedChange(roiFields);
+  const actChange = actualChange(roiFields);
   const removed = pctRemoved(roiFields.baselineValue, roiFields.expectedValue);
+  const elapsedNudge =
+    valueType === "time_saved" && looksLikeElapsedTime(baselineMetric);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -781,7 +798,7 @@ export function UseCaseForm({
           <fieldset>
             <legend className="text-sm font-medium">What kind of value?</legend>
             <div role="radiogroup" aria-label="Value type" className="mt-1.5 flex flex-wrap gap-2">
-              {[...VALUE_TYPES, "" as const].map((v) => (
+              {[...VALUE_TYPE_CHOICES, "" as const].map((v) => (
                 <button
                   key={v || "unsure"}
                   type="button"
@@ -801,7 +818,7 @@ export function UseCaseForm({
             <p className="mt-1.5 text-xs text-ink-faint">
               {valueType
                 ? VALUE_TYPE_DESCRIPTIONS[valueType]
-                : "Time saved is the common case — a process nobody formalised still counts, and so does coverage nobody had hours for. Revenue is a rate that moves: win rate, renewals."}
+                : "Time saved is hands-on hours people spend — a process nobody formalised still counts, and so does coverage nobody had hours for. If what improves is how long something takes end to end, or how often it goes right, that's an outcome. Revenue is a rate that moves: win rate, renewals."}
             </p>
           </fieldset>
 
@@ -833,10 +850,12 @@ export function UseCaseForm({
             label="What you're measuring"
             hint={
               valueType === "time_saved"
-                ? "The time that goes into this today, e.g. “hours BizOps spends pulling metrics for the monthly review”."
+                ? "The hands-on time people put into this today, e.g. “hours BizOps spends pulling metrics for the monthly review” — not how long it takes end to end."
                 : valueType === "revenue"
                   ? "The rate that should move, e.g. “demo-to-close win rate”."
-                  : "The metric you'll compare before and after, e.g. “hours per onboarding” or “same-day triage rate”."
+                  : outcome
+                    ? "What gets faster or better end to end, e.g. “average days an IDM case stays open” or “share of tickets resolved the same day”."
+                    : "The metric you'll compare before and after, e.g. “hours per onboarding” or “same-day triage rate”."
             }
           >
             <input
@@ -845,24 +864,45 @@ export function UseCaseForm({
               className={inputCls}
             />
           </Field>
+          {elapsedNudge && (
+            <div
+              role="note"
+              className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm"
+            >
+              <span className="min-w-0 flex-1 text-ink-muted">
+                {ELAPSED_TIME_NUDGE}
+              </span>
+              <button
+                type="button"
+                onClick={() => setValueType("outcome")}
+                className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-surface"
+              >
+                Switch to Outcome
+              </button>
+            </div>
+          )}
 
           <div
-            className={`grid grid-cols-1 gap-4 ${valueType ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}
+            className={`grid grid-cols-1 gap-4 ${fixedUnit ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}
           >
             <Group
               label={
                 valueType === "time_saved"
-                  ? "Today this takes"
+                  ? "Staff time today"
                   : valueType === "revenue"
                     ? "Today's rate"
-                    : "Baseline value"
+                    : outcome
+                      ? "Today it's"
+                      : "Baseline value"
               }
               hint={
                 valueType === "time_saved"
-                  ? "By hand, before the workflow. Half-hours are fine."
+                  ? "Hands-on hours people spend doing it by hand, before the workflow. Half-hours are fine."
                   : valueType === "revenue"
                     ? "As a percentage, before the workflow."
-                    : "The number, before."
+                    : outcome
+                      ? "The measure before the workflow, as a number. The unit goes beside it."
+                      : "The number, before."
               }
             >
               {valueInput(baselineValue, setBaselineValue, "Baseline value")}
@@ -883,11 +923,19 @@ export function UseCaseForm({
                 </select>
               )}
             </Group>
-            {!valueType && (
-              <Field label="Unit" hint="hours, tickets, %…">
+            {!fixedUnit && (
+              <Field
+                label="Unit"
+                hint={
+                  outcome
+                    ? "With its basis — “days per case”, “% of tickets”."
+                    : "hours, tickets, %…"
+                }
+              >
                 <input
                   value={baselineUnit}
                   onChange={(e) => setBaselineUnit(e.target.value)}
+                  placeholder={outcome ? "days per case" : undefined}
                   className={inputCls}
                 />
               </Field>
@@ -959,7 +1007,7 @@ export function UseCaseForm({
           </div>
           <Group
             label={
-              valueType === "time_saved"
+              valueType === "time_saved" || outcome
                 ? "Expected after launch"
                 : valueType === "revenue"
                   ? "Expected rate"
@@ -967,10 +1015,12 @@ export function UseCaseForm({
             }
             hint={
               valueType === "time_saved"
-                ? "Hours the task should take once the workflow is in place. “90% automated” on 10 hours a month is 1."
+                ? "Hands-on hours the task should take once the workflow is in place. “90% automated” on 10 hours a month is 1."
                 : valueType === "revenue"
                   ? "The rate you expect once the workflow is in place."
-                  : "The number you expect, in the baseline's unit."
+                  : outcome
+                    ? "The measure you expect once the workflow is in place, in the same unit — say 2 days per case."
+                    : "The number you expect, in the baseline's unit."
             }
           >
             {valueInput(expectedValue, setExpectedValue, "Expected value")}
@@ -982,6 +1032,8 @@ export function UseCaseForm({
           </Group>
           {valueType === "time_saved" ? (
             <RoiReadout result={expected} label="Expected" />
+          ) : outcome ? (
+            <OutcomeReadout change={expChange} unit={unitLabel} label="Expected" />
           ) : valueType === "revenue" ? (
             <p className="text-xs text-ink-faint">
               Revenue cases are reported in the audience&rsquo;s language
@@ -1012,7 +1064,7 @@ export function UseCaseForm({
         >
           <Group
             label={
-              valueType === "time_saved"
+              valueType === "time_saved" || outcome
                 ? "Actual, after launch"
                 : valueType === "revenue"
                   ? "Actual rate"
@@ -1025,9 +1077,21 @@ export function UseCaseForm({
           {valueType === "time_saved" && (
             <RoiReadout result={actual} label="Actual" compare={expected} />
           )}
+          {outcome && actChange && (
+            <OutcomeReadout
+              change={actChange}
+              unit={unitLabel}
+              label="Actual"
+              compare={expChange}
+            />
+          )}
           <Field
             label="Net impact statement"
-            hint="One plain sentence of net impact, in hours and counts. The button drafts it from the numbers; edit it to say what actually happened."
+            hint={
+              outcome
+                ? "One plain sentence of net impact, in the measure's own unit. The button drafts it from the numbers; edit it to say what actually happened."
+                : "One plain sentence of net impact, in hours and counts. The button drafts it from the numbers; edit it to say what actually happened."
+            }
           >
             <textarea
               rows={2}
@@ -1036,10 +1100,16 @@ export function UseCaseForm({
               className={textareaCls}
             />
           </Field>
-          {actual.ok && (
+          {(actual.ok || (outcome && actChange)) && (
             <button
               type="button"
-              onClick={() => setNetImpact(netImpactDraft(actual.figures))}
+              onClick={() =>
+                setNetImpact(
+                  actual.ok
+                    ? netImpactDraft(actual.figures)
+                    : outcomeImpactDraft(actChange!, unitLabel, baselineMetric),
+                )
+              }
               className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-paper"
             >
               Use the numbers

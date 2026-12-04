@@ -52,7 +52,16 @@ import {
 } from "@/lib/domain";
 import { membershipTrail } from "@/lib/membership-trail";
 import { canUseChat, visibleHistoryNote } from "@/lib/permissions";
-import { actualRoi, expectedRoi, roiReadoutLine, ROI_MISSING_TEXT } from "@/lib/roi";
+import {
+  actualChange,
+  actualRoi,
+  expectedChange,
+  expectedRoi,
+  fmtOutcomeChange,
+  roiReadoutLine,
+  ROI_MISSING_TEXT,
+  type OutcomeChange,
+} from "@/lib/roi";
 import { recordCoachFailure } from "@/server/coach-failures";
 import { getCoachLearnings } from "@/server/coach-learnings-queries";
 import { errorRef } from "@/server/guards";
@@ -88,6 +97,17 @@ function roiLine(
   label: "Expected" | "Actual",
 ): string {
   return r.ok ? roiReadoutLine(r.figures, label) : `Not computed: ${ROI_MISSING_TEXT[r.reason]}`;
+}
+
+/** An outcome's change as one quotable line — its own unit, never hours. */
+function outcomeLine(
+  c: OutcomeChange | null,
+  unit: string | null,
+  label: "Expected" | "Actual",
+): string {
+  return c
+    ? `${label} change: ${fmtOutcomeChange(c, unit)}. ${ROI_MISSING_TEXT.outcome_case}`
+    : `Not computed: needs the baseline and the ${label.toLowerCase()} value. ${ROI_MISSING_TEXT.outcome_case}`;
 }
 
 /**
@@ -322,10 +342,17 @@ async function respond(req: Request, ctx: TurnContext, saves: Saves) {
             netImpactStatement: uc.netImpactStatement,
             isPositive: uc.isPositive,
             revisitOn: uc.revisitOn,
-            // Computed here, in hours, so the Coach quotes the record's own
-            // number rather than working one out in its head.
-            expected: roiLine(expectedRoi(uc), "Expected"),
-            actual: roiLine(actualRoi(uc), "Actual"),
+            // Computed here — in hours, or for an outcome as the change in
+            // its own unit — so the Coach quotes the record's own number
+            // rather than working one out in its head.
+            expected:
+              uc.valueType === "outcome"
+                ? outcomeLine(expectedChange(uc), uc.baselineUnit, "Expected")
+                : roiLine(expectedRoi(uc), "Expected"),
+            actual:
+              uc.valueType === "outcome"
+                ? outcomeLine(actualChange(uc), uc.baselineUnit, "Actual")
+                : roiLine(actualRoi(uc), "Actual"),
             gapsToConfirmation: roiGaps(uc),
           },
           rejectionReason: uc.rejectionReason,

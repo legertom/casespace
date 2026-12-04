@@ -15,7 +15,7 @@ import {
   SETTABLE_STATUSES,
   URL_KINDS,
 } from "./domain";
-import { BASELINE_PERIODS, VALUE_TYPES } from "./roi";
+import { BASELINE_PERIODS, baselineUnitFor, periodFor, VALUE_TYPES } from "./roi";
 
 const rating = z.number().int().min(1).max(5);
 
@@ -322,13 +322,15 @@ export function applyCreateDefaults(
     successCriterionMet: input.successCriterionMet ?? ("not_yet" as const),
     buildHours: input.buildHours ?? null,
     valueType: input.valueType ?? null,
-    baselinePeriod: input.baselinePeriod ?? null,
+    // A fixed type carries its own unit, and only time saved has a period —
+    // whatever a draft or a Coach proposal sent alongside.
+    baselinePeriod: periodFor(input.valueType, input.baselinePeriod),
     baselineEstimated: input.baselineEstimated ?? null,
     expectedValue: input.expectedValue ?? null,
     maintenanceHoursPerYear: input.maintenanceHoursPerYear ?? null,
     baselineMetric: input.baselineMetric ?? null,
     baselineValue: input.baselineValue ?? null,
-    baselineUnit: input.baselineUnit ?? null,
+    baselineUnit: baselineUnitFor(input.valueType) ?? input.baselineUnit ?? null,
     postValue: input.postValue ?? null,
     measurementMethod: input.measurementMethod ?? null,
     netImpactStatement: input.netImpactStatement ?? null,

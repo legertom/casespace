@@ -1,16 +1,22 @@
 import { etDateString, roiGaps, SUCCESS_MET_LABELS } from "@/lib/domain";
 import { fmtDate } from "@/lib/format";
 import {
+  actualChange,
   actualRoi,
   BASELINE_PERIODS,
+  baselineUnitFor,
+  ELAPSED_TIME_NUDGE,
+  expectedChange,
   expectedRoi,
+  fmtMeasure,
   fmtPct,
+  looksLikeElapsedTime,
   pctRemoved,
   ROI_STEP_TITLES,
   ROI_TRAINING_URL,
   roiStepFor,
+  VALUE_TYPE_CHOICES,
   VALUE_TYPE_LABELS,
-  VALUE_TYPES,
   type RoiStep,
 } from "@/lib/roi";
 import { isReadyToConfirm } from "@/lib/ready-to-confirm";
@@ -18,6 +24,7 @@ import { isScored } from "@/lib/roi-scored";
 import type { UseCaseDetail } from "@/server/use-case-queries";
 import { Empty } from "@/components/record/empty";
 import { InlineField } from "@/components/record/inline-field";
+import { OutcomeReadout } from "@/components/record/outcome-readout";
 import { RoiReadout } from "@/components/record/roi-readout";
 import { ConfirmedRoiBadge } from "@/components/status-badge";
 
@@ -51,14 +58,18 @@ export function RecordRoi({
   });
   const expected = expectedRoi(uc);
   const actual = actualRoi(uc);
+  const expChange = expectedChange(uc);
+  const actChange = actualChange(uc);
   const timeSaved = uc.valueType === "time_saved";
+  const outcome = uc.valueType === "outcome";
+  const freeUnit = baselineUnitFor(uc.valueType) === null;
   const per = timeSaved && uc.baselinePeriod ? ` per ${uc.baselinePeriod}` : "";
   const removed = pctRemoved(uc.baselineValue, uc.expectedValue);
-  /** "1 hour per month", "2 hours per month", "55 %". */
+  /** "1 hour per month", "2 hours per month", "55%", "5.5 days per case". */
   const withUnit = (v: number) => {
     const unit = uc.baselineUnit ?? "";
     const u = unit === "hours" && v === 1 ? "hour" : unit;
-    return `${v} ${u}${per}`.trim();
+    return `${fmtMeasure(v, u)}${per}`.trim();
   };
 
   return (
@@ -66,7 +77,8 @@ export function RecordRoi({
     <section id="roi" className="scroll-mt-6">
       <h2 className="font-serif text-2xl">Success &amp; ROI</h2>
       <p className="mt-1 max-w-prose text-sm text-ink-muted">
-        Kate&rsquo;s method in three steps. Hours, never dollars.{" "}
+        Kate&rsquo;s method in three steps. Hours, counts and rates, never
+        dollars.{" "}
         <a
           href={ROI_TRAINING_URL}
           target="_blank"
@@ -89,7 +101,7 @@ export function RecordRoi({
             value={uc.valueType}
             editor={{
               kind: "select",
-              options: VALUE_TYPES.map((v) => ({
+              options: VALUE_TYPE_CHOICES.map((v) => ({
                 value: v,
                 label: VALUE_TYPE_LABELS[v],
               })),
@@ -101,7 +113,7 @@ export function RecordRoi({
               {uc.valueType ? (
                 VALUE_TYPE_LABELS[uc.valueType]
               ) : (
-                <Empty>not chosen yet — time saved or revenue</Empty>
+                <Empty>not chosen yet — time saved, an outcome, or revenue</Empty>
               )}
             </Line>
           </InlineField>
@@ -133,6 +145,13 @@ export function RecordRoi({
               </Line>
             </InlineField>
           )}
+          {editable && timeSaved && looksLikeElapsedTime(uc.baselineMetric) && (
+            // A nudge, not a block: the value-type field above is the switch.
+            <p role="note" className="rounded-md border border-hairline-strong bg-paper px-3 py-2 text-xs text-ink-muted">
+              {ELAPSED_TIME_NUDGE} Change &ldquo;Value&rdquo; above to
+              Outcome and give it a unit.
+            </p>
+          )}
           {(uc.baselineValue !== null || editable) && (
             <InlineField
               record={record}
@@ -156,7 +175,7 @@ export function RecordRoi({
               </Line>
             </InlineField>
           )}
-          {!uc.valueType && (uc.baselineUnit || editable) && (
+          {freeUnit && (uc.baselineUnit || editable) && (
             <InlineField
               record={record}
               field="baselineUnit"
@@ -166,7 +185,13 @@ export function RecordRoi({
               canEdit={editable}
             >
               <Line k="Unit">
-                {uc.baselineUnit ?? <Empty>hours, tickets, %…</Empty>}
+                {uc.baselineUnit ?? (
+                  <Empty>
+                    {outcome
+                      ? "days per case, % of tickets… — with its basis"
+                      : "hours, tickets, %…"}
+                  </Empty>
+                )}
               </Line>
             </InlineField>
           )}
@@ -292,6 +317,9 @@ export function RecordRoi({
             </InlineField>
           )}
           {timeSaved && <RoiReadout result={expected} label="Expected" />}
+          {outcome && (
+            <OutcomeReadout change={expChange} unit={uc.baselineUnit} label="Expected" />
+          )}
           <InlineField
             record={record}
             field="revisitOn"
@@ -333,6 +361,14 @@ export function RecordRoi({
           {timeSaved && (
             <RoiReadout result={actual} label="Actual" compare={expected} />
           )}
+          {outcome && actChange && (
+            <OutcomeReadout
+              change={actChange}
+              unit={uc.baselineUnit}
+              label="Actual"
+              compare={expChange}
+            />
+          )}
           {(uc.netImpactStatement || editable) && (
             <InlineField
               record={record}
@@ -344,7 +380,10 @@ export function RecordRoi({
             >
               <Line k="Net impact">
                 {uc.netImpactStatement ?? (
-                  <Empty>one plain sentence of net impact, in hours and counts</Empty>
+                  <Empty>
+                    one plain sentence of net impact, in{" "}
+                    {outcome ? "the measure's own unit" : "hours and counts"}
+                  </Empty>
                 )}
               </Line>
             </InlineField>

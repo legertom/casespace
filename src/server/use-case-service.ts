@@ -16,6 +16,13 @@ import {
 } from "@/db/schema";
 import { newUseCaseNotifications } from "@/lib/new-use-case-notifications";
 import {
+  baselineUnitFor,
+  periodFor,
+  unitAfterTypeChange,
+  type BaselinePeriod,
+  type ValueType,
+} from "@/lib/roi";
+import {
   actualRoiLine,
   ROI_BELL_KINDS,
   roiBell,
@@ -507,6 +514,27 @@ export async function updateUseCase(
         .from(useCases)
         .where(eq(useCases.id, id))
         .for("update");
+      // A value-type change brings its unit and period into line: the record
+      // page sends the type alone, and "hours" must not follow a record into
+      // Outcome — nor "days per case" into Time saved, where it would be
+      // computed as hours.
+      if (before && "valueType" in patch) {
+        const next = patch.valueType as ValueType | null;
+        patch.baselineUnit =
+          "baselineUnit" in patch
+            ? (baselineUnitFor(next) ?? (patch.baselineUnit as string | null))
+            : unitAfterTypeChange(before.valueType, next, before.baselineUnit);
+        patch.baselinePeriod = periodFor(
+          next,
+          "baselinePeriod" in patch
+            ? (patch.baselinePeriod as BaselinePeriod | null)
+            : before.baselinePeriod,
+        );
+      } else if (before && "baselineUnit" in patch) {
+        // A unit on its own never overrides the one a fixed type carries.
+        const fixed = baselineUnitFor(before.valueType);
+        if (fixed) patch.baselineUnit = fixed;
+      }
       const [after] = await tx
         .update(useCases)
         .set(patch)
