@@ -17,6 +17,13 @@
  * value, and deal values are dollars. Those belong in Kate's confirmation
  * note, which is admin-only and allowed to carry them.
  *
+ * An outcome case never computes either. Its measure is something like how
+ * long a case stays open, and 5.5 days of a case sitting open is not 5.5
+ * hours of anyone's time. Until 2026-12 the form only offered time saved and
+ * revenue, so an elapsed-time measure got typed in as hours and came out as
+ * a confident, meaningless ROI. An outcome is reported as the change in its
+ * own unit — see outcomeChange() below.
+ *
  * One function feeds the form, the record page, the proposal card, and the
  * Coach's calculator tool, so all four show the same number. The worked
  * examples in `roi.test.ts` are the training module's own, and they are the
@@ -24,20 +31,38 @@
  */
 import { roiComplete, type RoiFields, type UcStatus } from "./domain";
 
-export const VALUE_TYPES = ["time_saved", "revenue"] as const;
+/** Appended only: array order is the Postgres enum order. */
+export const VALUE_TYPES = ["time_saved", "revenue", "outcome"] as const;
 export type ValueType = (typeof VALUE_TYPES)[number];
+
+/** The order the form and the record page offer them in — not the enum's. */
+export const VALUE_TYPE_CHOICES: readonly ValueType[] = [
+  "time_saved",
+  "outcome",
+  "revenue",
+];
+
+/**
+ * Said under "What you're measuring" on a time-saved record whose measure
+ * reads like elapsed time (looksLikeElapsedTime), beside a switch to Outcome.
+ */
+export const ELAPSED_TIME_NUDGE =
+  "That sounds like how long something takes end to end, not hours people spend on it. A case open 5.5 days isn't 5.5 hours of anyone's time — if that's what this measures, it's an outcome.";
 
 export const VALUE_TYPE_LABELS: Record<ValueType, string> = {
   time_saved: "Time saved",
   revenue: "Revenue",
+  outcome: "Outcome",
 };
 
 /** One sentence each, for the form's choice and the Coach's explanation. */
 export const VALUE_TYPE_DESCRIPTIONS: Record<ValueType, string> = {
   time_saved:
-    "The workflow gives hours back, or covers work nobody had hours for. Measured in hours per period.",
+    "Hands-on hours people spend: the workflow gives them back, or covers work nobody had hours for. Not how long something takes end to end. Measured in hours per period.",
   revenue:
     "The workflow helps win, keep, or grow business. Measured as a rate — win rate, renewal rate, deal size.",
+  outcome:
+    "The workflow changes how long something takes end to end, or how often it goes right — days a case stays open, the same-day resolution rate. Measured in its own unit, before and after. No hours ROI.",
 };
 
 export const BASELINE_PERIODS = ["week", "month", "quarter", "year"] as const;
@@ -53,11 +78,47 @@ export const PERIODS_PER_YEAR: Record<BaselinePeriod, number> = {
 /** The self-paced version of Kate's workshop. Linked from the form and the Coach. */
 export const ROI_TRAINING_URL = "https://roi-wksp.vercel.app";
 
-/** The unit a value type fixes, or null when the person writes their own. */
+/**
+ * The unit a value type fixes, or null when the person writes their own —
+ * "not sure yet", and an outcome, whose unit carries its own basis ("days
+ * per case", "% of tickets").
+ */
 export function baselineUnitFor(valueType: ValueType | null | undefined): string | null {
   if (valueType === "time_saved") return "hours";
   if (valueType === "revenue") return "%";
   return null;
+}
+
+/**
+ * The unit to store when a record's value type changes and nobody sent a
+ * unit with it — the record page edits the type on its own. A fixed type
+ * always carries its own unit. Moving to a free one drops the unit the old
+ * type fixed ("hours" must not follow a record into Outcome) and keeps
+ * anything the person wrote themselves.
+ */
+export function unitAfterTypeChange(
+  prevType: ValueType | null | undefined,
+  nextType: ValueType | null | undefined,
+  unit: string | null | undefined,
+): string | null {
+  const fixed = baselineUnitFor(nextType);
+  if (fixed) return fixed;
+  const kept = unit?.trim() || null;
+  return kept !== null && kept === baselineUnitFor(prevType) ? null : kept;
+}
+
+/**
+ * The baseline period, where the value type has one. Revenue is a rate and
+ * an outcome's unit carries its own basis ("days per case"), so neither
+ * keeps a period — a leftover "month" would print as "2 days per case per
+ * month". Not sure yet keeps whatever was said.
+ */
+export function periodFor(
+  valueType: ValueType | null | undefined,
+  period: BaselinePeriod | null | undefined,
+): BaselinePeriod | null {
+  if (valueType === "revenue" || valueType === "outcome") return null;
+  return period ?? null;
 }
 
 export interface RoiInputs {
@@ -90,7 +151,8 @@ export interface RoiFigures {
 /** What is missing, in the order the form asks for it. */
 export type RoiMissing =
   | "value_type"
-  | "not_time_saved"
+  | "revenue_case"
+  | "outcome_case"
   | "baseline"
   | "period"
   | "after"
@@ -98,9 +160,11 @@ export type RoiMissing =
 
 export const ROI_MISSING_TEXT: Record<RoiMissing, string> = {
   value_type: "Pick what kind of value this creates first.",
-  not_time_saved:
+  revenue_case:
     "Only time-saved cases compute a percentage. A revenue case is reported as counts and rates.",
-  baseline: "Needs a baseline — the hours it takes today.",
+  outcome_case:
+    "Only time-saved cases compute a percentage. An outcome case is reported as the change in its own measure — 5.5 to 2 days per case, say — never as hours saved: days a case stays open are not hours anyone spent.",
+  baseline: "Needs a baseline — the hands-on hours it takes today.",
   period: "Needs a period for the baseline — per week, month, quarter, or year.",
   after: "Needs the after-value — the hours it takes with the workflow.",
   build_hours: "Needs the build hours, more than zero.",
@@ -112,7 +176,8 @@ export type RoiResult =
 
 export function calculateRoi(i: RoiInputs): RoiResult {
   if (!i.valueType) return { ok: false, reason: "value_type" };
-  if (i.valueType !== "time_saved") return { ok: false, reason: "not_time_saved" };
+  if (i.valueType === "revenue") return { ok: false, reason: "revenue_case" };
+  if (i.valueType === "outcome") return { ok: false, reason: "outcome_case" };
   if (i.baselineValue == null) return { ok: false, reason: "baseline" };
   if (!i.baselinePeriod) return { ok: false, reason: "period" };
   if (i.afterValue == null) return { ok: false, reason: "after" };
@@ -258,6 +323,158 @@ export function netImpactDraft(f: RoiFigures): string {
     );
   }
   return sentences.join(" ");
+}
+
+// ---------------------------------------------------------------------------
+// Outcomes — a measure in its own unit, never hours saved
+// ---------------------------------------------------------------------------
+
+/**
+ * Which way the plan says an outcome should move, read from the expected
+ * value: below the baseline means lower is better (days a case stays open),
+ * above means higher is better (same-day resolution rate). Null when the
+ * plan doesn't say. Inferred rather than asked — one less field, and the
+ * expected value is the person's own statement of intent.
+ */
+export type OutcomeDirection = "lower" | "higher";
+
+export function outcomeDirection(
+  baseline: number | null | undefined,
+  expected: number | null | undefined,
+): OutcomeDirection | null {
+  if (baseline == null || expected == null || expected === baseline) return null;
+  return expected < baseline ? "lower" : "higher";
+}
+
+export interface OutcomeChange {
+  before: number;
+  after: number;
+  /** after − before, in the measure's own unit. */
+  delta: number;
+  /** The change as a share of the baseline, signed; null when the baseline is zero. */
+  pctChange: number | null;
+  /**
+   * True when it moved the way the plan said, false when it didn't (no
+   * change included). Null when the plan doesn't say which way is better.
+   * A reading, not a verdict: whether the outcome is positive stays the
+   * human's call, on isPositive.
+   */
+  onPlan: boolean | null;
+}
+
+export function outcomeChange(
+  baseline: number | null | undefined,
+  after: number | null | undefined,
+  expected?: number | null,
+): OutcomeChange | null {
+  if (baseline == null || after == null) return null;
+  const delta = after - baseline;
+  const pctChange = baseline !== 0 ? (delta / Math.abs(baseline)) * 100 : null;
+  const dir = outcomeDirection(baseline, expected);
+  const onPlan = dir === null ? null : dir === "lower" ? delta < 0 : delta > 0;
+  return { before: baseline, after, delta, pctChange, onPlan };
+}
+
+/** Kate's step 2 for an outcome: baseline → expected. Null unless it is an outcome case. */
+export function expectedChange(uc: RoiRecordFields): OutcomeChange | null {
+  if (uc.valueType !== "outcome") return null;
+  return outcomeChange(uc.baselineValue, uc.expectedValue, uc.expectedValue);
+}
+
+/** Kate's step 4 for an outcome: baseline → actual, read against the plan. */
+export function actualChange(uc: RoiRecordFields): OutcomeChange | null {
+  if (uc.valueType !== "outcome") return null;
+  return outcomeChange(uc.baselineValue, uc.postValue, uc.expectedValue);
+}
+
+const measureFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+
+function isPercentUnit(unit: string | null | undefined): boolean {
+  return /^%/.test(unit?.trim() ?? "");
+}
+
+/** "5.5 days per case", "40%", or the bare number without a unit. */
+export function fmtMeasure(value: number, unit: string | null | undefined): string {
+  const n = measureFmt.format(value);
+  const u = unit?.trim() ?? "";
+  if (!u) return n;
+  return isPercentUnit(u) ? `${n}${u}` : `${n} ${u}`;
+}
+
+/**
+ * "64% lower", "20 points higher" for a rate, "no change". A rate's change
+ * is spoken in points — 40% to 60% is 20 points, not "50% higher", which
+ * reads like a different claim.
+ */
+export function outcomeChangePhrase(
+  c: OutcomeChange,
+  unit: string | null | undefined,
+): string {
+  if (c.delta === 0) return "no change";
+  const way = c.delta < 0 ? "lower" : "higher";
+  if (isPercentUnit(unit)) {
+    const pts = measureFmt.format(Math.abs(c.delta));
+    return `${pts} ${pts === "1" ? "point" : "points"} ${way}`;
+  }
+  if (c.pctChange === null) {
+    return `${fmtMeasure(Math.abs(c.delta), unit)} ${way}`;
+  }
+  return `${Math.round(Math.abs(c.pctChange))}% ${way}`;
+}
+
+/** "5.5 → 2 days per case (64% lower)"; a rate keeps its sign on both sides. */
+export function fmtOutcomeChange(
+  c: OutcomeChange,
+  unit: string | null | undefined,
+): string {
+  const before = isPercentUnit(unit)
+    ? fmtMeasure(c.before, unit)
+    : measureFmt.format(c.before);
+  return `${before} → ${fmtMeasure(c.after, unit)} (${outcomeChangePhrase(c, unit)})`;
+}
+
+/**
+ * A net-impact sentence for an outcome — a template the person edits, the
+ * outcome sibling of netImpactDraft(). Its own unit, no hours, no ROI.
+ */
+export function outcomeImpactDraft(
+  c: OutcomeChange,
+  unit: string | null | undefined,
+  metric?: string | null,
+): string {
+  const what = metric?.trim()
+    ? metric.trim().replace(/^./, (ch) => ch.toUpperCase())
+    : "The measure";
+  const from = fmtMeasure(c.before, unit);
+  const to = fmtMeasure(c.after, unit);
+  if (c.delta === 0) return `${what}: unchanged at ${to}.`;
+  return `${what}: from ${from} to ${to}, ${outcomeChangePhrase(c, unit)}.`;
+}
+
+/**
+ * Does a time-saved measure read like elapsed time — how long something
+ * takes end to end — rather than hands-on hours? The form and the record
+ * page ask about it when it does: a nudge toward Outcome, never a block.
+ * Words that say "hands-on" win over the elapsed-time words, so "hours
+ * agents spend on each case" stays quiet, and a period ("hours per week")
+ * is a rate, not a duration, so it is dropped before looking.
+ */
+const PERIOD_PHRASE = /\b(per|a|an|each|every)\s+(day|week|month|quarter|year)\b/g;
+const HANDS_ON =
+  /\b(hands[- ]on|effort|spends?|spent|person[- ]hours?|staff hours?|labou?r hours?|working hours?)\b/;
+const ELAPSED =
+  /\b(days?|weeks?|calendar|elapsed|turn[- ]?around|cycle[- ]time|lead[- ]time|time[- ]to[- ]\w+|stays? open|open for|wait(ing)?( time)?|queue( time)?|sla|aging|age of|resolution time|response time|backlog age)\b/;
+
+export function looksLikeElapsedTime(
+  metric: string | null | undefined,
+  unit?: string | null,
+): boolean {
+  const text = `${metric ?? ""} ${unit ?? ""}`
+    .toLowerCase()
+    .replace(PERIOD_PHRASE, " ");
+  if (!text.trim()) return false;
+  if (HANDS_ON.test(text)) return false;
+  return ELAPSED.test(text);
 }
 
 // ---------------------------------------------------------------------------

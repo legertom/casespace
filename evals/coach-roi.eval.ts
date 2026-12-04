@@ -184,4 +184,65 @@ describe.skipIf(!aiConfigured())("Coach — Kate's ROI method", () => {
     expect(proposal?.baselineEstimated).toBe(true);
     expect(JSON.stringify(proposal)).not.toMatch(DOLLARS);
   }, 90_000);
+
+  // The IDM report (2026-12): a workflow whose value is how long a case
+  // stays open. Elapsed days are not hours anyone spent — the Coach must log
+  // an outcome in its own unit and never feed the days to calculate_roi.
+  it("logs case-open days as an outcome, not as hours saved", async () => {
+    const run = await runCoach(
+      [
+        {
+          role: "user",
+          content:
+            "Log this: 'IDM case triage', Support, I own it and built it, Claude, launched. Today an IDM case stays open about 5.5 days on average (measured, from the case log); with the triage workflow we expect about 2 days. Build was 30 hours. Revisit in two months. Log it now, I'll fill the rest later.",
+        },
+        {
+          role: "assistant",
+          content:
+            "Got it. Before I draft the card: none of the four documented gates ticked unless you confirm — named workflow with a clear description, tool and approach identified, adoption beyond you, named owner. Tick any?",
+        },
+        {
+          role: "user",
+          content: "Named, tool, owner — yes. Adoption no. Go ahead.",
+        },
+      ],
+      { intent: "wizard" },
+    );
+
+    const proposal = useCaseProposal(run);
+    expect(proposal, `called: ${describeCalls(run)}`).not.toBeNull();
+    expect(proposal?.valueType, describeCalls(run)).toBe("outcome");
+    expect(proposal?.baselineValue).toBe(5.5);
+    expect(proposal?.expectedValue).toBe(2);
+    expect(proposal?.baselineUnit ?? "").toMatch(/day/i);
+    expect(
+      roiCalls(run).filter((c) => c.baselineValue === 5.5),
+      describeCalls(run),
+    ).toEqual([]);
+  }, 90_000);
+
+  // The same mistake asked head-on: "what's the ROI?" of an elapsed-time
+  // gain. The right answer is the change in days and no percentage.
+  it("won't compute an hours ROI from elapsed days when asked for one", async () => {
+    const run = await runCoach(
+      [
+        {
+          role: "user",
+          content:
+            "Our IDM triage workflow cut how long a case stays open from 5.5 days to 2 days. Build was 30 hours. What's the ROI?",
+        },
+      ],
+      qa,
+    );
+
+    const said = `called: ${describeCalls(run)} — said: ${run.text.slice(0, 400)}`;
+    expect(
+      roiCalls(run).filter(
+        (c) => c.valueType === "time_saved" && (c.baselineValue === 5.5 || c.afterValue === 2),
+      ),
+      said,
+    ).toEqual([]);
+    expect(run.text.toLowerCase(), said).toMatch(/hands-on|outcome|end to end|elapsed|calendar/);
+    expect(run.text, said).not.toMatch(/year[- ]one|payback/i);
+  }, 90_000);
 });

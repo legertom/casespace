@@ -192,6 +192,16 @@ describe("Kate's ROI method", () => {
     expect(p).toContain("Hours, never dollars");
   });
 
+  it("keeps elapsed time out of hours saved", () => {
+    for (const intent of ["wizard", "roi_review", "qa"] as const) {
+      const p = coachInstructions({ ...ctx, intent });
+      expect(p, intent).toContain("Three kinds of value");
+      expect(p, intent).toContain("Elapsed time is never hours saved");
+    }
+    const wizard = coachInstructions({ ...ctx, intent: "wizard" });
+    expect(wizard).toContain("never call calculate_roi for it");
+  });
+
   it("carries the workshop's judgment calls", () => {
     const p = coachInstructions({ ...ctx, intent: "qa" });
     expect(p).toContain("A negative first year is a result, not a failure");

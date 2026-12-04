@@ -2,7 +2,7 @@
 title: MCP server
 surface: /api/mcp
 audience: everyone
-updated: 2026-12-02
+updated: 2026-12-04
 code:
   - src/app/api/mcp/route.ts
   - src/lib/ai/proposal.ts
@@ -58,7 +58,10 @@ display name rather than dropped.
 `buildHours`, `expectedValue`, `maintenanceHoursPerYear`, `revisitOn` — and
 the measurement, `postValue`. The percentage is computed from those, in the
 app and on the REST shape; there is no field to write one into, and no field
-for dollars. See [the REST notes](rest-api.md#roi-fields).
+for dollars. An `outcome` (days a case stays open, a same-day rate) takes
+`baselineValue`, `expectedValue` and `postValue` in its own `baselineUnit`
+— "days per case" — and gets no percentage at all; elapsed time is never
+sent as hours. See [the REST notes](rest-api.md#roi-fields).
 
 ## Auth
 

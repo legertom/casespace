@@ -127,7 +127,7 @@ export const proposalSchema = z.object({
     .enum(VALUE_TYPES)
     .nullish()
     .describe(
-      "time_saved: the workflow gives hours back or covers work nobody had hours for (coverage and never-formalised processes count). revenue: it moves a business rate — win rate, renewals. Empty if unsure.",
+      "time_saved: the workflow gives people hands-on hours back or covers work nobody had hours for (coverage and never-formalised processes count). revenue: it moves a business rate — win rate, renewals. outcome: it changes how long something takes end to end, or how often it goes right — days a case stays open, same-day resolution rate. Elapsed or calendar time is always outcome, never time_saved: a case open 5.5 days is not 5.5 hours of anyone's time. Empty if unsure.",
     ),
   baselineMetric: z
     .string()
@@ -137,12 +137,14 @@ export const proposalSchema = z.object({
     .number()
     .nullish()
     .describe(
-      "The before-number, only one the human actually gave — never invented. For time_saved: hours per baselinePeriod. For revenue: the rate, in %.",
+      "The before-number, only one the human actually gave — never invented. For time_saved: hands-on hours per baselinePeriod. For revenue: the rate, in %. For outcome: the measure in its own unit (baselineUnit), e.g. 5.5 for 5.5 days per case.",
     ),
   baselinePeriod: z
     .enum(BASELINE_PERIODS)
     .nullish()
-    .describe("The period the baseline is per. 'ten hours a month' is 10 per month."),
+    .describe(
+      "The period the baseline is per, time_saved only. 'ten hours a month' is 10 per month. Leave empty for outcome — its unit carries the basis.",
+    ),
   baselineEstimated: z
     .boolean()
     .nullish()
@@ -152,7 +154,9 @@ export const proposalSchema = z.object({
   baselineUnit: z
     .string()
     .nullish()
-    .describe("'hours' for time_saved, '%' for revenue; free text only when the value type is unknown"),
+    .describe(
+      "'hours' for time_saved, '%' for revenue. For outcome, free text that carries its own basis, e.g. 'days per case' or '% of tickets'; free text too when the value type is unknown.",
+    ),
   expectedValue: z
     .number()
     .nullish()

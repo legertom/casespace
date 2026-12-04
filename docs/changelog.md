@@ -42,6 +42,23 @@ in-app report it came from.
 
 ---
 
+## 2026-12-04
+
+### Log a workflow that makes things faster, not just one that saves hours
+
+If your workflow's win is that something takes less time end to end — an
+IDM case that used to stay open 5.5 days now closes in 2 — you can log it as
+an **Outcome**, in its own unit, like "days per case". Casespace shows the
+change (*5.5 → 2 days per case, 64% lower*) instead of an ROI percentage,
+because days a case sits open aren't hours anyone spent. Before this, the
+form only offered Time saved or Revenue, locked the unit to hours, and
+turned elapsed days into an hours-saved ROI that didn't mean anything.
+Time saved now says plainly that it means hands-on hours, and if what
+you're measuring sounds like elapsed time, the form suggests Outcome. The
+Coach knows the difference too, and asks whether a duration is hands-on
+time or calendar time before it records one. If the workflow also saves
+people hands-on hours, log those on their own linked Time saved record.
+
 ## 2026-12-02
 
 ### Admins hear when a record's ROI is scored, and it shows in Activity

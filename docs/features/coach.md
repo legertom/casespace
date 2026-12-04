@@ -4,7 +4,7 @@ surface:
   - /coach
   - /api/coach
 audience: everyone
-updated: 2026-12-02
+updated: 2026-12-04
 code:
   - src/app/(app)/coach/page.tsx
   - src/app/api/coach/route.ts
@@ -269,6 +269,14 @@ hand?") and records that as an estimate, flagged as one. And when the
 numbers are there, it calls `calculate_roi` and quotes what comes back, so
 its percentage is the record page's percentage. If ROI isn't knowable, the
 record gets marked not-yet-measurable with a revisit date rather than a guess.
+
+**It won't turn elapsed time into hours.** Days a case stays open, a
+turnaround, time to resolve — those are an **outcome**, recorded in their
+own unit ("days per case") and reported as their change, never fed to
+`calculate_roi`. Given a duration, the Coach asks whether it is hands-on
+time or how long things take end to end before it records anything. If a
+workflow does both, the hours saved go on their own linked time-saved
+record. See [gates and ROI](../concepts/gates-and-roi.md#rules-that-surprise-people).
 
 **Discovery has no calculator.** `calculate_roi` is in every mode but that
 one, on purpose: a Discovery conversation must not steer toward building,

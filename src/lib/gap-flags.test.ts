@@ -71,4 +71,14 @@ describe("gap flags", () => {
       computeGapFlags({ ...launched, status: "in_testing", valueType: "time_saved" }),
     ).not.toContain("No expected ROI at launch");
   });
+
+  it("asks a launched outcome for its expected change — never for an ROI", () => {
+    const launched = { title: "T", description: "D", status: "launched" as const };
+    const flags = computeGapFlags({ ...launched, valueType: "outcome" });
+    expect(flags).toContain("No expected change at launch");
+    expect(flags).not.toContain("No expected ROI at launch");
+    expect(
+      computeGapFlags({ ...launched, valueType: "outcome", expectedValue: 2 }),
+    ).not.toContain("No expected change at launch");
+  });
 });

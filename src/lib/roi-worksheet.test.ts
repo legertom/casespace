@@ -80,6 +80,22 @@ describe("parseRoiWorksheet", () => {
     expect(parseRoiWorksheet("Met with Lotte about the metrics pull; takes her ages.")).toBeNull();
   });
 
+  it("doesn't force time saved on a Productivity entry whose baseline isn't hours", () => {
+    // The IDM report: the module has no "outcome", so case-open days arrive
+    // as Productivity. Read as hours, they would compute a meaningless ROI.
+    const out = parseRoiWorksheet(
+      "CaseSpace entry — IDM case triage\nValue type: Productivity\nMetric that should move: Average elapsed days an IDM case stays open\nBaseline: 5.5 days/case\nExpected improvement: 60% of that time removed → 3.3 days\nBuild: 30 h × $75 = $2,250",
+    );
+    expect(out).not.toHaveProperty("valueType");
+    expect(out).not.toHaveProperty("baselineUnit");
+    expect(out).not.toHaveProperty("expectedValue");
+    expect(out).toMatchObject({
+      title: "IDM case triage",
+      baselineMetric: "Average elapsed days an IDM case stays open",
+      buildHours: 30,
+    });
+  });
+
   it("accepts a plain hyphen in the header and a weekly baseline", () => {
     const out = parseRoiWorksheet(
       "CaseSpace entry - Weekly digest\nValue type: Productivity\nBaseline: 2.5 h/week\nExpected improvement: 80% of that time removed → 104 h/year\nBuild: 12 h × $75 = $900",

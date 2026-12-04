@@ -37,8 +37,10 @@ import {
 import {
   calculateRoi,
   fmtHours,
+  fmtOutcomeChange,
   fmtPayback,
   fmtPct,
+  outcomeChange,
   type BaselinePeriod,
   type ValueType,
 } from "./roi";
@@ -92,12 +94,18 @@ const numFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
  * on an open surface.
  *
  * A time-saved case reads as the readout does (year-one ROI, payback, hours
- * a year). Anything else — a revenue rate, an untyped record, a time-saved
- * case still missing an input — has no percentage to show, so it reads as
- * before and after in the record's own unit.
+ * a year). An outcome reads as its change, in its own unit and never in
+ * hours: "5.5 → 2 days per case (64% lower)". Anything else — a revenue
+ * rate, an untyped record, a time-saved case still missing an input — has
+ * no percentage to show, so it reads as before and after in the record's
+ * own unit.
  */
 export function actualRoiLine(uc: ScoredFields): string | null {
   if (uc.postValue === null) return null;
+  if (uc.valueType === "outcome") {
+    const c = outcomeChange(uc.baselineValue, uc.postValue);
+    if (c) return fmtOutcomeChange(c, uc.baselineUnit);
+  }
   const roi = calculateRoi({ ...uc, afterValue: uc.postValue });
   if (roi.ok) {
     const f = roi.figures;

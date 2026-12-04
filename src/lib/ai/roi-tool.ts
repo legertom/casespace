@@ -29,12 +29,14 @@ export const roiToolInputSchema = z.object({
     .enum(VALUE_TYPES)
     .nullish()
     .describe(
-      "time_saved computes a percentage. revenue does not — the tool says why, and the case is reported as counts and rates.",
+      "time_saved computes a percentage. revenue and outcome do not — the tool says why. A revenue case is reported as counts and rates; an outcome (days a case stays open, a same-day rate) as the change in its own unit.",
     ),
   baselineValue: z
     .number()
     .nullish()
-    .describe("Hours per period the work takes today, by hand. Only a number the human gave, estimated or measured."),
+    .describe(
+      "Hands-on staff hours per period the work takes today, by hand. Only a number the human gave, estimated or measured. Never elapsed or calendar time — how long a case stays open is an outcome, not hours.",
+    ),
   baselinePeriod: z
     .enum(BASELINE_PERIODS)
     .nullish()
@@ -43,7 +45,7 @@ export const roiToolInputSchema = z.object({
     .number()
     .nullish()
     .describe(
-      "Hours per period with the workflow in place — the expected figure at launch, or the actual one measured on the revisit date. Same period as the baseline.",
+      "Hands-on hours per period with the workflow in place — the expected figure at launch, or the actual one measured on the revisit date. Same period as the baseline. Never elapsed or calendar time.",
     ),
   buildHours: z
     .number()
@@ -63,7 +65,8 @@ export const ROI_TOOL_DESCRIPTION =
   "Kate's ROI arithmetic, in hours: (hours saved a year − build hours) ÷ build hours × 100, with payback in months and the year-two figure. " +
   "Call it as soon as you have a baseline, an after-value and build hours from the human — never do this arithmetic yourself, and never call it with a number the human did not give. " +
   "A plain 'saves 4 hours a month' is a baseline of 4 per month with an after-value of 0; 'took 10 hours, now takes 1' is baseline 10, after 1. " +
-  "Quote what it returns. It writes nothing to any record. For a revenue case it returns why there is no percentage.";
+  "Only hands-on hours people spend go in. Elapsed time — days a case stays open, turnaround, time to resolution — is never hours saved: that is an outcome, and this tool does not compute it. " +
+  "Quote what it returns. It writes nothing to any record. For a revenue or outcome case it returns why there is no percentage.";
 
 /** What the model reads back: the figures, one quotable line, and a draft sentence. */
 export function calculateRoiForCoach(input: RoiToolInput) {

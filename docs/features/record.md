@@ -4,7 +4,7 @@ surface:
   - /use-cases/[id]
   - /use-cases/[id]/edit
 audience: everyone
-updated: 2026-12-02
+updated: 2026-12-04
 code:
   - src/app/(app)/use-cases/[id]/page.tsx
   - src/app/(app)/use-cases/[id]/edit/page.tsx
@@ -14,6 +14,7 @@ code:
   - src/components/record/record-worksheet.tsx
   - src/components/record/record-roi.tsx
   - src/components/record/roi-readout.tsx
+  - src/components/record/outcome-readout.tsx
   - src/components/record/record-activity.tsx
   - src/lib/activity.ts
   - src/components/record/record-credit.tsx
@@ -57,7 +58,9 @@ whoever owns it.
   positive/negative). All three steps are always shown and every field is
   inline-editable; the step matching the record's stage opens first. For a
   time-saved case the expected and actual figures are worked out in hours
-  beside the inputs. The header offers one Coach door for ROI, labelled by
+  beside the inputs; for an outcome, the change in its own unit (*5.5 → 2
+  days per case*), with no ROI percentage. A time-saved measure that reads
+  like elapsed time gets a note suggesting Outcome. The header offers one Coach door for ROI, labelled by
   what the record still needs (`roiCoachAction()` in `src/lib/roi.ts`):
   **Score the ROI with the Coach** while the checklist is incomplete — the
   Coach walks you through Kate's method from wherever the record stands and

@@ -1,15 +1,26 @@
 import { describe, expect, it } from "vitest";
 import {
+  actualChange,
   actualRoi,
   baselineUnitFor,
   calculateRoi,
+  expectedChange,
   expectedRoi,
   fmtHours,
+  fmtMeasure,
+  fmtOutcomeChange,
   fmtPayback,
   fmtPct,
   isRevisitDue,
+  looksLikeElapsedTime,
   netImpactDraft,
+  outcomeChange,
+  outcomeChangePhrase,
+  outcomeDirection,
+  outcomeImpactDraft,
   pctRemoved,
+  periodFor,
+  unitAfterTypeChange,
   roiCoachAction,
   roiReadoutLine,
   roiStepFor,
@@ -130,8 +141,16 @@ describe("calculateRoi — what it refuses to compute", () => {
     });
     expect(calculateRoi({ ...base, valueType: "revenue" })).toEqual({
       ok: false,
-      reason: "not_time_saved",
+      reason: "revenue_case",
     });
+  });
+
+  it("never computes an hours ROI for an outcome, whatever numbers it holds", () => {
+    // The IDM report: 5.5 days a case stays open, expected 2. Read as hours
+    // per month this would be 42 hours saved a year — and a made-up ROI.
+    expect(
+      calculateRoi({ ...base, valueType: "outcome", baselineValue: 5.5, afterValue: 2 }),
+    ).toEqual({ ok: false, reason: "outcome_case" });
   });
 
   it("names the first missing input, in the order the form asks", () => {
@@ -225,7 +244,146 @@ describe("formatting", () => {
   it("fixes the unit for a value type and leaves it free otherwise", () => {
     expect(baselineUnitFor("time_saved")).toBe("hours");
     expect(baselineUnitFor("revenue")).toBe("%");
+    expect(baselineUnitFor("outcome")).toBeNull();
     expect(baselineUnitFor(null)).toBeNull();
+  });
+});
+
+describe("outcomes — a measure in its own unit", () => {
+  it("reads which way is better from the expected value", () => {
+    expect(outcomeDirection(5.5, 2)).toBe("lower");
+    expect(outcomeDirection(40, 60)).toBe("higher");
+    expect(outcomeDirection(5.5, 5.5)).toBeNull();
+    expect(outcomeDirection(5.5, null)).toBeNull();
+    expect(outcomeDirection(null, 2)).toBeNull();
+  });
+
+  it("measures the change against the baseline, and against the plan", () => {
+    const c = outcomeChange(5.5, 2, 2)!;
+    expect(c.delta).toBeCloseTo(-3.5);
+    expect(c.pctChange).toBeCloseTo(-63.64, 1);
+    expect(c.onPlan).toBe(true);
+    // Measured worse than the baseline, when the plan said lower.
+    expect(outcomeChange(5.5, 6, 2)!.onPlan).toBe(false);
+    // Unchanged is not on plan.
+    expect(outcomeChange(5.5, 5.5, 2)!.onPlan).toBe(false);
+    // Higher is better for a rate.
+    expect(outcomeChange(40, 55, 60)!.onPlan).toBe(true);
+  });
+
+  it("makes no judgement without a plan, and no percentage from a zero baseline", () => {
+    expect(outcomeChange(5.5, 2)!.onPlan).toBeNull();
+    expect(outcomeChange(0, 3)!.pctChange).toBeNull();
+    expect(outcomeChange(null, 2)).toBeNull();
+    expect(outcomeChange(5.5, null)).toBeNull();
+  });
+
+  it("reads expected and actual off an outcome record only", () => {
+    const uc = {
+      valueType: "outcome" as const,
+      baselineValue: 5.5,
+      baselinePeriod: null,
+      expectedValue: 2,
+      postValue: 3,
+      buildHours: 40,
+      maintenanceHoursPerYear: null,
+    };
+    expect(expectedChange(uc)!.after).toBe(2);
+    expect(actualChange(uc)!.after).toBe(3);
+    expect(actualChange(uc)!.onPlan).toBe(true);
+    expect(expectedRoi(uc).ok).toBe(false);
+    expect(actualChange({ ...uc, valueType: "time_saved" })).toBeNull();
+    expect(expectedChange({ ...uc, valueType: null })).toBeNull();
+  });
+
+  it("spells the change in the measure's own unit", () => {
+    const c = outcomeChange(5.5, 2, 2)!;
+    expect(fmtMeasure(5.5, "days per case")).toBe("5.5 days per case");
+    expect(fmtMeasure(40, "%")).toBe("40%");
+    expect(fmtMeasure(3, null)).toBe("3");
+    expect(outcomeChangePhrase(c, "days per case")).toBe("64% lower");
+    expect(fmtOutcomeChange(c, "days per case")).toBe("5.5 → 2 days per case (64% lower)");
+  });
+
+  it("speaks a rate's change in points, not a percentage of a percentage", () => {
+    const c = outcomeChange(40, 60, 60)!;
+    expect(outcomeChangePhrase(c, "%")).toBe("20 points higher");
+    expect(outcomeChangePhrase(outcomeChange(40, 41)!, "% same day")).toBe("1 point higher");
+    expect(fmtOutcomeChange(c, "%")).toBe("40% → 60% (20 points higher)");
+  });
+
+  it("falls back to the raw difference from a zero baseline, and says no change", () => {
+    expect(outcomeChangePhrase(outcomeChange(0, 3)!, "escalations a week")).toBe(
+      "3 escalations a week higher",
+    );
+    expect(outcomeChangePhrase(outcomeChange(4, 4)!, "days")).toBe("no change");
+  });
+
+  it("drafts a net-impact sentence with no hours and no ROI", () => {
+    const c = outcomeChange(5.5, 2, 2)!;
+    const s = outcomeImpactDraft(c, "days per case", "average elapsed days an IDM case stays open");
+    expect(s).toBe(
+      "Average elapsed days an IDM case stays open: from 5.5 days per case to 2 days per case, 64% lower.",
+    );
+    expect(s).not.toMatch(/hour|ROI|\$/);
+    expect(outcomeImpactDraft(outcomeChange(4, 4)!, "days", null)).toBe(
+      "The measure: unchanged at 4 days.",
+    );
+  });
+});
+
+describe("switching value type", () => {
+  it("gives a fixed type its own unit, whatever was there", () => {
+    expect(unitAfterTypeChange("outcome", "time_saved", "days per case")).toBe("hours");
+    expect(unitAfterTypeChange(null, "revenue", "deals")).toBe("%");
+  });
+
+  it("drops the old fixed unit on the way into Outcome, and keeps a written one", () => {
+    expect(unitAfterTypeChange("time_saved", "outcome", "hours")).toBeNull();
+    expect(unitAfterTypeChange("revenue", null, "%")).toBeNull();
+    expect(unitAfterTypeChange(null, "outcome", "days per case")).toBe("days per case");
+    expect(unitAfterTypeChange("time_saved", "outcome", " ")).toBeNull();
+  });
+
+  it("keeps a period only where the type has one", () => {
+    expect(periodFor("time_saved", "month")).toBe("month");
+    expect(periodFor(null, "month")).toBe("month");
+    expect(periodFor("outcome", "month")).toBeNull();
+    expect(periodFor("revenue", "year")).toBeNull();
+    expect(periodFor("time_saved", undefined)).toBeNull();
+  });
+});
+
+describe("looksLikeElapsedTime — the nudge toward Outcome", () => {
+  it("notices end-to-end durations", () => {
+    for (const m of [
+      "Average elapsed days per IDM case",
+      "How long an IDM case stays open",
+      "Median redline turnaround",
+      "Days to first full RFP draft",
+      "Time to resolution",
+      "Ticket cycle time",
+      "First response time",
+      "SLA breaches",
+    ]) {
+      expect(looksLikeElapsedTime(m), m).toBe(true);
+    }
+    expect(looksLikeElapsedTime("Per IDM case", "business days")).toBe(true);
+  });
+
+  it("stays quiet on hands-on hours and on a period", () => {
+    for (const m of [
+      "Hours BizOps spends pulling metrics for the monthly review",
+      "Hours per week pulling metrics",
+      "Hours a month of manual QA",
+      "Hands-on hours per case, which take two days end to end",
+      "Staff hours per onboarding",
+      "Demo-to-close win rate",
+      "",
+    ]) {
+      expect(looksLikeElapsedTime(m), m).toBe(false);
+    }
+    expect(looksLikeElapsedTime(null, null)).toBe(false);
   });
 });
 

@@ -23,7 +23,12 @@ import {
   SUCCESS_MET_LABELS,
 } from "@/lib/domain";
 import {
+  baselineUnitFor,
+  expectedChange,
   expectedRoi,
+  fmtMeasure,
+  fmtOutcomeChange,
+  periodFor,
   roiReadoutLine,
   VALUE_TYPE_LABELS,
 } from "@/lib/roi";
@@ -53,7 +58,7 @@ interface BaseProps {
 }
 
 function expectedReadout(p: Proposal): string | null {
-  const r = expectedRoi({
+  const fields = {
     valueType: p.valueType ?? null,
     baselineValue: p.baselineValue ?? null,
     baselinePeriod: p.baselinePeriod ?? null,
@@ -61,8 +66,22 @@ function expectedReadout(p: Proposal): string | null {
     postValue: p.postValue ?? null,
     buildHours: p.buildHours ?? null,
     maintenanceHoursPerYear: p.maintenanceHoursPerYear ?? null,
-  });
+  };
+  // An outcome never becomes an hours ROI: the card shows the change in its
+  // own unit, as the record page will.
+  if (p.valueType === "outcome") {
+    const c = expectedChange(fields);
+    return c ? `Expected change: ${fmtOutcomeChange(c, p.baselineUnit)}` : null;
+  }
+  const r = expectedRoi(fields);
   return r.ok ? roiReadoutLine(r.figures, "Expected") : null;
+}
+
+/** "10 hours per month", "5.5 days per case" — a period only where the type has one. */
+function measure(p: Proposal, v: number): string {
+  const unit = baselineUnitFor(p.valueType) ?? p.baselineUnit ?? "";
+  const period = periodFor(p.valueType, p.baselinePeriod);
+  return `${fmtMeasure(v, unit)}${period ? ` per ${period}` : ""}`.trim();
 }
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
@@ -269,7 +288,7 @@ export function ProposalCard({
             proposal.baselineValue != null
               ? [
                   proposal.baselineMetric,
-                  `${proposal.baselineValue} ${proposal.baselineUnit ?? ""}${proposal.baselinePeriod ? ` per ${proposal.baselinePeriod}` : ""}`.trim(),
+                  measure(proposal, proposal.baselineValue),
                   proposal.baselineEstimated === true
                     ? "(estimated)"
                     : proposal.baselineEstimated === false
@@ -285,7 +304,7 @@ export function ProposalCard({
           label="Expected"
           value={
             proposal.expectedValue != null
-              ? `${proposal.expectedValue} ${proposal.baselineUnit ?? ""}${proposal.baselinePeriod ? ` per ${proposal.baselinePeriod}` : ""}`.trim()
+              ? measure(proposal, proposal.expectedValue)
               : null
           }
         />
@@ -293,13 +312,16 @@ export function ProposalCard({
           label="Actual"
           value={
             proposal.postValue != null
-              ? `${proposal.postValue} ${proposal.baselineUnit ?? ""}${proposal.baselinePeriod ? ` per ${proposal.baselinePeriod}` : ""}`.trim()
+              ? measure(proposal, proposal.postValue)
               : null
           }
         />
         {/* Worked out here from the numbers on the card, never typed by the
             model — the same function the record page will use once it saves. */}
-        <Row label="ROI" value={expectedReadout(proposal)} />
+        <Row
+          label={proposal.valueType === "outcome" ? "Change" : "ROI"}
+          value={expectedReadout(proposal)}
+        />
         <Row
           label="Revisit"
           value={

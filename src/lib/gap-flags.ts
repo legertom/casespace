@@ -29,6 +29,14 @@ export function computeGapFlags(input: Partial<UseCaseCreateInput>): string[] {
     input.expectedValue == null
   )
     gaps.push("No expected ROI at launch");
+  // The same prompt for an outcome, in its own words: it has no ROI, but it
+  // should still say what it expects the measure to move to.
+  if (
+    input.valueType === "outcome" &&
+    input.status === "launched" &&
+    input.expectedValue == null
+  )
+    gaps.push("No expected change at launch");
   if (!input.gateAdoption && !input.adoptionEvidence?.trim())
     gaps.push("No adoption evidence beyond the authors");
   return gaps;

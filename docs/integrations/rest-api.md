@@ -6,7 +6,7 @@ surface:
   - /api/v1/progress
   - /api/v1/roster
 audience: engineering
-updated: 2026-10-21
+updated: 2026-12-04
 code:
   - src/app/api/v1/use-cases/route.ts
   - src/app/api/v1/use-cases/[id]/route.ts
@@ -83,7 +83,7 @@ these render as clickable links inside the app.
 ## ROI fields
 
 The `roi` block carries Kate's method in two halves. The plan:
-`valueType` (`time_saved` | `revenue` | null for "not sure yet"),
+`valueType` (`time_saved` | `revenue` | `outcome` | null for "not sure yet"),
 `baselineMetric`, `baselineValue`, `baselineUnit`, `baselinePeriod`
 (`week` | `month` | `quarter` | `year`), `baselineEstimated`,
 `measurementMethod`, `buildHours`, `expectedValue`,
@@ -95,7 +95,16 @@ Two computed objects come back with every record, `expected` and `actual`:
 `{ computed: true, hoursSavedPerYear, yearOneRoiPct, paybackMonths,
 yearTwoRoiPct, twoYearRoiPct }`, or `{ computed: false, missing }` naming
 the first input that isn't there. They compute only for `time_saved` cases,
-in hours — the API never carries a dollar figure. See
+in hours — the API never carries a dollar figure. For a revenue case
+`missing` is `revenue_case` (it was `not_time_saved` before 2026-12-04);
+for an outcome, `outcome_case`.
+
+An outcome is reported in its own unit instead, under `change`:
+`{ expected, actual }`, each `{ before, after, delta, pctChange, onPlan }`
+or null. `onPlan` reads the change against the expected value — null when
+there is none. `change` is null on both sides for every other value type.
+Time saved always stores `baselineUnit` "hours" and revenue "%", whatever
+was sent; only time saved keeps a `baselinePeriod`. See
 [gates and ROI](../concepts/gates-and-roi.md#kates-method-in-hours).
 
 ## Status is not settable here

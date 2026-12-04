@@ -79,7 +79,8 @@ export function parseRoiWorksheet(text: string): WorksheetFields | null {
   if (name && !/^\(workflow name\)$/i.test(name)) out.title = name;
 
   const type = line(text, "Value type");
-  if (type && /^productivity$/i.test(type)) out.valueType = "time_saved";
+  const productivity = Boolean(type && /^productivity$/i.test(type));
+  if (productivity) out.valueType = "time_saved";
   else if (type && /^revenue$/i.test(type)) out.valueType = "revenue";
 
   const metric = line(text, "Metric that should move");
@@ -98,6 +99,12 @@ export function parseRoiWorksheet(text: string): WorksheetFields | null {
     } else if (rate) {
       out.baselineValue = num(rate[1]);
       out.baselineUnit = "%";
+    } else if (productivity) {
+      // The module only knows Productivity and Revenue, so a service outcome
+      // ("5.5 days/case") arrives labelled Productivity. Time saved would
+      // read those days as hours and compute an ROI from them; leave the
+      // type unset for the person (or the notes model) to choose.
+      delete out.valueType;
     }
   }
 
