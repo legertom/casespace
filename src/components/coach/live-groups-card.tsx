@@ -31,10 +31,10 @@ export function ChosenLiveGroups({ output }: { output: unknown }) {
     if (parsed.kind === "live_groups_choice" && Array.isArray(parsed.groups) &&
       parsed.groups.every((group) => Array.isArray(group.names))) choice = parsed;
   } catch { /* Earlier conversations may contain plain text output. */ }
-  if (!choice) return <div className="my-3 rounded-md border border-hairline-strong p-3 text-sm">{String(output)}</div>;
+  if (!choice) return <div className="card my-3 p-4 text-sm">{String(output)}</div>;
   return (
-    <section className="my-3 rounded-md border border-hairline-strong p-3 text-sm" aria-label="Chosen live groups">
-      <h3 className="font-medium text-ink">Chosen live groups · {choice.method === "jev" ? "Jev" : "Claude Opus"}</h3>
+    <section className="card my-3 p-4 text-sm" aria-label="Chosen live groups">
+      <h3 className="font-serif text-lg leading-snug tracking-tight text-ink">Chosen live groups · {choice.method === "jev" ? "Jev" : "Claude Opus"}</h3>
       <ol className="mt-2 space-y-2">
         {choice.groups.map((group, i) => (
           <li key={i}>
@@ -49,7 +49,7 @@ export function ChosenLiveGroups({ output }: { output: unknown }) {
         ))}
       </ol>
       <p className="mt-3 text-ink-muted">Ask each group to find a shared thread in their work. Then give everyone a turn to share the obstacle they brought and choose one next step together.</p>
-      {choice.runId && <Link href={`/groups/${choice.runId}`} className="mt-2 inline-block text-accent underline underline-offset-2">Open saved explanation report</Link>}
+      {choice.runId && <Link href={`/groups/${choice.runId}`} className="mt-2 inline-block font-medium text-accent-deep underline underline-offset-2">Open saved explanation report</Link>}
     </section>
   );
 }
@@ -147,12 +147,12 @@ export function LiveGroupsCard({ onDecision }: { onDecision: (result: string) =>
   const names = new Map(context?.attendees.map((lead) => [lead.id, lead.name]) ?? []);
 
   return (
-    <section className="my-3 rounded-lg border border-hairline-strong bg-paper p-4" aria-label="Form live AI Leads groups">
-      <h3 className="font-serif text-lg text-ink">Form live groups</h3>
+    <section className="card my-3 p-4" aria-label="Form live AI Leads groups">
+      <h3 className="font-serif text-lg leading-snug tracking-tight text-ink">Form live groups</h3>
       <p className="mt-1 text-sm text-ink-muted">
         Click the AI Leads here today. Review their recorded work, then compare two groupings. Each method run saves automatically.
       </p>
-      <Link href="/groups" className="mt-2 inline-block text-xs text-accent underline underline-offset-2">View saved grouping attempts</Link>
+      <Link href="/groups" className="mt-2 inline-block text-xs font-medium text-accent-deep underline underline-offset-2">View saved grouping attempts</Link>
       {loading && <p className="mt-3 text-sm text-ink-faint">Loading the AI Leads roster…</p>}
       {!loading && [...byDepartment.entries()].map(([department, members]) => (
         <div key={department} className="mt-4">
@@ -169,10 +169,11 @@ export function LiveGroupsCard({ onDecision }: { onDecision: (result: string) =>
                   aria-pressed={active}
                   onClick={() => toggle(lead.id)}
                   disabled={Boolean(chosen || running || reviewing)}
-                  className={`rounded-md border px-2.5 py-1.5 text-sm ${active
-                    ? "border-accent bg-accent-wash text-ink"
-                    : "border-hairline-strong text-ink-muted hover:bg-surface"}`}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm transition-colors disabled:cursor-not-allowed ${active
+                    ? "border-accent bg-accent font-medium text-paper"
+                    : "border-hairline-strong bg-paper text-ink-muted hover:border-accent hover:text-accent-deep"}`}
                 >
+                  {active && <span aria-hidden>✓</span>}
                   {lead.name}
                 </button>
               );
@@ -186,7 +187,7 @@ export function LiveGroupsCard({ onDecision }: { onDecision: (result: string) =>
           type="button"
           onClick={() => void review()}
           disabled={selected.length < 2 || reviewing || Boolean(running)}
-          className="mt-5 rounded-md bg-ink px-3.5 py-2 text-sm text-paper disabled:opacity-50"
+          className="btn-primary mt-5 disabled:pointer-events-none disabled:opacity-50"
         >
           {reviewing ? "Reading use cases…" : `Review use cases for ${selected.length} selected leads`}
         </button>
@@ -200,14 +201,14 @@ export function LiveGroupsCard({ onDecision }: { onDecision: (result: string) =>
           </p>
           <div className="mt-3 max-h-80 space-y-3 overflow-y-auto pr-2">
             {context.attendees.map((lead) => (
-              <div key={lead.id} className="rounded-md border border-hairline p-2.5">
+              <div key={lead.id} className="rounded-md border border-hairline bg-surface p-3">
                 <p className="font-medium text-ink">{lead.name} <span className="font-normal text-ink-faint">· {lead.cases.length} use cases</span></p>
                 {lead.cases.length === 0 && <p className="mt-1 text-xs text-ink-faint">No credited use cases yet.</p>}
                 {lead.cases.map((uc) => (
                   <details key={uc.id} className="mt-1 text-xs">
-                    <summary className="cursor-pointer text-accent">{uc.title} ({uc.role})</summary>
+                    <summary className="cursor-pointer text-accent-deep">{uc.title} ({uc.role})</summary>
                     <p className="mt-1 text-ink-muted">{uc.description}</p>
-                    <Link href={`/use-cases/${uc.id}`} className="mt-1 inline-block underline underline-offset-2">Open record</Link>
+                    <Link href={`/use-cases/${uc.id}`} className="mt-1 inline-block font-medium text-accent-deep underline underline-offset-2">Open record</Link>
                   </details>
                 ))}
               </div>
@@ -215,10 +216,10 @@ export function LiveGroupsCard({ onDecision }: { onDecision: (result: string) =>
           </div>
           {!chosen && (
             <div className="mt-4 flex flex-wrap gap-2">
-              <button type="button" onClick={() => void form("jev")} disabled={Boolean(running)} className="rounded-md border border-hairline-strong px-3 py-2 text-sm hover:bg-surface disabled:opacity-50">
+              <button type="button" onClick={() => void form("jev")} disabled={Boolean(running)} className="btn-secondary disabled:pointer-events-none disabled:opacity-50">
                 {running === "jev" ? "Jev is choosing…" : "Method A · Jev"}
               </button>
-              <button type="button" onClick={() => void form("opus")} disabled={Boolean(running)} className="rounded-md border border-hairline-strong px-3 py-2 text-sm hover:bg-surface disabled:opacity-50">
+              <button type="button" onClick={() => void form("opus")} disabled={Boolean(running)} className="btn-secondary disabled:pointer-events-none disabled:opacity-50">
                 {running === "opus" ? "Claude Opus is grouping…" : "Method B · Claude Opus"}
               </button>
             </div>
@@ -230,9 +231,9 @@ export function LiveGroupsCard({ onDecision }: { onDecision: (result: string) =>
         const plan = plans[method];
         if (!plan) return null;
         return (
-          <div key={method} className="mt-4 rounded-md border border-hairline-strong p-3">
+          <div key={method} className="mt-4 rounded-lg border border-hairline bg-surface p-4">
             <h4 className="font-medium text-ink">{method === "jev" ? "Method A · Jev" : "Method B · Claude Opus"}</h4>
-            {runs[method] && <p className="mt-1 text-xs text-ink-muted">Saved automatically · <Link href={`/groups/${runs[method].id}`} className="text-accent underline underline-offset-2">Open explanation report</Link></p>}
+            {runs[method] && <p className="mt-1 text-xs text-ink-muted">Saved automatically · <Link href={`/groups/${runs[method].id}`} className="font-medium text-accent-deep underline underline-offset-2">Open explanation report</Link></p>}
             {plan.note && <p className="mt-1 text-xs text-ink-faint">{plan.note}</p>}
             <ol className="mt-2 space-y-2 text-sm">
               {plan.groups.map((group, i) => (
@@ -247,13 +248,13 @@ export function LiveGroupsCard({ onDecision }: { onDecision: (result: string) =>
                 </li>
               ))}
             </ol>
-            {!chosen && <button type="button" onClick={() => choose(method)} className="mt-3 rounded-md bg-ink px-3 py-1.5 text-xs text-paper">Use this plan</button>}
-            {chosen === method && <p className="mt-2 text-xs text-ink-muted">Chosen for this meeting.</p>}
+            {!chosen && <button type="button" onClick={() => choose(method)} className="btn-primary mt-3">Use this plan</button>}
+            {chosen === method && <p className="mt-2 text-xs font-medium text-accent-deep"><span aria-hidden>✓ </span>Chosen for this meeting.</p>}
           </div>
         );
       })}
 
-      {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-r-md border-l-2 border-accent bg-accent-wash px-3 py-2 text-sm text-ink">{error}</p>}
     </section>
   );
 }

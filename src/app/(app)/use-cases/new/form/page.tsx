@@ -9,6 +9,7 @@ import {
   listTeams,
 } from "@/server/reference";
 import { UseCaseForm } from "@/components/use-case-form";
+import { PageHeader } from "@/components/ui/page-header";
 import type { Department } from "@/lib/domain";
 import type { UseCaseCreateInput } from "@/lib/use-case-input";
 
@@ -32,12 +33,17 @@ export default async function NewUseCaseFormPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-4xl tracking-tight">Log a use case</h1>
-      <p className="mt-2 max-w-xl text-ink-muted">
-        Only the title and &ldquo;What it does&rdquo; are required — saving a
-        half-filled record early is expected. You can return and edit
-        everything as the work evolves.
-      </p>
+      <PageHeader
+        eyebrow="Log a use case"
+        title="Fill in the form"
+        lede={
+          <>
+            Only the title and &ldquo;What it does&rdquo; are required —
+            saving a half-filled record early is expected. You can return and
+            edit everything as the work evolves.
+          </>
+        }
+      />
       <div className="mt-10">
         <UseCaseForm
           people={people}

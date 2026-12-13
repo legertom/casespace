@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { AI_NOT_CONFIGURED_MESSAGE, aiConfigured } from "@/lib/ai/config";
 import { requireUser } from "@/lib/current-user";
 import { canCreateUseCase } from "@/lib/permissions";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata = { title: "Log a use case" };
 
@@ -63,38 +64,62 @@ function FormIcon() {
   );
 }
 
+/**
+ * One door. The whole card is the link; the button at its foot is a visual
+ * cue, not a second control, so each door is one tab stop. `primary` marks
+ * the door the page wants most — the Coach when it's awake, else the form.
+ */
 function Card({
   href,
   title,
   icon,
+  cta,
+  primary = false,
   children,
 }: {
   href: string;
   title: string;
   icon: React.ReactNode;
+  cta: string;
+  primary?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <Link
       href={href}
-      className="group flex gap-5 rounded-lg border border-hairline bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-md"
+      className={`card group flex flex-col p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-lift md:p-7 ${
+        primary ? "border-accent/40 ring-1 ring-accent/15" : ""
+      }`}
     >
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-accent-wash text-accent-deep transition-colors group-hover:bg-accent group-hover:text-white">
+      <span
+        className={`flex size-12 shrink-0 items-center justify-center rounded-lg transition-colors ${
+          primary
+            ? "bg-accent text-paper"
+            : "bg-accent-wash text-accent-deep group-hover:bg-accent group-hover:text-paper"
+        }`}
+      >
         {icon}
       </span>
-      <span className="min-w-0">
-        <span className="flex items-baseline gap-2">
-          <h2 className="font-serif text-2xl leading-snug">{title}</h2>
+      <h2 className="mt-5 font-serif text-2xl leading-snug tracking-tight text-ink group-hover:text-accent-deep">
+        {title}
+      </h2>
+      <p className="mt-2 text-sm leading-relaxed text-ink-muted">{children}</p>
+      <span className="mt-auto pt-6">
+        <span
+          className={
+            primary
+              ? "btn-primary group-hover:bg-accent-deep"
+              : "btn-secondary group-hover:border-accent group-hover:text-accent-deep"
+          }
+        >
+          {cta}
           <span
             aria-hidden
-            className="-translate-x-1 text-lg text-accent opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
           >
             &rarr;
           </span>
         </span>
-        <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-          {children}
-        </p>
       </span>
     </Link>
   );
@@ -115,21 +140,24 @@ export default async function NewUseCasePage({
   const ai = aiConfigured();
 
   return (
-    <div className="max-w-2xl">
-      <h1 className="font-serif text-4xl tracking-tight">Log a use case</h1>
-      <p className="mt-3 max-w-prose text-ink-muted">
-        Three ways in — all of them land as the same record. Only a title and
-        a description are required, so save early and come back as the work
-        evolves. Everything stays editable.
-      </p>
+    <div>
+      <PageHeader
+        eyebrow="Log a use case"
+        title="Three ways in, one record"
+        lede="All of them land as the same record. Only a title and a description are required, so save early and come back as the work evolves. Everything stays editable."
+      />
 
-      <div className="mt-10 space-y-4">
+      <div
+        className={`mt-10 grid gap-5 ${ai ? "lg:grid-cols-3" : "md:grid-cols-2"}`}
+      >
         {ai ? (
           <>
             <Card
               href="/coach?intent=wizard"
               title="Walk me through it"
               icon={<CoachIcon />}
+              cta="Start with the Coach"
+              primary
             >
               A guided conversation with the Coach — one question at a time,
               and nothing saves until you approve it. Best if you&rsquo;re
@@ -139,6 +167,7 @@ export default async function NewUseCasePage({
               href="/use-cases/from-notes"
               title="Start from your notes"
               icon={<NotesIcon />}
+              cta="Paste your notes"
             >
               Paste what you already have: Granola notes, a doc excerpt, a
               Slack thread. The parser pre-fills every field it can defend
@@ -147,7 +176,7 @@ export default async function NewUseCasePage({
             </Card>
           </>
         ) : (
-          <div className="rounded-lg border border-hairline p-6 text-sm text-ink-muted">
+          <div className="rounded-lg border border-dashed border-hairline-strong bg-surface p-6 text-sm text-ink-muted md:p-7">
             <p className="font-medium text-ink">
               The Coach and the notes parser are asleep.
             </p>
@@ -158,6 +187,8 @@ export default async function NewUseCasePage({
           href="/use-cases/new/form"
           title="Fill in the form myself"
           icon={<FormIcon />}
+          cta="Open the form"
+          primary={!ai}
         >
           Every field in one place, each one explained. No AI involved.
           Quickest if you already know the workflow cold — two required
@@ -165,12 +196,12 @@ export default async function NewUseCasePage({
         </Card>
       </div>
 
-      <p className="mt-10 border-t border-hairline pt-5 text-sm text-ink-faint">
+      <p className="mt-10 rounded-lg bg-surface px-5 py-4 text-sm text-ink-muted">
         Working in your editor? Log use cases over MCP or the REST API —
         setup and tokens live on{" "}
         <Link
           href="/profile"
-          className="underline underline-offset-2 hover:text-accent"
+          className="font-medium text-accent-deep underline underline-offset-2"
         >
           your profile
         </Link>

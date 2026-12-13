@@ -87,8 +87,10 @@ function Field({
   // fields line up on their inputs however many lines their hints wrap to.
   return (
     <label className={`flex h-full flex-col ${className ?? ""}`}>
-      <span className="text-sm font-medium">{label}</span>
-      {hint && <span className="mt-0.5 text-xs text-ink-faint">{hint}</span>}
+      <span className="text-sm font-medium text-ink">{label}</span>
+      {hint && (
+        <span className="mt-0.5 text-xs leading-relaxed text-ink-faint">{hint}</span>
+      )}
       <span className="mt-auto block pt-1.5">{children}</span>
     </label>
   );
@@ -108,8 +110,10 @@ function Group({
 }) {
   return (
     <div className={`flex h-full flex-col ${className ?? ""}`}>
-      <span className="text-sm font-medium">{label}</span>
-      {hint && <span className="mt-0.5 text-xs text-ink-faint">{hint}</span>}
+      <span className="text-sm font-medium text-ink">{label}</span>
+      {hint && (
+        <span className="mt-0.5 text-xs leading-relaxed text-ink-faint">{hint}</span>
+      )}
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-1.5">
         {children}
       </div>
@@ -138,14 +142,28 @@ function Step({
     <details
       open={open}
       onToggle={(e) => onToggle((e.currentTarget as HTMLDetailsElement).open)}
-      className="rounded-md border border-hairline bg-surface"
+      className="group rounded-lg border border-hairline bg-surface transition-colors open:border-hairline-strong open:bg-paper"
     >
-      <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium">
-        <span className="mr-2 text-ink-faint">{n}</span>
-        {ROI_STEP_TITLES[n]}
+      <summary className="flex cursor-pointer select-none list-none items-center gap-3 rounded-lg px-4 py-3.5 text-sm font-medium text-ink hover:text-accent-deep [&::-webkit-details-marker]:hidden">
+        <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-wash text-xs font-semibold text-accent-deep group-open:bg-accent group-open:text-paper">
+          {n}
+        </span>
+        <span className="min-w-0 flex-1">{ROI_STEP_TITLES[n]}</span>
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden
+          className="size-4 shrink-0 text-ink-faint transition-transform group-open:rotate-180"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m4 6 4 4 4-4" />
+        </svg>
       </summary>
-      <div className="space-y-4 border-t border-hairline px-4 pb-4 pt-4">
-        <p className="text-xs text-ink-faint">{lede}</p>
+      <div className="space-y-4 border-t border-hairline px-4 pb-5 pt-4 md:px-5">
+        <p className="text-xs leading-relaxed text-ink-muted">{lede}</p>
         {children}
       </div>
     </details>
@@ -153,7 +171,12 @@ function Step({
 }
 
 const inputCls =
-  "w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm";
+  "w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink-faint transition-colors focus:border-accent";
+/** One card per section of the form, each with its serif heading. */
+const sectionCls = "card space-y-4 p-6 md:p-8";
+const headingCls = "font-serif text-2xl tracking-tight text-ink";
+/** Native checkboxes and radios, in Clever Blue. */
+const tickCls = "size-4 shrink-0 accent-accent";
 /** Textareas resize vertically only — dragging one wider would break the column. */
 const textareaCls = `${inputCls} resize-y`;
 /** A number beside its unit, so the row reads "10 hours per month". */
@@ -412,15 +435,15 @@ export function UseCaseForm({
 
   const statusSection = isEdit ? (
     current && (
-      <section className="space-y-2">
-        <h2 className="font-serif text-2xl tracking-tight">Where does it stand?</h2>
+      <section className="space-y-2 rounded-lg border border-hairline bg-surface p-6 md:px-8">
+        <h2 className={headingCls}>Where does it stand?</h2>
         <p className="text-sm">
-          <span className="font-medium">{STATUS_LABELS[current.status]}.</span>{" "}
+          <span className="font-medium text-ink">{STATUS_LABELS[current.status]}.</span>{" "}
           <span className="text-ink-muted">
             Status changes happen on{" "}
             <Link
               href={`/use-cases/${current.id}`}
-              className="text-accent underline underline-offset-2"
+              className="font-medium text-accent-deep underline underline-offset-2"
             >
               the record page
             </Link>
@@ -431,8 +454,8 @@ export function UseCaseForm({
       </section>
     )
   ) : (
-    <section className="space-y-4">
-      <h2 className="font-serif text-2xl tracking-tight">Where does it stand?</h2>
+    <section className={sectionCls}>
+      <h2 className={headingCls}>Where does it stand?</h2>
       <Field
         label="Status"
         hint="This decides how much of the rest applies right now — an idea in discovery has no ROI to measure yet. Qualified and Confirmed Positive ROI are granted later by an admin; they record Kate's decisions."
@@ -460,13 +483,13 @@ export function UseCaseForm({
   );
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-2xl space-y-10">
+    <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
       {/* ------------------------------------------------ status, first */}
       {statusSection}
 
       {/* ------------------------------------------------ identity */}
-      <section className="space-y-4">
-        <h2 className="font-serif text-2xl tracking-tight">The workflow</h2>
+      <section className={sectionCls}>
+        <h2 className={headingCls}>The workflow</h2>
         <Field label="Title" hint="Name the workflow so a colleague would recognize it.">
           <input
             required
@@ -554,8 +577,8 @@ export function UseCaseForm({
       </section>
 
       {/* ------------------------------------------------ people */}
-      <section className="space-y-4">
-        <h2 className="font-serif text-2xl tracking-tight">People</h2>
+      <section className={sectionCls}>
+        <h2 className={headingCls}>People</h2>
         <PeoplePicker
           label="Authors"
           hint="Everyone who built it. Credit lands on real people."
@@ -574,8 +597,8 @@ export function UseCaseForm({
       </section>
 
       {/* ------------------------------------------------ tooling */}
-      <section className="space-y-4">
-        <h2 className="font-serif text-2xl tracking-tight">Tool &amp; approach</h2>
+      <section className={sectionCls}>
+        <h2 className={headingCls}>Tool &amp; approach</h2>
         <Field label="AI tools" hint="Comma-separated, e.g. Claude, Zapier, Cursor.">
           <input
             value={aiTools}
@@ -584,23 +607,27 @@ export function UseCaseForm({
           />
         </Field>
         <fieldset>
-          <legend className="text-sm font-medium">Approach</legend>
-          <p className="mt-0.5 text-xs text-ink-faint">
+          <legend className="text-sm font-medium text-ink">Approach</legend>
+          <p className="mt-0.5 text-xs leading-relaxed text-ink-faint">
             Check every one that applies — one workflow can be several at once.
             Prompt, automation, and agentic mean AI does the work at runtime.
             AI-built means AI (e.g. Claude Code) built the tool, even if it
             doesn&rsquo;t run AI itself. Leave them all unchecked if you&rsquo;re
             not sure yet.
           </p>
-          <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <div className="mt-2.5 flex flex-wrap gap-2 text-sm">
             {APPROACHES.map((a) => (
-              <label key={a} className="inline-flex items-center gap-1.5">
+              <label
+                key={a}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-hairline-strong bg-paper px-3 py-1.5 text-ink transition-colors hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent-wash"
+              >
                 <input
                   type="checkbox"
                   name="approaches"
                   value={a}
                   checked={approaches.includes(a)}
                   onChange={(e) => toggleApproach(a, e.target.checked)}
+                  className={tickCls}
                 />
                 {APPROACH_LABELS[a]}
               </label>
@@ -610,8 +637,8 @@ export function UseCaseForm({
       </section>
 
       {/* ------------------------------------------------ where to find it */}
-      <section className="space-y-4">
-        <h2 className="font-serif text-2xl tracking-tight">Where to find it</h2>
+      <section className={sectionCls}>
+        <h2 className={headingCls}>Where to find it</h2>
         <p className="max-w-prose text-sm text-ink-muted">
           Links to the thing itself — the live tool, the repo, the Claude
           artifact, project, or skill. Add as many as it has. For anything else,
@@ -621,8 +648,8 @@ export function UseCaseForm({
       </section>
 
       {/* ------------------------------------------------ discovery */}
-      <section className="space-y-4">
-        <h2 className="font-serif text-2xl tracking-tight">Workflow discovery</h2>
+      <section className={sectionCls}>
+        <h2 className={headingCls}>Workflow discovery</h2>
         <Field
           label="Current workflow, start to finish"
           hint="One step per line — how the work happens today."
@@ -635,10 +662,10 @@ export function UseCaseForm({
           />
         </Field>
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">
+          <legend className="text-sm font-medium text-ink">
             Worksheet ratings <span className="font-normal text-ink-faint">(1 low – 5 high, all optional)</span>
           </legend>
-          <p className="text-xs text-ink-faint">
+          <p className="text-xs leading-relaxed text-ink-faint">
             Seven lenses from the use-case scoping worksheet, for sizing up a
             workflow and comparing candidates. Rate what you know; skip what
             you don&rsquo;t. Click a number again to clear it.
@@ -646,10 +673,10 @@ export function UseCaseForm({
           {RATING_FIELDS.map(([key, label, hint]) => (
             <div
               key={key}
-              className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline py-2 last:border-0"
+              className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline py-2.5 last:border-0"
             >
               <div>
-                <span className="text-sm">{label}</span>
+                <span className="text-sm text-ink">{label}</span>
                 <span className="ml-2 text-xs text-ink-faint">{hint}</span>
               </div>
               <div role="radiogroup" aria-label={label} className="flex gap-1">
@@ -665,10 +692,10 @@ export function UseCaseForm({
                         [key]: r[key] === n ? null : n,
                       }))
                     }
-                    className={`size-8 rounded-md border text-sm ${
+                    className={`size-8 rounded-md border text-sm tabular-nums transition-colors ${
                       ratings[key] === n
-                        ? "border-accent bg-accent text-white"
-                        : "border-hairline-strong bg-surface hover:border-accent"
+                        ? "border-accent bg-accent font-semibold text-paper"
+                        : "border-hairline-strong bg-paper text-ink hover:border-accent hover:text-accent-deep"
                     }`}
                   >
                     {n}
@@ -692,17 +719,17 @@ export function UseCaseForm({
       </section>
 
       {/* ------------------------------------------------ gates */}
-      <section className="space-y-3">
-        <h2 className="font-serif text-2xl tracking-tight">The four documented gates</h2>
+      <section className="card space-y-3 p-6 md:p-8">
+        <h2 className={headingCls}>The four documented gates</h2>
         <p className="text-sm text-ink-muted">
           All four must hold for a use case to count as documented.
         </p>
-        <label className="flex items-start gap-2.5 text-sm">
+        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-hairline px-3.5 py-3 text-sm text-ink transition-colors hover:border-hairline-strong has-[:checked]:border-accent/50 has-[:checked]:bg-accent-wash">
           <input
             type="checkbox"
             checked={gateNamed}
             onChange={(e) => setGateNamed(e.target.checked)}
-            className="mt-0.5"
+            className={`${tickCls} mt-0.5`}
           />
           <span>
             <strong>Named workflow</strong> with a clear description
@@ -714,12 +741,12 @@ export function UseCaseForm({
             </span>
           </span>
         </label>
-        <label className="flex items-start gap-2.5 text-sm">
+        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-hairline px-3.5 py-3 text-sm text-ink transition-colors hover:border-hairline-strong has-[:checked]:border-accent/50 has-[:checked]:bg-accent-wash">
           <input
             type="checkbox"
             checked={gateTool}
             onChange={(e) => setGateTool(e.target.checked)}
-            className="mt-0.5"
+            className={`${tickCls} mt-0.5`}
           />
           <span>
             <strong>AI tool &amp; approach</strong> identified
@@ -729,12 +756,12 @@ export function UseCaseForm({
             </span>
           </span>
         </label>
-        <label className="flex items-start gap-2.5 text-sm">
+        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-hairline px-3.5 py-3 text-sm text-ink transition-colors hover:border-hairline-strong has-[:checked]:border-accent/50 has-[:checked]:bg-accent-wash">
           <input
             type="checkbox"
             checked={gateAdoption}
             onChange={(e) => setGateAdoption(e.target.checked)}
-            className="mt-0.5"
+            className={`${tickCls} mt-0.5`}
           />
           <span>
             <strong>Adoption evidence</strong> — in active use by at least one
@@ -742,7 +769,7 @@ export function UseCaseForm({
           </span>
         </label>
         {gateAdoption && (
-          <div className="ml-6">
+          <div className="ml-7 border-l-2 border-accent/30 pl-4">
             <Field label="Evidence" hint="Who uses it, and how do you know?">
               <textarea
                 rows={2}
@@ -753,12 +780,12 @@ export function UseCaseForm({
             </Field>
           </div>
         )}
-        <label className="flex items-start gap-2.5 text-sm">
+        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-hairline px-3.5 py-3 text-sm text-ink transition-colors hover:border-hairline-strong has-[:checked]:border-accent/50 has-[:checked]:bg-accent-wash">
           <input
             type="checkbox"
             checked={gateOwner}
             onChange={(e) => setGateOwner(e.target.checked)}
-            className="mt-0.5"
+            className={`${tickCls} mt-0.5`}
           />
           <span>
             <strong>A named owner</strong> going forward
@@ -771,8 +798,8 @@ export function UseCaseForm({
       </section>
 
       {/* ------------------------------------------------ success + ROI, Kate's three steps */}
-      <section className="space-y-4">
-        <h2 className="font-serif text-2xl tracking-tight">Success &amp; ROI</h2>
+      <section className={sectionCls}>
+        <h2 className={headingCls}>Success &amp; ROI</h2>
         <p className="max-w-prose text-sm text-ink-muted">
           Kate&rsquo;s ROI method in three steps. Fill in the step you&rsquo;re
           at and come back for the rest. Estimates are fine &mdash; just say
@@ -781,7 +808,7 @@ export function UseCaseForm({
             href={ROI_TRAINING_URL}
             target="_blank"
             rel="noopener"
-            className="text-accent underline underline-offset-2"
+            className="font-medium text-accent-deep underline underline-offset-2"
           >
             The 30-minute training
           </a>{" "}
@@ -796,7 +823,7 @@ export function UseCaseForm({
           lede="What kind of value, how you'll know it worked, and the baseline. A baseline is the cheapest insurance a workflow can buy: without one, a workflow that works still reads as “no measurable impact”."
         >
           <fieldset>
-            <legend className="text-sm font-medium">What kind of value?</legend>
+            <legend className="text-sm font-medium text-ink">What kind of value?</legend>
             <div role="radiogroup" aria-label="Value type" className="mt-1.5 flex flex-wrap gap-2">
               {[...VALUE_TYPE_CHOICES, "" as const].map((v) => (
                 <button
@@ -805,17 +832,17 @@ export function UseCaseForm({
                   role="radio"
                   aria-checked={valueType === v}
                   onClick={() => setValueType(v)}
-                  className={`rounded-md border px-3 py-1.5 text-sm ${
+                  className={`rounded-md border px-3 py-1.5 text-sm transition-colors ${
                     valueType === v
-                      ? "border-accent bg-accent text-white"
-                      : "border-hairline-strong bg-surface hover:border-accent"
+                      ? "border-accent bg-accent font-medium text-paper"
+                      : "border-hairline-strong bg-paper text-ink hover:border-accent hover:text-accent-deep"
                   }`}
                 >
                   {v ? VALUE_TYPE_LABELS[v] : "Not sure yet"}
                 </button>
               ))}
             </div>
-            <p className="mt-1.5 text-xs text-ink-faint">
+            <p className="mt-2 text-xs leading-relaxed text-ink-faint">
               {valueType
                 ? VALUE_TYPE_DESCRIPTIONS[valueType]
                 : "Time saved is hands-on hours people spend — a process nobody formalised still counts, and so does coverage nobody had hours for. If what improves is how long something takes end to end, or how often it goes right, that's an outcome. Revenue is a rate that moves: win rate, renewals."}
@@ -867,17 +894,17 @@ export function UseCaseForm({
           {elapsedNudge && (
             <div
               role="note"
-              className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm"
+              className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-flag/25 bg-flag-wash px-3.5 py-2.5 text-sm"
             >
               {/* A real basis, not flex-1's zero: on a phone the button
                   wraps below instead of crushing the sentence beside it. */}
-              <span className="min-w-0 grow basis-64 text-ink-muted">
+              <span className="min-w-0 grow basis-64 text-ink">
                 {ELAPSED_TIME_NUDGE}
               </span>
               <button
                 type="button"
                 onClick={() => setValueType("outcome")}
-                className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-surface"
+                className="btn-secondary"
               >
                 Switch to Outcome
               </button>
@@ -915,7 +942,7 @@ export function UseCaseForm({
                   onChange={(e) =>
                     setBaselinePeriod(e.target.value as BaselinePeriod)
                   }
-                  className={`${inputCls} w-auto`}
+                  className={inputCls.replace("w-full", "w-auto")}
                 >
                   {BASELINE_PERIODS.map((p) => (
                     <option key={p} value={p}>
@@ -1112,7 +1139,7 @@ export function UseCaseForm({
                     : outcomeImpactDraft(actChange!, unitLabel, baselineMetric),
                 )
               }
-              className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-paper"
+              className="btn-secondary"
             >
               Use the numbers
             </button>
@@ -1152,35 +1179,38 @@ export function UseCaseForm({
             </Field>
           </div>
           <fieldset>
-            <legend className="text-sm font-medium">
+            <legend className="text-sm font-medium text-ink">
               Net outcome positive and primarily attributable to the AI
               workflow?
             </legend>
-            <div className="mt-1.5 flex gap-5 text-sm">
-              <label className="inline-flex items-center gap-1.5">
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink">
+              <label className="inline-flex cursor-pointer items-center gap-2">
                 <input
                   type="radio"
                   name="positive"
                   checked={isPositive === "yes"}
                   onChange={() => setIsPositive("yes")}
+                  className={tickCls}
                 />
                 Yes
               </label>
-              <label className="inline-flex items-center gap-1.5">
+              <label className="inline-flex cursor-pointer items-center gap-2">
                 <input
                   type="radio"
                   name="positive"
                   checked={isPositive === "no"}
                   onChange={() => setIsPositive("no")}
+                  className={tickCls}
                 />
                 No
               </label>
-              <label className="inline-flex items-center gap-1.5 text-ink-faint">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-ink-faint">
                 <input
                   type="radio"
                   name="positive"
                   checked={isPositive === ""}
                   onChange={() => setIsPositive("")}
+                  className={tickCls}
                 />
                 Not assessed
               </label>
@@ -1191,11 +1221,11 @@ export function UseCaseForm({
 
       {error && <ErrorNote result={error} />}
 
-      <div className="flex items-center gap-3 border-t border-hairline pt-6">
+      <div className="flex items-center gap-3 pt-2">
         <button
           type="submit"
           disabled={pending}
-          className="rounded-md bg-accent px-5 py-2 text-sm text-white transition-colors hover:bg-accent-deep disabled:opacity-60"
+          className="btn-primary px-6 py-2.5 disabled:pointer-events-none disabled:opacity-60"
         >
           {pending ? "Saving…" : submitLabel}
         </button>

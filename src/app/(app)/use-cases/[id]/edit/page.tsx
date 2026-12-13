@@ -10,6 +10,7 @@ import { updateUseCaseAction } from "@/server/actions";
 import { listEltOrgs, listPeopleLite, listTeams } from "@/server/reference";
 import { getUseCase } from "@/server/use-case-queries";
 import { UseCaseForm } from "@/components/use-case-form";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata = { title: "Edit use case" };
 
@@ -53,11 +54,18 @@ export default async function EditUseCasePage({
 
   return (
     <div>
-      <h1 className="font-serif text-4xl tracking-tight">Edit: {uc.title}</h1>
-      <p className="mt-2 text-ink-muted">
-        The same record, evolving — fill in what you know now and come back
-        for the rest.
-      </p>
+      <PageHeader
+        eyebrow="Edit use case"
+        title={
+          <>
+            {/* The eyebrow says it on screen; the heading still says it to a
+                screen reader jumping between headings. */}
+            <span className="sr-only">Edit: </span>
+            {uc.title}
+          </>
+        }
+        lede="The same record, evolving — fill in what you know now and come back for the rest."
+      />
       <div className="mt-10">
         <UseCaseForm
           people={people}

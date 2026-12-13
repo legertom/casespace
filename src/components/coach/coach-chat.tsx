@@ -20,6 +20,7 @@ import { ProposalCard, UpdateProposalCard } from "./proposal-card";
 import { DiscoveryCheckpointCard } from "./discovery-checkpoint-card";
 import { FeedbackProposalCard } from "./feedback-proposal-card";
 import { ChosenLiveGroups, LiveGroupsCard } from "./live-groups-card";
+import { CoachIcon } from "./coach-icon";
 
 interface Props {
   chatId: string;
@@ -48,12 +49,30 @@ interface Props {
 
 function ReadToolChip({ label }: { label: string }) {
   return (
-    <p className="my-1 text-xs text-ink-faint">
-      <span aria-hidden>◦ </span>
+    <p className="my-1.5 flex w-fit items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 text-xs text-ink-faint">
+      <span aria-hidden className="text-accent">◦</span>
       {label}
     </p>
   );
 }
+
+/** The Coach's face beside its turns: the sparkle, on navy. Decorative. */
+function CoachAvatar({ compact }: { compact: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`mt-0.5 flex shrink-0 items-center justify-center rounded-full bg-ink text-paper ${
+        compact ? "size-6" : "size-7"
+      }`}
+    >
+      <CoachIcon className={compact ? "size-3" : "size-3.5"} />
+    </span>
+  );
+}
+
+/** A quick start on the empty full-page Coach: a title and one line under it. */
+const quickStartCls =
+  "group block h-full w-full rounded-lg border border-hairline bg-paper px-4 py-3.5 text-left shadow-card transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-lift";
 
 export function CoachChat({
   chatId,
@@ -125,15 +144,23 @@ export function CoachChat({
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div
-        className={`min-h-0 flex-1 overflow-y-auto ${compact ? "px-4 py-3" : "py-2"}`}
+        className={`min-h-0 flex-1 overflow-y-auto ${compact ? "px-4 py-3" : "px-5 py-5 md:px-8"}`}
         aria-live="polite"
       >
         {messages.length === 0 && !busy && (
-          <div className="py-8 text-sm text-ink-muted">
-            <p className="font-serif text-lg text-ink">
+          <div className={`text-sm text-ink-muted ${compact ? "py-6" : "py-8 md:py-12"}`}>
+            <span
+              aria-hidden
+              className="flex size-10 items-center justify-center rounded-full bg-ink text-paper"
+            >
+              <CoachIcon className="size-4.5" />
+            </span>
+            <p
+              className={`mt-4 font-serif tracking-tight text-ink ${compact ? "text-xl" : "text-3xl"}`}
+            >
               What are you working on?
             </p>
-            <p className="mt-2 max-w-md leading-relaxed">
+            <p className="mt-2 max-w-lg leading-relaxed">
               I can walk you through logging a use case, check the scoreboard,
               review a record&rsquo;s ROI evidence, or explain what
               &ldquo;documented&rdquo; and &ldquo;Confirmed Positive ROI&rdquo;
@@ -147,7 +174,7 @@ export function CoachChat({
                 the full page — the panel points at it from its header, since
                 a Discovery conversation wants the room. */}
             {!compact && (
-              <ul className="mt-6 max-w-md space-y-2">
+              <ul className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
                 {isAdmin && intent === "qa" && (
                   <li>
                     <button
@@ -155,10 +182,12 @@ export function CoachChat({
                       onClick={() => {
                         sendMessage({ text: "Form live groups for today's AI Leads sync." });
                       }}
-                      className="block w-full rounded-md border border-hairline-strong px-3.5 py-2.5 text-left hover:bg-surface"
+                      className={quickStartCls}
                     >
-                      <span className="text-ink">Plan live breakouts</span>
-                      <span className="mt-0.5 block text-ink-faint">
+                      <span className="font-medium text-ink group-hover:text-accent-deep">
+                        Plan live breakouts
+                      </span>
+                      <span className="mt-1 block text-ink-muted">
                         Choose who is here, then review their use cases.
                       </span>
                     </button>
@@ -167,10 +196,12 @@ export function CoachChat({
                 <li>
                   <Link
                     href="/coach?intent=discovery"
-                    className="block rounded-md border border-hairline-strong px-3.5 py-2.5 hover:bg-surface"
+                    className={quickStartCls}
                   >
-                    <span className="text-ink">Work through an idea</span>
-                    <span className="mt-0.5 block text-ink-faint">
+                    <span className="font-medium text-ink group-hover:text-accent-deep">
+                      Work through an idea
+                    </span>
+                    <span className="mt-1 block text-ink-muted">
                       Untangle a problem and figure out the next useful step.
                     </span>
                   </Link>
@@ -178,10 +209,12 @@ export function CoachChat({
                 <li>
                   <Link
                     href="/coach?intent=wizard"
-                    className="block rounded-md border border-hairline-strong px-3.5 py-2.5 hover:bg-surface"
+                    className={quickStartCls}
                   >
-                    <span className="text-ink">Log a use case</span>
-                    <span className="mt-0.5 block text-ink-faint">
+                    <span className="font-medium text-ink group-hover:text-accent-deep">
+                      Log a use case
+                    </span>
+                    <span className="mt-1 block text-ink-muted">
                       Walk through the structured intake.
                     </span>
                   </Link>
@@ -190,10 +223,12 @@ export function CoachChat({
                   <button
                     type="button"
                     onClick={() => inputRef.current?.focus()}
-                    className="block w-full rounded-md border border-hairline-strong px-3.5 py-2.5 text-left hover:bg-surface"
+                    className={quickStartCls}
                   >
-                    <span className="text-ink">Ask the Coach</span>
-                    <span className="mt-0.5 block text-ink-faint">
+                    <span className="font-medium text-ink group-hover:text-accent-deep">
+                      Ask the Coach
+                    </span>
+                    <span className="mt-1 block text-ink-muted">
                       Ask about CaseSpace or the program.
                     </span>
                   </button>
@@ -203,189 +238,200 @@ export function CoachChat({
           </div>
         )}
         {messages.map((message) => (
-          <div key={message.id} className="py-2">
+          <div key={message.id} className={compact ? "py-2" : "py-3"}>
             {message.role === "user" ? (
-              <div className="ml-8 rounded-md bg-accent-wash px-3.5 py-2.5 text-sm leading-relaxed">
+              <div
+                className={`ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-accent px-4 py-2.5 text-sm leading-relaxed text-paper ${
+                  compact ? "" : "md:max-w-[75%]"
+                }`}
+              >
                 {message.parts.map((part, i) =>
                   part.type === "text" ? <span key={i}>{part.text}</span> : null,
                 )}
               </div>
             ) : (
-              <div className="text-sm leading-relaxed">
-                {message.parts.map((part, i) => {
-                  switch (part.type) {
-                    case "text":
-                      return (
-                        <div key={i} className="coach-md">
-                          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                            {part.text}
-                          </ReactMarkdown>
-                        </div>
-                      );
-                    case "tool-search_use_cases":
-                      return <ReadToolChip key={i} label="Searched the casebook" />;
-                    case "tool-get_use_case":
-                      return <ReadToolChip key={i} label="Read the record" />;
-                    case "tool-get_progress":
-                      return <ReadToolChip key={i} label="Checked the scoreboard" />;
-                    case "tool-calculate_roi":
-                      return <ReadToolChip key={i} label="Worked out the ROI" />;
-                    case "tool-open_live_groups":
-                      if (part.state === "input-streaming")
-                        return <ReadToolChip key={i} label="Opening live groups…" />;
-                      if (part.state === "output-available")
-                        return <ChosenLiveGroups key={i} output={part.output} />;
-                      return (
-                        <LiveGroupsCard
-                          key={part.toolCallId}
-                          onDecision={(outcome) => addToolOutput({
-                            tool: "open_live_groups",
-                            toolCallId: part.toolCallId,
-                            output: outcome,
-                          })}
-                        />
-                      );
-                    case "tool-get_discovery_history":
-                      return (
-                        <ReadToolChip key={i} label="Read your earlier checkpoints" />
-                      );
-                    case "tool-propose_discovery_checkpoint": {
-                      if (part.state === "input-streaming")
+              <div className={`flex ${compact ? "gap-2.5" : "gap-3"}`}>
+                <CoachAvatar compact={compact} />
+                <div className="min-w-0 flex-1 text-sm leading-relaxed text-ink">
+                  {message.parts.map((part, i) => {
+                    switch (part.type) {
+                      case "text":
                         return (
-                          <ReadToolChip key={i} label="Writing up a checkpoint…" />
+                          <div key={i} className="coach-md">
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                              {part.text}
+                            </ReactMarkdown>
+                          </div>
                         );
-                      if (
-                        part.state === "input-available" ||
-                        part.state === "output-available"
-                      ) {
+                      case "tool-search_use_cases":
+                        return <ReadToolChip key={i} label="Searched the casebook" />;
+                      case "tool-get_use_case":
+                        return <ReadToolChip key={i} label="Read the record" />;
+                      case "tool-get_progress":
+                        return <ReadToolChip key={i} label="Checked the scoreboard" />;
+                      case "tool-calculate_roi":
+                        return <ReadToolChip key={i} label="Worked out the ROI" />;
+                      case "tool-open_live_groups":
+                        if (part.state === "input-streaming")
+                          return <ReadToolChip key={i} label="Opening live groups…" />;
+                        if (part.state === "output-available")
+                          return <ChosenLiveGroups key={i} output={part.output} />;
                         return (
-                          <DiscoveryCheckpointCard
+                          <LiveGroupsCard
                             key={part.toolCallId}
-                            checkpoint={part.input as DiscoveryCheckpoint}
-                            chatId={chatId}
-                            settled={
-                              part.state === "output-available"
-                                ? String(part.output)
-                                : undefined
-                            }
-                            onDecision={(outcome) =>
-                              addToolOutput({
-                                tool: "propose_discovery_checkpoint",
-                                toolCallId: part.toolCallId,
-                                output: outcome,
-                              })
-                            }
+                            onDecision={(outcome) => addToolOutput({
+                              tool: "open_live_groups",
+                              toolCallId: part.toolCallId,
+                              output: outcome,
+                            })}
                           />
                         );
-                      }
-                      return null;
-                    }
-                    case "tool-propose_use_case": {
-                      if (part.state === "input-streaming")
-                        return <ReadToolChip key={i} label="Drafting a proposal…" />;
-                      if (
-                        part.state === "input-available" ||
-                        part.state === "output-available"
-                      ) {
+                      case "tool-get_discovery_history":
                         return (
-                          <ProposalCard
-                            key={part.toolCallId}
-                            proposal={part.input as Proposal}
-                            source={proposalSource}
-                            proposalRef={part.toolCallId}
-                            chatId={chatId}
-                            settled={
-                              part.state === "output-available"
-                                ? String(part.output)
-                                : undefined
-                            }
-                            onDecision={(outcome) =>
-                              addToolOutput({
-                                tool: "propose_use_case",
-                                toolCallId: part.toolCallId,
-                                output: outcome,
-                              })
-                            }
-                          />
+                          <ReadToolChip key={i} label="Read your earlier checkpoints" />
                         );
+                      case "tool-propose_discovery_checkpoint": {
+                        if (part.state === "input-streaming")
+                          return (
+                            <ReadToolChip key={i} label="Writing up a checkpoint…" />
+                          );
+                        if (
+                          part.state === "input-available" ||
+                          part.state === "output-available"
+                        ) {
+                          return (
+                            <DiscoveryCheckpointCard
+                              key={part.toolCallId}
+                              checkpoint={part.input as DiscoveryCheckpoint}
+                              chatId={chatId}
+                              settled={
+                                part.state === "output-available"
+                                  ? String(part.output)
+                                  : undefined
+                              }
+                              onDecision={(outcome) =>
+                                addToolOutput({
+                                  tool: "propose_discovery_checkpoint",
+                                  toolCallId: part.toolCallId,
+                                  output: outcome,
+                                })
+                              }
+                            />
+                          );
+                        }
+                        return null;
                       }
-                      return null;
-                    }
-                    case "tool-propose_update": {
-                      if (part.state === "input-streaming")
-                        return <ReadToolChip key={i} label="Drafting an edit…" />;
-                      if (
-                        part.state === "input-available" ||
-                        part.state === "output-available"
-                      ) {
-                        const input = part.input as {
-                          id: string;
-                          reason: string;
-                          changes: Partial<Proposal>;
-                        };
-                        return (
-                          <UpdateProposalCard
-                            key={part.toolCallId}
-                            id={input.id}
-                            reason={input.reason}
-                            changes={input.changes}
-                            settled={
-                              part.state === "output-available"
-                                ? String(part.output)
-                                : undefined
-                            }
-                            onDecision={(outcome) =>
-                              addToolOutput({
-                                tool: "propose_update",
-                                toolCallId: part.toolCallId,
-                                output: outcome,
-                              })
-                            }
-                          />
-                        );
+                      case "tool-propose_use_case": {
+                        if (part.state === "input-streaming")
+                          return <ReadToolChip key={i} label="Drafting a proposal…" />;
+                        if (
+                          part.state === "input-available" ||
+                          part.state === "output-available"
+                        ) {
+                          return (
+                            <ProposalCard
+                              key={part.toolCallId}
+                              proposal={part.input as Proposal}
+                              source={proposalSource}
+                              proposalRef={part.toolCallId}
+                              chatId={chatId}
+                              settled={
+                                part.state === "output-available"
+                                  ? String(part.output)
+                                  : undefined
+                              }
+                              onDecision={(outcome) =>
+                                addToolOutput({
+                                  tool: "propose_use_case",
+                                  toolCallId: part.toolCallId,
+                                  output: outcome,
+                                })
+                              }
+                            />
+                          );
+                        }
+                        return null;
                       }
-                      return null;
-                    }
-                    case "tool-propose_feedback": {
-                      if (part.state === "input-streaming")
-                        return (
-                          <ReadToolChip key={i} label="Writing up the feedback…" />
-                        );
-                      if (
-                        part.state === "input-available" ||
-                        part.state === "output-available"
-                      ) {
-                        return (
-                          <FeedbackProposalCard
-                            key={part.toolCallId}
-                            proposal={part.input as FeedbackProposal}
-                            settled={
-                              part.state === "output-available"
-                                ? String(part.output)
-                                : undefined
-                            }
-                            onDecision={(outcome) =>
-                              addToolOutput({
-                                tool: "propose_feedback",
-                                toolCallId: part.toolCallId,
-                                output: outcome,
-                              })
-                            }
-                          />
-                        );
+                      case "tool-propose_update": {
+                        if (part.state === "input-streaming")
+                          return <ReadToolChip key={i} label="Drafting an edit…" />;
+                        if (
+                          part.state === "input-available" ||
+                          part.state === "output-available"
+                        ) {
+                          const input = part.input as {
+                            id: string;
+                            reason: string;
+                            changes: Partial<Proposal>;
+                          };
+                          return (
+                            <UpdateProposalCard
+                              key={part.toolCallId}
+                              id={input.id}
+                              reason={input.reason}
+                              changes={input.changes}
+                              settled={
+                                part.state === "output-available"
+                                  ? String(part.output)
+                                  : undefined
+                              }
+                              onDecision={(outcome) =>
+                                addToolOutput({
+                                  tool: "propose_update",
+                                  toolCallId: part.toolCallId,
+                                  output: outcome,
+                                })
+                              }
+                            />
+                          );
+                        }
+                        return null;
                       }
-                      return null;
+                      case "tool-propose_feedback": {
+                        if (part.state === "input-streaming")
+                          return (
+                            <ReadToolChip key={i} label="Writing up the feedback…" />
+                          );
+                        if (
+                          part.state === "input-available" ||
+                          part.state === "output-available"
+                        ) {
+                          return (
+                            <FeedbackProposalCard
+                              key={part.toolCallId}
+                              proposal={part.input as FeedbackProposal}
+                              settled={
+                                part.state === "output-available"
+                                  ? String(part.output)
+                                  : undefined
+                              }
+                              onDecision={(outcome) =>
+                                addToolOutput({
+                                  tool: "propose_feedback",
+                                  toolCallId: part.toolCallId,
+                                  output: outcome,
+                                })
+                              }
+                            />
+                          );
+                        }
+                        return null;
+                      }
+                      default:
+                        return null;
                     }
-                    default:
-                      return null;
-                  }
-                })}
+                  })}
+                </div>
               </div>
             )}
           </div>
         ))}
         {busy && (
-          <p className="py-2 text-xs text-ink-faint" role="status">
+          <p className="flex items-center gap-2 py-2 text-xs text-ink-faint" role="status">
+            <span
+              aria-hidden
+              className="size-1.5 rounded-full bg-accent motion-safe:animate-pulse"
+            />
             Thinking…
           </p>
         )}
@@ -399,7 +445,7 @@ export function CoachChat({
       </div>
 
       <form
-        className={`flex shrink-0 items-end gap-2 border-t border-hairline pt-3 ${compact ? "px-4 pb-4" : "pb-2"}`}
+        className={`flex shrink-0 items-end gap-2 border-t border-hairline bg-paper pt-3 ${compact ? "px-4 pb-4" : "px-5 pb-5 md:px-8"}`}
         onSubmit={(e) => {
           e.preventDefault();
           send();
@@ -419,12 +465,12 @@ export function CoachChat({
           }}
           placeholder="Ask the Coach…"
           aria-label="Message the Coach"
-          className="min-w-0 flex-1 resize-y rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm"
+          className="min-w-0 flex-1 resize-y rounded-lg border border-hairline-strong bg-paper px-3.5 py-2 text-sm leading-relaxed text-ink placeholder:text-ink-faint transition-colors focus:border-accent"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="rounded-md bg-ink px-3.5 py-2 text-sm text-paper hover:bg-ink/85 disabled:opacity-50"
+          className="btn-primary disabled:pointer-events-none disabled:opacity-50"
         >
           Send
         </button>

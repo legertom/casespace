@@ -16,7 +16,7 @@ import type { UseCaseUrlInput } from "@/lib/use-case-input";
 type Row = UseCaseUrlInput & { key: string };
 
 const inputCls =
-  "w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm";
+  "w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink-faint transition-colors focus:border-accent";
 
 function blankRow(): Row {
   return { key: crypto.randomUUID(), kind: "live", label: null, url: "" };
@@ -103,7 +103,7 @@ export function UrlRows({
                 type="button"
                 onClick={() => remove(i)}
                 aria-label={`Remove link ${i + 1}`}
-                className="justify-self-start pt-2 text-xs text-ink-faint underline-offset-2 hover:text-accent hover:underline sm:justify-self-auto"
+                className="justify-self-start pt-2 text-xs font-medium text-ink-faint underline-offset-2 hover:text-accent-deep hover:underline sm:justify-self-auto"
               >
                 Remove
               </button>
@@ -114,8 +114,9 @@ export function UrlRows({
       <button
         type="button"
         onClick={() => onChange([...value, blankRow()])}
-        className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-surface"
+        className="btn-secondary"
       >
+        <span aria-hidden className="text-accent">+</span>
         Add a link
       </button>
       <span aria-live="polite" className="sr-only">

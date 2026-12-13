@@ -13,6 +13,7 @@ import {
 } from "@/lib/ai/discovery";
 import { DISCOVERY_CONSTRAINT_LABELS } from "@/lib/domain";
 import { saveDiscoveryCheckpointAction } from "@/server/actions-discovery";
+import { CoachIcon } from "./coach-icon";
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   if (value === null || value === undefined || value === "") return null;
@@ -77,11 +78,16 @@ export function DiscoveryCheckpointCard({
   }
 
   return (
-    <div className="my-2 rounded-md border border-hairline-strong bg-surface p-4">
-      <p className="eyebrow">
-        Discovery checkpoint — nothing saves without you
-      </p>
-      <h3 className="mt-1.5 font-serif text-lg">{checkpoint.workingTitle}</h3>
+    <div className="card my-3 overflow-hidden p-4">
+      {/* The band names what this is before anything else on the card:
+          a proposal, waiting on a person. */}
+      <div className="-mx-4 -mt-4 flex items-center gap-2 border-b border-hairline bg-wash px-4 py-2.5">
+        <CoachIcon className="size-3.5 shrink-0 text-accent" />
+        <p className="eyebrow text-accent-deep">
+          Discovery checkpoint — nothing saves without you
+        </p>
+      </div>
+      <h3 className="mt-3.5 font-serif text-lg leading-snug tracking-tight text-ink">{checkpoint.workingTitle}</h3>
 
       <dl className="mt-3 space-y-1 border-t border-hairline pt-3">
         <Row label="What we're solving" value={checkpoint.refinedProblem} />
@@ -98,7 +104,7 @@ export function DiscoveryCheckpointCard({
         <p className="eyebrow">
           Dominant constraint
         </p>
-        <p className="mt-1 text-sm font-medium">
+        <p className="mt-1 text-sm font-medium text-ink">
           {DISCOVERY_CONSTRAINT_LABELS[checkpoint.dominantConstraint]}
         </p>
         <p className="mt-0.5 text-sm text-ink-muted">
@@ -110,7 +116,7 @@ export function DiscoveryCheckpointCard({
         <p className="eyebrow">
           Best next step
         </p>
-        <p className="mt-1 text-sm">{checkpoint.nextAction}</p>
+        <p className="mt-1 text-sm text-ink">{checkpoint.nextAction}</p>
         <dl className="mt-2 space-y-1">
           <Row
             label="What it should teach us"
@@ -151,7 +157,7 @@ export function DiscoveryCheckpointCard({
             type="button"
             disabled={pending}
             onClick={() => save(false)}
-            className="rounded-md bg-accent px-3 py-1.5 text-sm text-white hover:bg-accent-deep disabled:opacity-60"
+            className="btn-primary disabled:pointer-events-none disabled:opacity-60"
           >
             {pending ? "Saving…" : "Save checkpoint"}
           </button>
@@ -159,7 +165,7 @@ export function DiscoveryCheckpointCard({
             type="button"
             disabled={pending}
             onClick={() => save(true)}
-            className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-paper disabled:opacity-60"
+            className="btn-secondary disabled:pointer-events-none disabled:opacity-60"
           >
             Draft use case from this
           </button>
@@ -170,7 +176,7 @@ export function DiscoveryCheckpointCard({
               setDecided(true);
               onDecision(CHECKPOINT_CONTINUE);
             }}
-            className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-paper disabled:opacity-60"
+            className="btn-secondary disabled:pointer-events-none disabled:opacity-60"
           >
             Keep talking
           </button>
@@ -181,14 +187,17 @@ export function DiscoveryCheckpointCard({
               setDecided(true);
               onDecision(CHECKPOINT_DISMISSED);
             }}
-            className="px-2 py-1.5 text-sm text-ink-faint hover:text-accent"
+            className="btn-secondary ml-auto disabled:pointer-events-none disabled:opacity-60"
           >
             Dismiss
           </button>
         </div>
       )}
       {error && (
-        <p role="alert" className="mt-2 text-sm text-accent">
+        <p
+          role="alert"
+          className="mt-3 rounded-r-md border-l-2 border-accent bg-accent-wash px-3 py-2 text-sm text-ink"
+        >
           {error}
         </p>
       )}

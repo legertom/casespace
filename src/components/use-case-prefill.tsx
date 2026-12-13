@@ -78,8 +78,8 @@ export function PrefillUseCaseForm({
   return (
     <div>
       {payload ? (
-        <div className="mb-8 max-w-2xl rounded-md border border-hairline bg-surface p-4">
-          <p className="text-sm font-semibold">
+        <div className="mb-6 max-w-3xl rounded-lg border border-accent/20 bg-wash p-5 md:px-6">
+          <p className="text-sm font-semibold text-ink">
             Review before saving — nothing is logged yet.
           </p>
           {gaps.length > 0 ? (
@@ -87,7 +87,7 @@ export function PrefillUseCaseForm({
               <p className="mt-1 text-sm text-ink-muted">
                 Gaps worth closing while you&rsquo;re here:
               </p>
-              <ul className="mt-1.5 list-disc pl-5 text-sm text-ink-muted">
+              <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-sm text-ink-muted marker:text-accent">
                 {gaps.map((g) => (
                   <li key={g}>{g}</li>
                 ))}
@@ -98,18 +98,18 @@ export function PrefillUseCaseForm({
               No gaps flagged. Read it over and save.
             </p>
           )}
-          <p className="mt-2 text-sm text-ink-muted">
+          <p className="mt-3 text-sm text-ink-muted">
             Prefer to fill the holes conversationally?{" "}
             <Link
               href="/coach?intent=wizard"
-              className="text-accent underline underline-offset-2"
+              className="font-medium text-accent-deep underline underline-offset-2"
             >
               Hand it to the Coach.
             </Link>
           </p>
         </div>
       ) : (
-        <p className="mb-8 text-sm text-ink-muted">
+        <p className="mb-6 max-w-3xl rounded-lg bg-surface px-5 py-3 text-sm text-ink-muted">
           Nothing handed off — starting a blank form.
         </p>
       )}

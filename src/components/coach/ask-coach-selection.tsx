@@ -96,7 +96,7 @@ export function AskCoachSelection({ record, children }: Props) {
           onMouseDown={(e) => e.preventDefault()}
           onClick={ask}
           style={{ top: spot.top, left: spot.left }}
-          className="fixed z-30 flex -translate-x-1/2 -translate-y-full items-center gap-1.5 rounded-full border border-hairline-strong bg-ink px-3 py-1.5 text-xs text-paper shadow-md transition-colors hover:bg-ink/85"
+          className="fixed z-30 flex -translate-x-1/2 -translate-y-full items-center gap-1.5 rounded-full bg-ink py-1.5 pl-2 pr-3 text-xs font-medium text-paper shadow-lift ring-1 ring-paper/10 transition-colors hover:bg-accent-deep"
         >
           <CoachIcon className="size-3" />
           Ask the Coach

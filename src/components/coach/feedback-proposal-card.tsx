@@ -11,6 +11,7 @@ import {
   type FeedbackProposal,
 } from "@/lib/ai/feedback-proposal";
 import { acceptFeedbackProposalAction } from "@/server/actions-feedback";
+import { CoachIcon } from "./coach-icon";
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   if (value === null || value === undefined || value === "") return null;
@@ -41,11 +42,16 @@ export function FeedbackProposalCard({
   const isDecided = decided || settled !== undefined;
 
   return (
-    <div className="my-2 rounded-md border border-hairline-strong bg-surface p-4">
-      <p className="eyebrow">
-        Product feedback — nothing files without you
-      </p>
-      <h3 className="mt-1.5 font-serif text-lg">{proposal.summary}</h3>
+    <div className="card my-3 overflow-hidden p-4">
+      {/* The band names what this is before anything else on the card:
+          a proposal, waiting on a person. */}
+      <div className="-mx-4 -mt-4 flex items-center gap-2 border-b border-hairline bg-wash px-4 py-2.5">
+        <CoachIcon className="size-3.5 shrink-0 text-accent" />
+        <p className="eyebrow text-accent-deep">
+          Product feedback — nothing files without you
+        </p>
+      </div>
+      <h3 className="mt-3.5 font-serif text-lg leading-snug tracking-tight text-ink">{proposal.summary}</h3>
       <dl className="mt-3 space-y-1 border-t border-hairline pt-3">
         <Row label="What happened" value={proposal.whatHappened} />
         <Row label="Expected" value={proposal.expected} />
@@ -67,7 +73,7 @@ export function FeedbackProposalCard({
           {settled ? settledLine(settled) : "Decision recorded."}
         </p>
       ) : (
-        <div className="mt-3 flex gap-2 border-t border-hairline pt-3">
+        <div className="mt-3 flex flex-wrap gap-2 border-t border-hairline pt-3">
           <button
             type="button"
             disabled={pending}
@@ -83,7 +89,7 @@ export function FeedbackProposalCard({
                 }
               });
             }}
-            className="rounded-md bg-accent px-3 py-1.5 text-sm text-white hover:bg-accent-deep disabled:opacity-60"
+            className="btn-primary disabled:pointer-events-none disabled:opacity-60"
           >
             {pending ? "Filing…" : "File it"}
           </button>
@@ -93,14 +99,17 @@ export function FeedbackProposalCard({
               setDecided(true);
               onDecision(DISMISSED_FEEDBACK);
             }}
-            className="px-2 py-1.5 text-sm text-ink-faint hover:text-accent"
+            className="btn-secondary ml-auto"
           >
             Dismiss
           </button>
         </div>
       )}
       {error && (
-        <p role="alert" className="mt-2 text-sm text-accent">
+        <p
+          role="alert"
+          className="mt-3 rounded-r-md border-l-2 border-accent bg-accent-wash px-3 py-2 text-sm text-ink"
+        >
           {error}
         </p>
       )}

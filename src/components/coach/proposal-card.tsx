@@ -42,6 +42,7 @@ import {
   recordDecisionAction,
   recordProposedAction,
 } from "@/server/actions-coach-events";
+import { CoachIcon } from "./coach-icon";
 
 interface BaseProps {
   onDecision: (outcome: string) => void;
@@ -193,11 +194,16 @@ export function ProposalCard({
   }
 
   return (
-    <div className="my-2 rounded-md border border-hairline-strong bg-surface p-4">
-      <p className="eyebrow">
-        Proposed use case — nothing saves without you
-      </p>
-      <h3 className="mt-1.5 font-serif text-lg">{proposal.title}</h3>
+    <div className="card my-3 overflow-hidden p-4">
+      {/* The band names what this is before anything else on the card:
+          a proposal, waiting on a person. */}
+      <div className="-mx-4 -mt-4 flex items-center gap-2 border-b border-hairline bg-wash px-4 py-2.5">
+        <CoachIcon className="size-3.5 shrink-0 text-accent" />
+        <p className="eyebrow text-accent-deep">
+          Proposed use case — nothing saves without you
+        </p>
+      </div>
+      <h3 className="mt-3.5 font-serif text-lg leading-snug tracking-tight text-ink">{proposal.title}</h3>
       <p className="mt-1 text-sm text-ink-muted">{proposal.description}</p>
       <dl className="mt-3 space-y-1 border-t border-hairline pt-3">
         <Row
@@ -339,9 +345,9 @@ export function ProposalCard({
       </dl>
 
       {gaps.length > 0 && !shownId && (
-        <div className="mt-3 border-t border-hairline pt-3">
-          <p className="text-xs font-semibold text-flag">Gaps</p>
-          <ul className="mt-1 list-disc pl-5 text-sm text-ink-muted">
+        <div className="mt-3 rounded-md border border-flag/20 bg-flag-wash px-3.5 py-2.5">
+          <p className="eyebrow text-flag">Gaps</p>
+          <ul className="mt-1 list-disc pl-5 text-sm text-ink">
             {gaps.map((g) => (
               <li key={g}>{g}</li>
             ))}
@@ -354,7 +360,7 @@ export function ProposalCard({
           Logged.{" "}
           <a
             href={`/use-cases/${shownId}`}
-            className="text-accent underline underline-offset-2"
+            className="font-medium text-accent-deep underline underline-offset-2"
           >
             Open the record →
           </a>
@@ -377,7 +383,7 @@ export function ProposalCard({
                 setThanked(true);
               }}
             >
-              <label htmlFor={`why-${proposalRef}`} className="text-sm">
+              <label htmlFor={`why-${proposalRef}`} className="text-sm font-medium text-ink">
                 What was off about it?
               </label>
               <p className="mt-0.5 text-xs text-ink-faint">
@@ -390,11 +396,11 @@ export function ProposalCard({
                   value={why}
                   onChange={(e) => setWhy(e.target.value)}
                   placeholder="Wrong team, invented a number, missed the point…"
-                  className="min-w-0 flex-1 rounded-md border border-hairline-strong bg-surface px-3 py-1.5 text-sm"
+                  className="min-w-0 flex-1 rounded-md border border-hairline-strong bg-paper px-3 py-1.5 text-sm text-ink placeholder:text-ink-faint transition-colors focus:border-accent"
                 />
                 <button
                   type="submit"
-                  className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-paper"
+                  className="btn-secondary"
                 >
                   {why.trim() ? "Send" : "Skip"}
                 </button>
@@ -412,28 +418,31 @@ export function ProposalCard({
             type="button"
             onClick={accept}
             disabled={pending}
-            className="rounded-md bg-accent px-3 py-1.5 text-sm text-white hover:bg-accent-deep disabled:opacity-60"
+            className="btn-primary disabled:pointer-events-none disabled:opacity-60"
           >
             {pending ? "Saving…" : "Log it"}
           </button>
           <button
             type="button"
             onClick={openInForm}
-            className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-paper"
+            className="btn-secondary"
           >
             Edit in form first
           </button>
           <button
             type="button"
             onClick={dismiss}
-            className="px-2 py-1.5 text-sm text-ink-faint hover:text-accent"
+            className="btn-secondary ml-auto"
           >
             Dismiss
           </button>
         </div>
       )}
       {error && (
-        <p role="alert" className="mt-2 text-sm text-accent">
+        <p
+          role="alert"
+          className="mt-3 rounded-r-md border-l-2 border-accent bg-accent-wash px-3 py-2 text-sm text-ink"
+        >
           {error}
         </p>
       )}
@@ -476,18 +485,23 @@ export function UpdateProposalCard({
     }));
 
   return (
-    <div className="my-2 rounded-md border border-hairline-strong bg-surface p-4">
-      <p className="eyebrow">
-        Proposed edit — nothing changes without you
-      </p>
-      <p className="mt-1.5 text-sm">{reason}</p>
+    <div className="card my-3 overflow-hidden p-4">
+      {/* The band names what this is before anything else on the card:
+          a proposal, waiting on a person. */}
+      <div className="-mx-4 -mt-4 flex items-center gap-2 border-b border-hairline bg-wash px-4 py-2.5">
+        <CoachIcon className="size-3.5 shrink-0 text-accent" />
+        <p className="eyebrow text-accent-deep">
+          Proposed edit — nothing changes without you
+        </p>
+      </div>
+      <p className="mt-3.5 text-sm text-ink">{reason}</p>
       <dl className="mt-3 space-y-1 border-t border-hairline pt-3">
         {changeList.map((c) => (
           <div key={c.field} className="flex gap-2 text-sm">
             <dt className="w-40 shrink-0 text-ink-faint">{c.field}</dt>
             <dd className="min-w-0 break-words">
               {c.clears ? (
-                <span className="text-accent">
+                <span className="font-medium text-flag">
                   none — applying this clears the list
                 </span>
               ) : (
@@ -502,7 +516,7 @@ export function UpdateProposalCard({
           Applied.{" "}
           <a
             href={`/use-cases/${id}`}
-            className="text-accent underline underline-offset-2"
+            className="font-medium text-accent-deep underline underline-offset-2"
           >
             Open the record →
           </a>
@@ -512,7 +526,7 @@ export function UpdateProposalCard({
           {settled ? settledLine(settled) : "Decision recorded."}
         </p>
       ) : (
-        <div className="mt-3 flex gap-2 border-t border-hairline pt-3">
+        <div className="mt-3 flex flex-wrap gap-2 border-t border-hairline pt-3">
           <button
             type="button"
             disabled={pending}
@@ -528,7 +542,7 @@ export function UpdateProposalCard({
                 }
               });
             }}
-            className="rounded-md bg-accent px-3 py-1.5 text-sm text-white hover:bg-accent-deep disabled:opacity-60"
+            className="btn-primary disabled:pointer-events-none disabled:opacity-60"
           >
             {pending ? "Applying…" : "Apply the edit"}
           </button>
@@ -538,14 +552,17 @@ export function UpdateProposalCard({
               setDecided(true);
               onDecision(DISMISSED_UPDATE);
             }}
-            className="px-2 py-1.5 text-sm text-ink-faint hover:text-accent"
+            className="btn-secondary ml-auto"
           >
             Dismiss
           </button>
         </div>
       )}
       {error && (
-        <p role="alert" className="mt-2 text-sm text-accent">
+        <p
+          role="alert"
+          className="mt-3 rounded-r-md border-l-2 border-accent bg-accent-wash px-3 py-2 text-sm text-ink"
+        >
           {error}
         </p>
       )}

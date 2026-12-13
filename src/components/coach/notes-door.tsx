@@ -37,7 +37,7 @@ export function NotesDoor() {
         });
       }}
     >
-      <label htmlFor="notes" className="block text-sm font-medium">
+      <label htmlFor="notes" className="eyebrow block">
         Your notes
       </label>
       <textarea
@@ -46,13 +46,13 @@ export function NotesDoor() {
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
         placeholder="Paste anything — the messier the better. Names, tools, numbers, steps…"
-        className="mt-1.5 w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm leading-relaxed"
+        className="mt-2 w-full resize-y rounded-md border border-hairline-strong bg-paper px-3.5 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-faint transition-colors focus:border-accent"
       />
-      <div className="mt-4 flex items-center gap-3">
+      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
         <button
           type="submit"
           disabled={pending || notes.trim().length < 20}
-          className="rounded-md bg-accent px-4 py-2 text-sm text-white hover:bg-accent-deep disabled:opacity-60"
+          className="btn-primary disabled:pointer-events-none disabled:opacity-60"
         >
           {pending ? "Reading your notes…" : "Parse into a draft"}
         </button>
@@ -63,7 +63,7 @@ export function NotesDoor() {
         )}
       </div>
       {error && (
-        <p role="alert" className="mt-3 border-l-2 border-accent bg-accent-wash px-3 py-2 text-sm">
+        <p role="alert" className="mt-4 rounded-r-md border-l-2 border-accent bg-accent-wash px-4 py-3 text-sm text-ink">
           {error}
         </p>
       )}

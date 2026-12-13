@@ -9,6 +9,7 @@ import {
   listTeams,
 } from "@/server/reference";
 import { PrefillUseCaseForm } from "@/components/use-case-prefill";
+import { PageHeader } from "@/components/ui/page-header";
 import type { Department } from "@/lib/domain";
 import type { UseCaseCreateInput } from "@/lib/use-case-input";
 
@@ -53,7 +54,7 @@ export default async function ReviewUseCasePage() {
 
   return (
     <div>
-      <h1 className="font-serif text-4xl tracking-tight">Review &amp; save</h1>
+      <PageHeader eyebrow="Log a use case" title="Review & save" />
       <div className="mt-8">
         <PrefillUseCaseForm
           people={people}

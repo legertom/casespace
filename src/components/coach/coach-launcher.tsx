@@ -59,9 +59,14 @@ export function CoachLauncher() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Close the Coach" : "Open the Coach"}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-hairline-strong bg-ink px-4 py-2.5 font-serif text-sm text-paper shadow-md transition-colors hover:bg-ink/85"
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full bg-ink py-2 pl-2 pr-4 text-sm font-semibold text-paper shadow-lift ring-1 ring-paper/10 transition-all hover:-translate-y-0.5 hover:bg-accent-deep"
       >
-        <CoachIcon className="size-4" />
+        <span
+          aria-hidden
+          className="flex size-7 items-center justify-center rounded-full bg-accent text-paper"
+        >
+          <CoachIcon className="size-3.5" />
+        </span>
         {open ? "Close" : "Coach"}
       </button>
 
@@ -70,14 +75,22 @@ export function CoachLauncher() {
           ref={panelRef}
           role="dialog"
           aria-label="CaseSpace Coach"
-          className="fixed bottom-20 right-5 z-40 flex h-[36rem] max-h-[calc(100vh-7rem)] w-[26rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-lg border border-hairline-strong bg-paper shadow-xl"
+          className="fixed bottom-20 right-5 z-40 flex h-[36rem] max-h-[calc(100vh-7rem)] w-[26rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-xl border border-hairline bg-paper shadow-lift"
         >
-          <div className="flex items-center justify-between border-b border-hairline px-4 py-2.5">
-            <p className="font-serif">The Coach</p>
-            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-xs">
+          <div className="flex items-center justify-between gap-3 bg-ink px-4 py-3 text-paper">
+            <p className="flex shrink-0 items-center gap-2 whitespace-nowrap font-serif text-[1.0625rem] tracking-tight">
+              <span
+                aria-hidden
+                className="flex size-6 items-center justify-center rounded-full bg-accent"
+              >
+                <CoachIcon className="size-3" />
+              </span>
+              The Coach
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-xs font-medium">
               <button
                 type="button"
-                className="text-ink-faint hover:text-accent"
+                className="text-paper/75 hover:text-paper hover:underline hover:underline-offset-2"
                 onClick={() => {
                   const id = crypto.randomUUID();
                   localStorage.setItem("casespace-coach-panel-chat", id);
@@ -93,14 +106,14 @@ export function CoachLauncher() {
                   wrong shape for a 26rem box. */}
               <Link
                 href="/coach?intent=discovery"
-                className="text-ink-faint hover:text-accent"
+                className="text-paper/75 hover:text-paper hover:underline hover:underline-offset-2"
                 onClick={() => setOpen(false)}
               >
                 Work through an idea ↗
               </Link>
               <Link
                 href="/coach"
-                className="text-ink-faint hover:text-accent"
+                className="text-paper/75 hover:text-paper hover:underline hover:underline-offset-2"
                 onClick={() => setOpen(false)}
               >
                 Full page ↗
