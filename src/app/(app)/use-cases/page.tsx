@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PageHeader } from "@/components/ui/page-header";
+import { fmtRoundHours, hoursSavedPerYear } from "@/lib/showcase";
 import { requireUser } from "@/lib/current-user";
 import {
   DEPARTMENTS,
@@ -161,30 +163,36 @@ export default async function UseCasesPage({
 
   return (
     <div>
-      <div>
-        <div>
-          <h1 className="font-serif text-4xl tracking-tight">
-            {personName
-              ? `Use cases for ${personName}`
+      <PageHeader
+        eyebrow="The casebook"
+        title={
+          personName
+            ? `Use cases for ${personName}`
+            : eltLabel
+              ? `Use cases counting toward ${eltLabel}`
+              : "Use cases"
+        }
+        lede={
+          personName
+            ? `Owned or authored by ${personName}.`
+            : eltUnallocated
+              ? "Logged in departments with no confirmed ELT owner."
               : eltLabel
-                ? `Use cases counting toward ${eltLabel}`
-                : "Use cases"}
-          </h1>
-          <p className="mt-2 text-ink-muted">
-            {personName
-              ? `Owned or authored by ${personName}.`
-              : eltUnallocated
-                ? "Logged in departments with no confirmed ELT owner."
-                : eltLabel
-                  ? `Everything counting toward ${eltLabel}'s share of the 15, at every stage.`
-                  : programScope === "community"
-                    ? "Owned by people outside the AI Leads roster. Real work — it just isn't counted toward the 45 or the 15."
-                    : programScope === "all"
-                      ? "Every AI workflow in the casebook, program and community — everyone sees everything."
-                      : "Workflows counting toward the program. Community submissions are one tab away."}
-          </p>
-        </div>
-      </div>
+                ? `Everything counting toward ${eltLabel}'s share of the 15, at every stage.`
+                : programScope === "community"
+                  ? "Owned by people outside the AI Leads roster. Real work — it just isn't counted toward the 45 or the 15."
+                  : programScope === "all"
+                    ? "Every AI workflow in the casebook, program and community — everyone sees everything."
+                    : "Every AI workflow in the program, from first idea to confirmed ROI. Community submissions are one tab away."
+        }
+        actions={
+          canCreateUseCase(user.role) ? (
+            <Link href="/use-cases/new" className="btn-primary">
+              Log a use case
+            </Link>
+          ) : undefined
+        }
+      />
 
       <UseCaseFilters
         state={filterState}
@@ -212,7 +220,7 @@ export default async function UseCasesPage({
             {totalEverything > 0 && (
               <Link
                 href="/use-cases?program=all"
-                className="text-accent underline underline-offset-2"
+                className="font-medium text-accent-deep underline underline-offset-2"
               >
                 See all {totalEverything} use{" "}
                 {totalEverything === 1 ? "case" : "cases"}.
@@ -223,7 +231,7 @@ export default async function UseCasesPage({
                 {" "}
                 <Link
                   href="/use-cases?program=community"
-                  className="text-accent underline underline-offset-2"
+                  className="font-medium text-accent-deep underline underline-offset-2"
                 >
                   {communityWaiting === 1
                     ? "1 is a community submission."
@@ -237,7 +245,7 @@ export default async function UseCasesPage({
               Built something with AI, however small?{" "}
               <Link
                 href="/use-cases/new"
-                className="text-accent underline underline-offset-2"
+                className="font-medium text-accent-deep underline underline-offset-2"
               >
                 Log it in five minutes.
               </Link>
@@ -245,43 +253,54 @@ export default async function UseCasesPage({
           )}
         </div>
       ) : (
-        <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
-          {visible.map((uc) => (
-            <li key={uc.id}>
-              <Link
-                href={`/use-cases/${uc.id}`}
-                className="block py-4 transition-colors hover:bg-surface"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <div className="flex min-w-0 items-baseline gap-2.5">
-                    <span className="truncate font-serif text-lg">
+        <ul className="card mt-6 divide-y divide-hairline overflow-hidden">
+          {visible.map((uc) => {
+            const hours =
+              uc.status === "confirmed_positive_roi"
+                ? hoursSavedPerYear(uc)
+                : null;
+            return (
+              <li key={uc.id}>
+                <Link
+                  href={`/use-cases/${uc.id}`}
+                  className="group block px-5 py-4 transition-colors hover:bg-surface md:px-6"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+                    <span className="min-w-0 font-serif text-xl leading-snug tracking-tight text-ink group-hover:text-accent-deep">
                       {uc.title}
                     </span>
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {!uc.inProgram && <CommunityBadge />}
+                      {isReadyToConfirm(uc) && <ReadyToConfirmBadge />}
+                      <StatusBadge status={uc.status} />
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    {!uc.inProgram && <CommunityBadge />}
-                    {isReadyToConfirm(uc) && <ReadyToConfirmBadge />}
-                    <StatusBadge status={uc.status} />
+                  <p className="mt-1.5 line-clamp-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+                    {uc.description}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    {hours != null && (
+                      <span className="inline-flex items-center rounded-full bg-highlight-wash px-2.5 py-0.5 text-xs font-semibold text-highlight-deep">
+                        about {fmtRoundHours(hours)} hours a year
+                      </span>
+                    )}
+                    <span className="text-xs text-ink-faint">
+                      {[
+                        uc.department ? DEPARTMENT_LABELS[uc.department] : null,
+                        uc.teamName,
+                        uc.authors.length
+                          ? `by ${listNames(uc.authors.map((a) => a.displayName))}`
+                          : null,
+                        uc.ownerName ? `owner ${uc.ownerName}` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </span>
                   </div>
-                </div>
-                <p className="mt-1 line-clamp-1 text-sm text-ink-muted">
-                  {uc.description}
-                </p>
-                <p className="mt-1.5 text-xs text-ink-faint">
-                  {[
-                    uc.department ? DEPARTMENT_LABELS[uc.department] : null,
-                    uc.teamName,
-                    uc.authors.length
-                      ? `by ${listNames(uc.authors.map((a) => a.displayName))}`
-                      : null,
-                    uc.ownerName ? `owner ${uc.ownerName}` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-              </Link>
-            </li>
-          ))}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>
