@@ -14,6 +14,7 @@ import {
   isRevisitDue,
   looksLikeElapsedTime,
   netImpactDraft,
+  offersRoiButton,
   outcomeChange,
   outcomeChangePhrase,
   outcomeDirection,
@@ -24,6 +25,7 @@ import {
   roiCoachAction,
   roiReadoutLine,
   roiStepFor,
+  roiWorkedOut,
 } from "./roi";
 
 /**
@@ -506,6 +508,44 @@ describe("roiCoachAction — which Coach door the record offers", () => {
     expect(roiCoachAction(incomplete, false)).toBeNull();
     expect(roiCoachAction(complete, false)).toBeNull();
     expect(roiCoachAction({ ...complete, status: "confirmed_positive_roi" }, true)).toBeNull();
+  });
+});
+
+describe("the Score the ROI band — live records with no number yet", () => {
+  const timeSaved = {
+    status: "launched" as const,
+    valueType: "time_saved" as const,
+    baselineValue: 10,
+    baselinePeriod: "month" as const,
+    expectedValue: 2,
+    postValue: null,
+    buildHours: 20,
+    maintenanceHoursPerYear: null,
+  };
+  const me = { mine: true, editable: true };
+
+  it("works the number out per kind of value", () => {
+    expect(roiWorkedOut(timeSaved)).toBe(false);
+    expect(roiWorkedOut({ ...timeSaved, postValue: 3 })).toBe(true);
+    // An after-value with no build hours is still not a worked-out ROI.
+    expect(roiWorkedOut({ ...timeSaved, postValue: 3, buildHours: null })).toBe(false);
+    expect(roiWorkedOut({ ...timeSaved, valueType: "outcome", postValue: 4 })).toBe(true);
+    expect(roiWorkedOut({ ...timeSaved, valueType: "outcome" })).toBe(false);
+    expect(roiWorkedOut({ ...timeSaved, valueType: "revenue", postValue: 1 })).toBe(true);
+    expect(roiWorkedOut({ ...timeSaved, valueType: null, postValue: 3 })).toBe(false);
+  });
+
+  it("shows on your own Launched or Qualified record until the ROI is worked out", () => {
+    expect(offersRoiButton(timeSaved, me)).toBe(true);
+    expect(offersRoiButton({ ...timeSaved, status: "qualified" }, me)).toBe(true);
+    expect(offersRoiButton({ ...timeSaved, postValue: 3 }, me)).toBe(false);
+  });
+
+  it("stays off before launch, after confirmation, and on other people's records", () => {
+    expect(offersRoiButton({ ...timeSaved, status: "in_testing" }, me)).toBe(false);
+    expect(offersRoiButton({ ...timeSaved, status: "confirmed_positive_roi" }, me)).toBe(false);
+    expect(offersRoiButton(timeSaved, { mine: false, editable: true })).toBe(false);
+    expect(offersRoiButton(timeSaved, { mine: true, editable: false })).toBe(false);
   });
 });
 

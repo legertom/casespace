@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { DEPARTMENT_LABELS } from "@/lib/domain";
-import { roiCoachAction } from "@/lib/roi";
+import { DEPARTMENT_LABELS, STATUS_LABELS } from "@/lib/domain";
+import { offersRoiButton, roiCoachAction } from "@/lib/roi";
 import { isReadyToConfirm } from "@/lib/ready-to-confirm";
 import type { UseCaseDetail } from "@/server/use-case-queries";
 import { InlineField } from "@/components/record/inline-field";
@@ -12,6 +12,8 @@ import {
 import { Coachmark } from "@/components/coachmark";
 import { AvatarStack, type AvatarPerson } from "@/components/ui/avatar";
 import { PersonLinks } from "@/components/person-link";
+import { LaunchButton } from "@/components/record/launch-button";
+import { ActionBand, BIG_BUTTON } from "@/components/record/action-band";
 
 /**
  * Breadcrumb, title, badges, and the record-level actions — plus the
@@ -23,6 +25,7 @@ export function RecordHeader({
   editable,
   mine,
   faces,
+  canLaunch = false,
 }: {
   uc: UseCaseDetail;
   record: { id: string; title: string };
@@ -31,6 +34,8 @@ export function RecordHeader({
   faces: AvatarPerson[];
   /** The viewer owns, authored, or logged this record — not merely an admin who can edit it. */
   mine: boolean;
+  /** offersLaunchButton, decided by the page — the server re-checks the move. */
+  canLaunch?: boolean;
 }) {
   // Score the ROI with the Coach, or have it reviewed for confirmation —
   // one door, labelled by what the record still needs. See lib/roi.
@@ -38,6 +43,13 @@ export function RecordHeader({
   // The ROI nudge is for the person whose record it is: an admin who can edit
   // everything would otherwise meet it on every unscored record they open.
   const nudgeRoi = roiAction === "score" && mine;
+  // The record's next step as a big band under the title: Move to Launched
+  // before launch, Score the ROI once it is live with no number yet. Both
+  // are for the record's own people. While one shows, the small buttons in
+  // the row drop their hint bubbles, which would otherwise sit on the band,
+  // and the row's Score button steps aside for the band's.
+  const roiBand = offersRoiButton(uc, { mine, editable });
+  const band = canLaunch || roiBand;
 
   const discovery = (
     <Link
@@ -118,14 +130,18 @@ export function RecordHeader({
               and the checkpoint it produces is the thinker's own note. Its
               hint steps aside while the ROI one is showing — two marks on one
               row point at nothing. */}
-          {nudgeRoi ? (
+          {nudgeRoi || band ? (
             discovery
           ) : (
             <Coachmark id="work-this-problem" note="Feeling stuck? Try this button">
               {discovery}
             </Coachmark>
           )}
-          {roiAction === "score" && (
+          {roiAction === "score" && !roiBand && (band ? (
+            <Link href={`/coach?review=${uc.id}`} className="btn-primary">
+              Score the ROI with the Coach
+            </Link>
+          ) : (
             <Coachmark
               id={`score-roi-${uc.id}`}
               note="Not scored yet. The Coach walks you through Kate's three steps and drafts the record for you to confirm."
@@ -137,7 +153,7 @@ export function RecordHeader({
                 Score the ROI with the Coach
               </Link>
             </Coachmark>
-          )}
+          ))}
           {roiAction === "review" && (
             <Link
               href={`/coach?review=${uc.id}`}
@@ -156,6 +172,27 @@ export function RecordHeader({
           )}
         </div>
       </div>
+
+      {canLaunch && <LaunchButton id={uc.id} current={uc.status} />}
+      {roiBand && (
+        <ActionBand
+          label="Score the ROI"
+          title="Has it paid off?"
+          actions={
+            <Link
+              href={`/coach?review=${uc.id}`}
+              className={`btn-primary ${BIG_BUTTON}`}
+            >
+              Score the ROI with the Coach
+            </Link>
+          }
+        >
+          It&apos;s {STATUS_LABELS[uc.status]}, but nobody has worked out its
+          ROI yet. The Coach takes you through Kate&apos;s three steps (before,
+          after, and what it took to build) and drafts the numbers for you to
+          confirm. Kate can&apos;t confirm it until they&apos;re in.
+        </ActionBand>
+      )}
 
       {editable && (
         <p className="mt-6 rounded-md bg-surface px-3 py-2 text-sm text-ink-muted">

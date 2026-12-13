@@ -29,6 +29,9 @@ code:
   - src/lib/use-case-urls.ts
   - src/components/record/gate-toggle.tsx
   - src/components/status-controls.tsx
+  - src/components/record/launch-button.tsx
+  - src/components/record/action-band.tsx
+  - src/lib/permissions.ts
   - src/components/use-case-form.tsx
   - src/components/status-badge.tsx
   - src/lib/ready-to-confirm.ts
@@ -46,6 +49,10 @@ whoever owns it.
 - **Title, description, owner, authors, team, department, AI tools,
   approaches** — approaches are a set, so a record can be both Agentic and
   AI-built.
+- **The next step, as a band with one big button**, at the top of your own
+  records: **Move to Launched** until the record is launched, then **Score
+  the ROI with the Coach** while it is Launched or Qualified with no ROI
+  worked out.
 - **Status** with its controls, and a **Ready to confirm** badge beside it
   once a Qualified program record's ROI checklist is complete — the next
   move is Kate's ([Statuses](../concepts/statuses.md#ready-to-confirm)).
@@ -100,6 +107,27 @@ The vocabulary here is program jargon; the record page explains it rather
 than assuming.
 
 ## Rules that surprise people
+
+**The big Score the ROI band means "no number yet", not "not ready".** It
+shows on your own Launched or Qualified record until the actual result can
+be worked out: hours a year for time saved (baseline, period, after-value
+and build hours all in), a before → after for an outcome, a measured
+after-value for revenue (`roiWorkedOut`, `offersRoiButton`). A record with
+its number but an open checklist item, say a success criterion not yet
+ticked, keeps the ordinary Score button instead: the band is for records
+nobody has measured, and the checklist under the ROI panel says what is
+left on the others. While either band shows, the small buttons beside the
+title drop their hint bubbles, which would otherwise sit on top of it.
+
+**The big Launched button shows only on your own records.** AI Leads may
+move any record through the first five statuses — most records were typed
+in by an admin on a lead's behalf — and the sidebar control still lets
+them. But the band at the top, with its **Move to Launched** button, appears
+only on a record you created, own, or are credited on, and only before it
+reaches Launched (`offersLaunchButton`). A button that size on every record
+would invite launching somebody else's workflow by accident. It asks once
+("Yes, it's launched") before it moves anything, and the move goes through
+the same server action as the dropdown, so it is logged the same way.
 
 **A confirmed record opens on its impact.** Under the title, a confirmed
 record shows a band: hours given back a year, the before → after, and how
@@ -207,6 +235,11 @@ Who can move what is [the status rules](../concepts/statuses.md). The
 controls only show the moves you can actually make — an AI Lead never sees a
 Qualified button that would fail server-side.
 
+The common move has its own button: on your own record, before it is
+launched, a band at the top of the page offers **Move to Launched** (see
+the rule above). The sidebar's **Move it forward** menu stays for every
+other move — back a step, an in-between status, and Kate's two gates.
+
 Admins get two extra controls: **Qualify** (and reject, which drops the
 record back to Launched with a visible reason) and **Confirm Positive ROI**,
 which requires a note articulating the annual ROI. Confirming with an
@@ -219,7 +252,7 @@ incomplete ROI panel shows the gaps and proceeds anyway.
 | Read everything | ✅ | ✅ | ✅ |
 | Comment | ✅ | ✅ | ✅ |
 | Edit fields, toggle gates | — | own | any |
-| Move status (first five) | — | own | any |
+| Move status (first five) | — | any record | any |
 | Link / unlink | — | any record | any |
 | Qualify / reject / confirm ROI | — | — | ✅ |
 | Delete | — | own | any |

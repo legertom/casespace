@@ -44,6 +44,19 @@ in-app report it came from.
 
 ## 2026-12-13
 
+### Launch your workflow, then score its ROI, with one big button
+Requested by: Tom Leger
+
+Your record now tells you its next step at the top of the page, with one
+big button. While your workflow is still being built or tested, it's
+**Move to Launched**: it asks once to make sure, then puts the workflow in
+line for Kate's Qualified review, with no hunting for the status menu in
+the sidebar. Once it's launched or qualified but nobody has worked out its
+ROI, it's **Score the ROI with the Coach**, which walks you through Kate's
+three steps and drafts the numbers for you to confirm. Both show only on
+your own records, and go away once the step is done. The sidebar menu is
+still there for moving a record back or to another stage.
+
 ### Before you sign in, CaseSpace explains itself
 Requested by: Tom Leger
 

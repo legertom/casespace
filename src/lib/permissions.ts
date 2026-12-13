@@ -14,7 +14,7 @@
  * exception: it is chrome hidden from non-admins because it is a queue of
  * admin decisions, and every record on it is public in the casebook.
  */
-import type { Role, UcStatus } from "./domain";
+import { canSetStatus, statusRank, type Role, type UcStatus } from "./domain";
 
 export interface SessionUser {
   id: string;
@@ -119,6 +119,31 @@ export function canMoveUseCaseStatus(
 ): boolean {
   if (user.role === "admin" || user.role === "contributor") return true;
   return canEditUseCase(user, uc);
+}
+
+/**
+ * The big "Move to Launched" button at the top of a record page. It is the
+ * one move most people ever make, so it gets a button instead of the
+ * sidebar's status dropdown, which stays for everything else (moving back,
+ * the in-between statuses, Kate's gates).
+ *
+ * Shown only on the viewer's own records (isOwnUseCase), even though AI Leads
+ * may move any record: the sidebar still lets them, but a button this size
+ * on every record would invite launching somebody else's workflow by
+ * accident. Only while the record is before Launched, and only when the move
+ * is one the server will accept (canMoveUseCaseStatus, canSetStatus).
+ */
+export function offersLaunchButton(
+  user: SessionUser,
+  uc: UseCaseOwnership,
+  status: UcStatus,
+): boolean {
+  return (
+    isOwnUseCase(user, uc) &&
+    canMoveUseCaseStatus(user, uc) &&
+    statusRank(status) < statusRank("launched") &&
+    canSetStatus(user.role, status, "launched")
+  );
 }
 
 /** Only an admin can promote to (or demote from) Qualified — it records Kate's decision. */

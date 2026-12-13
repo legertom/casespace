@@ -11,6 +11,7 @@ import {
   canUseChat,
   canViewCoachLearnings,
   canViewPulse,
+  offersLaunchButton,
   visibleHistoryNote,
 } from "./permissions";
 
@@ -78,6 +79,46 @@ describe("moving records through the pipeline", () => {
     expect(canMoveUseCaseStatus({ id: "owner", role: "viewer" }, uc)).toBe(
       false,
     );
+  });
+});
+
+describe("the Move to Launched button", () => {
+  it("shows on your own record, before Launched, for AI Leads and employees", () => {
+    expect(
+      offersLaunchButton({ id: "author-1", role: "contributor" }, uc, "in_testing"),
+    ).toBe(true);
+    expect(
+      offersLaunchButton({ id: "owner", role: "employee" }, uc, "in_discovery"),
+    ).toBe(true);
+    expect(
+      offersLaunchButton({ id: "creator", role: "admin" }, uc, "under_construction"),
+    ).toBe(true);
+  });
+
+  it("stays off records that are not yours, though AI Leads may move them", () => {
+    const lead = { id: "stranger", role: "contributor" as const };
+    expect(canMoveUseCaseStatus(lead, uc)).toBe(true);
+    expect(offersLaunchButton(lead, uc, "in_testing")).toBe(false);
+    expect(
+      offersLaunchButton({ id: "stranger", role: "admin" }, uc, "in_testing"),
+    ).toBe(false);
+  });
+
+  it("is gone once the record is Launched or past it", () => {
+    const me = { id: "author-1", role: "contributor" as const };
+    expect(offersLaunchButton(me, uc, "launched")).toBe(false);
+    expect(offersLaunchButton(me, uc, "qualified")).toBe(false);
+    expect(offersLaunchButton(me, uc, "confirmed_positive_roi")).toBe(false);
+    // Not even for an admin, who could demote: the button only ever moves forward.
+    expect(
+      offersLaunchButton({ id: "creator", role: "admin" }, uc, "qualified"),
+    ).toBe(false);
+  });
+
+  it("never shows to viewers, even on a record naming them", () => {
+    expect(
+      offersLaunchButton({ id: "owner", role: "viewer" }, uc, "in_testing"),
+    ).toBe(false);
   });
 });
 

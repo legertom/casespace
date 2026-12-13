@@ -12,6 +12,7 @@ import {
   canManageProgram,
   canMoveUseCaseStatus,
   isOwnUseCase,
+  offersLaunchButton,
   visibleHistoryNote,
 } from "@/lib/permissions";
 import { listComments, listMentionableUsers } from "@/server/comment-queries";
@@ -114,6 +115,7 @@ export default async function UseCaseDetailPage({
           editable={editable}
           mine={isOwnUseCase(sessionUser, ownership)}
           faces={faces}
+          canLaunch={offersLaunchButton(sessionUser, ownership, uc.status)}
         />
         <RecordImpact uc={uc} />
 

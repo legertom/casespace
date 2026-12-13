@@ -540,6 +540,43 @@ export function roiCoachAction(
 }
 
 /**
+ * The record has an actual result to show: hours a year for time saved, a
+ * before → after for an outcome, a measured after-value for revenue. The
+ * checklist ticks and the verdict are separate (roiGaps); this is only "has
+ * anyone worked the number out".
+ */
+export function roiWorkedOut(uc: RoiRecordFields): boolean {
+  switch (uc.valueType) {
+    case "time_saved":
+      return actualRoi(uc).ok;
+    case "outcome":
+      return actualChange(uc) !== null;
+    case "revenue":
+      return uc.postValue != null;
+    default:
+      return false;
+  }
+}
+
+/**
+ * The big "Score the ROI with the Coach" band at the top of a record page:
+ * the record is live (Launched or Qualified) but nobody has worked its ROI
+ * out. Like the Launched button (offersLaunchButton), it is for the record's
+ * own people, who can act on it; everyone else keeps the ordinary button.
+ */
+export function offersRoiButton(
+  uc: RoiRecordFields & { status: UcStatus },
+  viewer: { mine: boolean; editable: boolean },
+): boolean {
+  return (
+    viewer.mine &&
+    viewer.editable &&
+    (uc.status === "launched" || uc.status === "qualified") &&
+    !roiWorkedOut(uc)
+  );
+}
+
+/**
  * Kate's step 6: the revisit date has passed and nothing was measured. A
  * confirmed record is done, whatever its dates say. The answer is a measured
  * number, a new revisit date, or a decision to decommission — never a blank.

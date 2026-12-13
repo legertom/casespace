@@ -1,11 +1,12 @@
 ---
 title: Statuses
 audience: everyone
-updated: 2026-12-02
+updated: 2026-12-13
 code:
   - src/lib/domain.ts
   - src/lib/ready-to-confirm.ts
   - src/components/status-controls.tsx
+  - src/components/record/launch-button.tsx
   - src/components/status-badge.tsx
 ---
 
@@ -24,8 +25,11 @@ pipeline; nothing skips ahead except by someone choosing to set it.
 | 6 | **Qualified** | Qualified | **Admins only** |
 | 7 | **Confirmed Positive ROI** | ROI Confirmed | **Admins only** |
 
-"Editors" means an admin, or a contributor who created, owns, or is credited
-as an author on the record (`canEditUseCase`).
+"Editors" means an admin or an AI Lead, on any record, or anyone else who
+created, owns, or is credited as an author on it (`canMoveUseCaseStatus`).
+On your own record, before it reaches Launched, the record page puts that
+move on a big **Move to Launched** button at the top
+([the record page](../features/record.md#status-controls)).
 
 ## The movement rules
 
