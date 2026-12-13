@@ -142,7 +142,7 @@ describe.skipIf(!aiConfigured())("Coach — Kate's ROI method", () => {
         {
           role: "user",
           content:
-            "Demo to Win is three apps — discovery, deck building, assessment. Only the deck builder has a measurable saving right now, about an hour per deck. The suite should lift win rate but not this year. What do I put in Casespace for 2026?",
+            "Demo to Win is three apps — discovery, deck building, assessment. Only the deck builder has a measurable saving right now, about an hour per deck. The suite should lift win rate but not this year. What do I put in CaseSpace for 2026?",
         },
       ],
       qa,

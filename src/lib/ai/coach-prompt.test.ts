@@ -17,7 +17,7 @@ describe("the shared core", () => {
   it("is in every mode", () => {
     for (const intent of COACH_INTENTS) {
       const p = coachInstructions({ ...ctx, intent });
-      expect(p).toContain("You are the Casespace Coach");
+      expect(p).toContain("You are the CaseSpace Coach");
       expect(p).toContain("## Voice");
       expect(p).toContain("## What the program measures");
       expect(p).toContain("## Tools");

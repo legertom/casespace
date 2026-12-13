@@ -11,7 +11,7 @@
  * of one lead's three scored records went Launched → Confirmed without ever
  * being Qualified, three Qualified records had numbers in but a tick
  * missing, and a ready record whose numbers were revised rang nothing,
- * because it was "still ready". Kate heard about none of it from Casespace.
+ * because it was "still ready". Kate heard about none of it from CaseSpace.
  *
  * So this bell is about the *numbers*, not the checklist:
  *

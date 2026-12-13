@@ -67,7 +67,7 @@ describe("parseRoiWorksheet", () => {
     });
   });
 
-  it("ignores the module's own computed ROI line — Casespace recomputes", () => {
+  it("ignores the module's own computed ROI line — CaseSpace recomputes", () => {
     const out = parseRoiWorksheet(MPR);
     expect(JSON.stringify(out)).not.toMatch(/35|440|payback/);
   });

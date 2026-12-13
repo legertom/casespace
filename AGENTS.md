@@ -1,6 +1,6 @@
-# Casespace — agent notes
+# CaseSpace — agent notes
 
-Casespace is Clever's internal AI use-case casebook and program scoreboard
+CaseSpace is Clever's internal AI use-case casebook and program scoreboard
 (H2 2026 AI Enablement program: 45 documented use cases, 15 with quantified
 positive ROI). Internal tool, Google-gated. **No dollar figures anywhere in
 the product. No gamification.**
@@ -21,6 +21,9 @@ an API you have not verified in this repo, read the bundled docs for the
 
 ## Ground rules
 
+- **The name is CaseSpace** — capital S, in every string a person reads
+  (UI, prompts, docs, commit messages). Identifiers stay lowercase
+  `casespace` (repo, package, URLs, storage keys, `BACKUP_FORMAT`).
 - TypeScript strict; Server Components by default, `'use client'` only where
   interactivity requires it.
 - All program/domain logic (status transitions, the two counting rules, the

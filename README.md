@@ -1,4 +1,4 @@
-# Casespace
+# CaseSpace
 
 Clever's internal casebook of AI use cases — and the live scoreboard for the
 H2 2026 AI Enablement program.

@@ -52,7 +52,7 @@ without writing a row.
 OIDC token is present (`vercel env pull` locally, automatic on Vercel).
 
 Without it, the Coach and notes parsing show a polite notice — *"AI features
-aren't set up yet…"* — and **everything else in Casespace works**. Nothing
+aren't set up yet…"* — and **everything else in CaseSpace works**. Nothing
 crashes, nothing 500s, no deploy fails.
 
 The weekly post is the exception, because nobody is watching it run: the

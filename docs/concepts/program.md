@@ -8,7 +8,7 @@ code:
 
 # The program
 
-Casespace exists to run one thing: **KR 5 — AI Adoption**, Clever's H2 2026
+CaseSpace exists to run one thing: **KR 5 — AI Adoption**, Clever's H2 2026
 AI Enablement program. Kate Schaff owns it; Tom Leger runs it. The program
 window is **2026-07-01 → 2026-12-31** (`PROGRAM_START` / `PROGRAM_END`).
 
@@ -67,7 +67,7 @@ Carried from the original brief, still unresolved:
 2. Kate's 3 — her own sponsored use cases, or a floating program bucket?
    (Currently a program-wide bucket; the note lives on the org row.)
 3. Real AI Lead emails to replace the flagged placeholders.
-4. The app name — "Casespace" is a working name; nothing depends on it.
+4. The app name — "CaseSpace" is a working name; nothing depends on it.
 5. Is 21 days the right stale threshold? (`app_settings.stale_days`.)
 
 ## Related

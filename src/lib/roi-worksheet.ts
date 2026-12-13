@@ -19,11 +19,11 @@
  *
  * A fixed format deserves a parser, not a model: this maps the lines it
  * knows exactly, keeps the hours, and drops the dollar amounts — the module
- * prices time at $75/h and Casespace carries no dollar figure anywhere. It
+ * prices time at $75/h and CaseSpace carries no dollar figure anywhere. It
  * runs ahead of the notes parser's model call, and what it finds wins over
  * what the model guesses. Anything it doesn't recognise (the impact, the
  * metric's prose) is left for the model. The module's own computed ROI line
- * is ignored on purpose: Casespace recomputes from the inputs.
+ * is ignored on purpose: CaseSpace recomputes from the inputs.
  */
 import type { Proposal } from "./ai/proposal";
 import { PERIODS_PER_YEAR, type BaselinePeriod } from "./roi";

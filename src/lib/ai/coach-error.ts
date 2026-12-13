@@ -7,7 +7,7 @@
  * tying their screen to a log line. So the route puts a whole failure in the
  * slot as JSON — the same three fields every server action returns — and the
  * panel reads it back into an ErrorNote, with its reference and its Report
- * button, like every other error in Casespace.
+ * button, like every other error in CaseSpace.
  */
 
 /** Structurally an `ActionResult`, so ErrorNote takes it as-is. */
@@ -37,7 +37,7 @@ const MESSAGES: Record<CoachErrorKind, string> = {
   transcript:
     "This conversation has a step the Coach never got an answer to, so it can't pick up from here. Nothing on any record was changed — start a new conversation to carry on.",
   gateway_auth:
-    "The Coach can't reach its model: the AI gateway turned down Casespace's credentials. An admin needs to check the gateway key.",
+    "The Coach can't reach its model: the AI gateway turned down CaseSpace's credentials. An admin needs to check the gateway key.",
   gateway_account:
     "The Coach can't reach its model: the AI gateway account needs an admin's attention.",
   rate_limit:
@@ -231,7 +231,7 @@ export function readCoachError(message: string): CoachFailure {
   if (/failed to fetch|load failed|networkerror|network error/i.test(message)) {
     return {
       error:
-        "Couldn't reach Casespace. Check your connection, then send that again.",
+        "Couldn't reach CaseSpace. Check your connection, then send that again.",
       detail: message,
     };
   }

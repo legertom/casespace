@@ -38,4 +38,4 @@ export function gatewayOptions(userId: string, feature: AiFeature) {
 }
 
 export const AI_NOT_CONFIGURED_MESSAGE =
-  "AI features aren't set up yet — an admin needs to add AI_GATEWAY_API_KEY. Everything else in Casespace works without it.";
+  "AI features aren't set up yet — an admin needs to add AI_GATEWAY_API_KEY. Everything else in CaseSpace works without it.";

@@ -29,7 +29,7 @@ This lives inside a fence.
 ### A changelog the weekly letter can read
 Requested by: Tom Leger
 
-Casespace keeps a record of its own improvements.
+CaseSpace keeps a record of its own improvements.
 The Monday post writes them up.
 
 ### Something nobody asked for
@@ -71,7 +71,7 @@ describe("parseChangelog", () => {
 
   it("joins the summary and drops the attribution lines", () => {
     expect(entries[0].summary).toBe(
-      "Casespace keeps a record of its own improvements. The Monday post writes them up.",
+      "CaseSpace keeps a record of its own improvements. The Monday post writes them up.",
     );
     expect(entries[0].summary).not.toContain("Requested by");
   });

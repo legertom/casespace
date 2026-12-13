@@ -16,7 +16,7 @@ code:
 
 # Feedback
 
-Tell the people running Casespace that something is wrong or missing.
+Tell the people running CaseSpace that something is wrong or missing.
 
 Anyone signed in can file. **The page itself is admin-only** — reporters see
 their report land and nothing else. It is not a public issue tracker, and it
@@ -75,7 +75,7 @@ knew what to search for.
 **It never shows what anyone typed** — the table doesn't hold it. And when
 the failure is the AI gateway account itself, the line says so and stops: the
 gateway's own wording can quote a balance, and no dollar figures appear in
-Casespace. The full message is in the `coach_failures` row.
+CaseSpace. The full message is in the `coach_failures` row.
 
 See [the Coach](coach.md#when-a-turn-fails) for what each failure means.
 

@@ -1,5 +1,5 @@
 /**
- * Casespace domain logic — pure functions only, no I/O.
+ * CaseSpace domain logic — pure functions only, no I/O.
  * Everything the program's numbers depend on lives here and is unit-tested.
  */
 
@@ -74,7 +74,7 @@ export const DEPARTMENT_LABELS: Record<Department, string> = {
  * AI (e.g. Claude Code) built the tool but doesn't run at runtime (AI-built)
  * — that still satisfies the "AI tool & approach identified" gate.
  *
- * A record holds any number of these: Casespace itself is AI-built *and*
+ * A record holds any number of these: CaseSpace itself is AI-built *and*
  * agentic at runtime. None selected means nobody has said yet.
  */
 export const APPROACHES = ["prompt", "automation", "agentic", "built"] as const;

@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Role } from "@/lib/domain";
 
 /**
- * Product feedback about Casespace itself, drafted by the Coach and filed only
+ * Product feedback about CaseSpace itself, drafted by the Coach and filed only
  * once a human clicks.
  *
  * The Coach fills discrete fields rather than one prose blob, and `composeFeedback`

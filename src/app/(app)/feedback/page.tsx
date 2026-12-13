@@ -52,7 +52,7 @@ export default async function FeedbackPage() {
     <div>
       <h1 className="font-serif text-4xl">Feedback</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
-        What people hit while using Casespace — reported from the error banner
+        What people hit while using CaseSpace — reported from the error banner
         or the feedback button, with the underlying error attached where there
         was one. Admin-only; reporters see their own report land and nothing
         else.

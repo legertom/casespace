@@ -151,7 +151,7 @@ pointed at anything else in the store.
 
 **A missed run announces itself, on the page.** If the newest saved backup is
 more than 36 hours old, the Backup page says so. Nobody is emailed — there is
-no email in Casespace — so the page is where to look, and the cron's own log
+no email in CaseSpace — so the page is where to look, and the cron's own log
 line (`backup stored` / `backup cron failed`) is the detail.
 
 **Storage being down doesn't take the page with it.** If the list can't be
@@ -185,7 +185,7 @@ page and the download are admin-only (`canDownloadBackup`), and why
 status notes out.
 
 **Timestamps are kept to the millisecond.** Postgres stores microseconds;
-JSON dates don't. Nothing in Casespace orders by anything finer.
+JSON dates don't. Nothing in CaseSpace orders by anything finer.
 
 **A backup from older code restores into newer code, not the reverse.** A
 column added since the backup takes its default. A column the backup has and

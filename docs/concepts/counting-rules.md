@@ -45,7 +45,7 @@ Shown beside the two numbers, **never folded into them**. Two figures:
 
 ## No pace math
 
-The program does not track linear pace, so nothing in Casespace computes
+The program does not track linear pace, so nothing in CaseSpace computes
 "ahead" or "behind" a burn-down. Work does not arrive evenly and a pace
 number would invent pressure that the program does not intend. Progress is
 shown as counts against targets, plus what is in flight behind them.

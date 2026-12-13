@@ -6,7 +6,7 @@
  * claim the Coach is allowed to make about cost. The catalogue is a curated
  * subset of the ~119 courses on deeplearning.ai, not a mirror of it: most of
  * that catalogue is model-building work — quantization, federated learning,
- * pretraining, GRPO — that no Casespace use case has ever needed. A wider list
+ * pretraining, GRPO — that no CaseSpace use case has ever needed. A wider list
  * would not make the Coach more helpful, it would make it wrong more often,
  * and one irrelevant suggestion costs more trust than three good ones earn.
  *
@@ -88,7 +88,7 @@ export interface Course {
 }
 
 /**
- * The catalogue, ordered roughly by how often a Casespace use case touches it.
+ * The catalogue, ordered roughly by how often a CaseSpace use case touches it.
  */
 export const COURSES: Course[] = [
   // --- Using AI well, no code required -----------------------------------
@@ -501,7 +501,7 @@ export interface CourseSuggestion {
  *
  * The temptation with each of these is to widen it and catch more. Widening
  * costs precision, and precision is the whole product here — `documents` does
- * not match the bare word "document" because half of Casespace is about
+ * not match the bare word "document" because half of CaseSpace is about
  * documenting things, and `voice` matches voice *interfaces* rather than call
  * transcripts, which are a reading problem and not a speech one.
  */

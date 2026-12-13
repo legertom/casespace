@@ -164,7 +164,7 @@ describe("structureViolations", () => {
       ],
     });
     const found = structureViolations(
-      "# W\n\n## New in Casespace\n\nEdits now explain themselves.",
+      "# W\n\n## New in CaseSpace\n\nEdits now explain themselves.",
       data,
     );
     expect(found.map((v) => v.rule)).toContain(
@@ -172,9 +172,29 @@ describe("structureViolations", () => {
     );
 
     const credited = structureViolations(
-      "# W\n\n## New in Casespace\n\nKate Schaff asked for this one.",
+      "# W\n\n## New in CaseSpace\n\nKate Schaff asked for this one.",
       data,
     );
     expect(credited).toEqual([]);
+  });
+
+  it("finds the section under the spelling posts used before the rename", () => {
+    const data = weekData({
+      casespaceChanges: [
+        {
+          title: "Mentions in edits",
+          summary: "Edits say what they do to mentions.",
+          requestedBy: null,
+          shippedOn: "2026-08-05",
+        },
+      ],
+    });
+    const found = structureViolations(
+      "# W\n\n## New in Casespace\n\nEdits now explain themselves.",
+      data,
+    );
+    expect(found.map((v) => v.rule)).not.toContain(
+      "New in CaseSpace appears only when the changelog has entries",
+    );
   });
 });

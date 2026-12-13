@@ -76,7 +76,7 @@ export default async function BackupPage() {
       <p className="mt-2 max-w-prose text-ink-muted">
         A copy of every use case and everything needed to put it back: one zip,
         made from the database as it is right now. Keep it somewhere that
-        isn&rsquo;t Casespace.
+        isn&rsquo;t CaseSpace.
       </p>
 
       <a

@@ -50,7 +50,7 @@ const wizard = { intent: "wizard" as const, role: "contributor" };
 /**
  * A wizard interview that has run its course and been filed.
  *
- * Deliberately an ordinary Casespace record rather than anything AI-shaped
+ * Deliberately an ordinary CaseSpace record rather than anything AI-shaped
  * enough to make the matcher's job easy: somebody in Customer Success who
  * built a thing with Claude Code, is not sure how they would tell whether it
  * is any good, and has now clicked Log it.

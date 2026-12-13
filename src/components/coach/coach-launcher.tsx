@@ -69,7 +69,7 @@ export function CoachLauncher() {
         <div
           ref={panelRef}
           role="dialog"
-          aria-label="Casespace Coach"
+          aria-label="CaseSpace Coach"
           className="fixed bottom-20 right-5 z-40 flex h-[36rem] max-h-[calc(100vh-7rem)] w-[26rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-lg border border-hairline-strong bg-paper shadow-xl"
         >
           <div className="flex items-center justify-between border-b border-hairline px-4 py-2.5">

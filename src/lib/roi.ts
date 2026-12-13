@@ -7,7 +7,7 @@
  * Everything here is in hours. The workshop prices time at one flat rate,
  * and at one rate the rate cancels out of the ratio: a workflow that saves
  * 108 hours a year against an 80-hour build is 35% whether an hour is worth
- * $75 or $200. That is what lets Casespace show the percentage Kate teaches
+ * $75 or $200. That is what lets CaseSpace show the percentage Kate teaches
  * without a dollar figure anywhere in the product. It is also an assumption
  * worth stating — an hour of build time and an hour of saved time are
  * treated as worth the same, which is exactly what the workshop does.

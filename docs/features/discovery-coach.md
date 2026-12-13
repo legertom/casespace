@@ -128,7 +128,7 @@ not from an argument — there is no phrasing that reaches anyone else's.
 
 **Draft use case from this** saves the checkpoint and then asks the Coach for a
 normal [`propose_use_case` card](coach.md#the-rule-that-shapes-everything-it-never-writes).
-It does **not** create a record. There is one create path in Casespace and this
+It does **not** create a record. There is one create path in CaseSpace and this
 routes through it, so the casebook still receives nothing until you accept that
 second card.
 

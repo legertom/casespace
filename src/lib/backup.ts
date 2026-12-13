@@ -75,7 +75,7 @@ export const NOT_BACKED_UP: Record<string, string> = {
   coach_failures: "An error log.",
   ai_usage: "Token accounting.",
   search_events: "Search telemetry.",
-  feedback: "Reports about Casespace itself.",
+  feedback: "Reports about CaseSpace itself.",
   notifications: "Derived from comments and links; stale the moment they are restored.",
   posts: "The weekly What's New posts — generated from the records and the changelog.",
   post_revisions: "Edit history of those posts.",
@@ -386,7 +386,7 @@ function readme(manifest: BackupManifest): string {
   const records =
     manifest.tables.find((t) => t.name === "use_cases")?.rows ?? 0;
   return [
-    "Casespace backup",
+    "CaseSpace backup",
     "================",
     "",
     `Taken ${manifest.createdAt} by ${manifest.createdBy}.`,
@@ -416,12 +416,12 @@ function readme(manifest: BackupManifest): string {
     "",
     "This file holds names, email addresses, and every status note —",
     "including annual-ROI confirmation notes, which are admin-only in",
-    "Casespace. Keep it where only admins can reach it.",
+    "CaseSpace. Keep it where only admins can reach it.",
     "",
     "Rebuilding from this file",
     "-------------------------",
     "",
-    "Into an empty database, from a checkout of the Casespace repository:",
+    "Into an empty database, from a checkout of the CaseSpace repository:",
     "",
     "  pnpm db:migrate:steps           # create the tables",
     "  pnpm db:restore <this file>     # put the rows back",
@@ -543,11 +543,11 @@ export function readBackup(bytes: Uint8Array): ParsedBackup {
   }
   const manifestBytes = entries["manifest.json"];
   if (!manifestBytes) {
-    throw new Error("No manifest.json — this isn't a Casespace backup.");
+    throw new Error("No manifest.json — this isn't a CaseSpace backup.");
   }
   const manifest = JSON.parse(strFromU8(manifestBytes)) as BackupManifest;
   if (manifest.format !== BACKUP_FORMAT) {
-    throw new Error("manifest.json doesn't describe a Casespace backup.");
+    throw new Error("manifest.json doesn't describe a CaseSpace backup.");
   }
   if (manifest.version !== BACKUP_VERSION) {
     throw new Error(

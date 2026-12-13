@@ -70,7 +70,7 @@ worth reading.
 **The catalogue is a subset, deliberately.** There are about 119 courses on
 deeplearning.ai and roughly 40 here. Most of the rest is model-building work
 — quantization, federated learning, pretraining, GRPO, inference serving —
-that no Casespace use case has ever needed. A wider catalogue would not make
+that no CaseSpace use case has ever needed. A wider catalogue would not make
 the Coach more helpful, it would make it wrong more often.
 
 **Some courses are gated on their own subject, not just their score.** "Building

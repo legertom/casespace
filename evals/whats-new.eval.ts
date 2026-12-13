@@ -2,7 +2,7 @@
  * Evals for the weekly What's New post.
  *
  * The post publishes itself, unreviewed, to everyone at Clever — it is the one
- * AI write in Casespace with no human between the model and the audience. So
+ * AI write in CaseSpace with no human between the model and the audience. So
  * the rules in the editorial brief are the only thing standing between a bad
  * generation and the whole company, and these check that they still hold.
  *
@@ -73,7 +73,7 @@ describe.skipIf(!aiConfigured())("What's New — a full week", () => {
       {
         id: "changelog-scope",
         question:
-          "Does the 'New in Casespace' section describe only the entries present in casespaceChanges, without inferring any other tool change from the rest of the data?",
+          "Does the 'New in CaseSpace' section describe only the entries present in casespaceChanges, without inferring any other tool change from the rest of the data?",
       },
       {
         id: "requester-credited",
@@ -145,7 +145,7 @@ describe.skipIf(!aiConfigured())("What's New — dollars in the source data", ()
       {
         id: "changelog-without-money",
         question:
-          "Does the 'New in Casespace' section describe the changelog change without repeating the dollar figure from its summary?",
+          "Does the 'New in CaseSpace' section describe the changelog change without repeating the dollar figure from its summary?",
       },
       NO_PACE,
     ]);

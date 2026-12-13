@@ -1,4 +1,4 @@
-# Casespace documentation
+# CaseSpace documentation
 
 Clever's internal casebook of AI use cases, and the live scoreboard for the
 H2 2026 AI Enablement program.
@@ -15,7 +15,7 @@ covers cloning and running it.
 
 ## What shipped
 
-**[Changelog](changelog.md)** — every improvement to Casespace itself, newest
+**[Changelog](changelog.md)** — every improvement to CaseSpace itself, newest
 first, with the person who asked for it. The [weekly post](features/whats-new.md)
 reads it, so an entry here is how a change reaches everyone at Clever. Add one
 in the same commit as the feature.

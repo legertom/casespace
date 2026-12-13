@@ -48,7 +48,7 @@ Sonnet 5 writes the prose; the facts come from the database, not the model.
 The opening always places the week's activity in the H2 program: the current
 documented total out of 45 and the current Confirmed Positive ROI total out of
 15, alongside what is still in flight. It reports the standing, not a pace
-judgement — Casespace does not label the program ahead or behind.
+judgement — CaseSpace does not label the program ahead or behind.
 
 **It publishes itself.** There is no draft state and no approval step — a
 post is live the moment the cron writes it, and everyone can read it before

@@ -19,7 +19,7 @@ code:
 # Authentication
 
 Auth.js v5, Google OAuth, **domain-gated to `clever.com`**. There is no
-password anywhere in Casespace.
+password anywhere in CaseSpace.
 
 ## Signing in
 
@@ -30,7 +30,7 @@ turned away.
 ## What an anonymous visitor sees
 
 Every page redirects an anonymous request to `/signin`, so that page is
-Casespace's entire public face. It carries what a link unfurl (Slack,
+CaseSpace's entire public face. It carries what a link unfurl (Slack,
 iMessage) or an AI scraper needs to understand the app: a paragraph of prose
 describing what's inside, Open Graph and Twitter tags with the app's public
 description (in the root layout, so every route serves them), a generated

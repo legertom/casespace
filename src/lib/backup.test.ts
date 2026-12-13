@@ -320,7 +320,7 @@ describe("a backup that isn't whole", () => {
 
   it("is refused when it is some other zip", () => {
     expect(() => readBackup(zipSync({ "notes.txt": strToU8("hi") }))).toThrow(
-      /isn't a Casespace backup/,
+      /isn't a CaseSpace backup/,
     );
   });
 

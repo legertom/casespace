@@ -102,7 +102,9 @@ export function editorialViolations(post: string): Violation[] {
 const SECTION = {
   casebook: /^##\s+New in the casebook\b/m,
   pulse: /^##\s+Pulse\b/m,
-  casespace: /^##\s+New in Casespace\b/m,
+  // Both spellings: posts drafted before the December 2026 rename say
+  // "Casespace", and a re-check of an old week must still find its section.
+  casespace: /^##\s+New in Case[Ss]pace\b/m,
 } as const;
 
 /**
@@ -134,7 +136,7 @@ export function structureViolations(
   expect(
     SECTION.casespace.test(post),
     data.casespaceChanges.length > 0,
-    "New in Casespace appears only when the changelog has entries",
+    "New in CaseSpace appears only when the changelog has entries",
     `${data.casespaceChanges.length} changelog entries`,
   );
   if (data.newRecords.length === 0 && SECTION.casebook.test(post)) {

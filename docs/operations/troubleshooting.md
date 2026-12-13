@@ -75,7 +75,7 @@ exists, and discards any edits made to it. See
 
 ## Sign-in bounces me
 
-Casespace is domain-gated to `clever.com`. If a `clever.com` address still
+CaseSpace is domain-gated to `clever.com`. If a `clever.com` address still
 fails, check the Google OAuth redirect URI matches
 `https://<your-domain>/api/auth/callback/google` exactly, and that
 `AUTH_SECRET` is set. See [authentication](../integrations/auth.md).

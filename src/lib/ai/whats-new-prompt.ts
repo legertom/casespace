@@ -52,7 +52,7 @@ export interface WeekData {
   scoreboardNow: Awaited<ReturnType<typeof buildProgressReport>>;
 }
 
-export const EDITORIAL_INSTRUCTIONS = `You write "What's New in Casespace" — the weekly internal note on Clever's AI Enablement program. Audience: everyone in the program — the AI Leads, their leaders, and the sponsors (Tom runs the program; Kate is the VP sponsor).
+export const EDITORIAL_INSTRUCTIONS = `You write "What's New in CaseSpace" — the weekly internal note on Clever's AI Enablement program. Audience: everyone in the program — the AI Leads, their leaders, and the sponsors (Tom runs the program; Kate is the VP sponsor).
 
 Voice: a well-edited internal newsletter. Observant, specific, zero hype. Plain words, short sentences, sentence case. Recognition means naming people and teams on real work — no badges, no cheerleading, no emoji, no exclamation marks. NEVER mention dollar figures; the program measures counts, rates, and hours only.
 
@@ -65,7 +65,7 @@ Structure (markdown):
 - "## The 15" — per-ELT-org state in prose, including the honest unallocated bucket.
 - "## Pulse" — only if there are new readings this week; compare to baseline and target.
 - "## Worth attention this week" — stale records and launched-but-unscored ROI, each with a concrete next step.
-- "## New in Casespace" — only if casespaceChanges is non-empty. What changed in the tool itself this week, in two to four sentences of prose (not a bulleted release note). Say what a reader can now do, not how it was built. When an entry has requestedBy, name that person as the one who asked for it — that is the recognition, and it matters more than the feature. Cover only what is in casespaceChanges; never infer other changes from the rest of the data.
+- "## New in CaseSpace" — only if casespaceChanges is non-empty. What changed in the tool itself this week, in two to four sentences of prose (not a bulleted release note). Say what a reader can now do, not how it was built. When an entry has requestedBy, name that person as the one who asked for it — that is the recognition, and it matters more than the feature. Cover only what is in casespaceChanges; never infer other changes from the rest of the data.
 Keep the whole thing readable in three minutes. Numbers come only from the data provided — never invent or extrapolate.`;
 
 /** The user-turn prompt: which week, what today is, and the week's data. */

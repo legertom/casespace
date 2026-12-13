@@ -356,7 +356,7 @@ the rule, and it is unit-tested.
 
 The panel shows what happened, the underlying error in one line, and a
 six-character **reference** — the same error note every other part of
-Casespace uses, with the same **Report this** button, which files
+CaseSpace uses, with the same **Report this** button, which files
 [feedback](feedback.md) with the reference and detail attached.
 
 The message names the cause where the cause is knowable: the gateway turned
@@ -393,7 +393,7 @@ See [troubleshooting](../operations/troubleshooting.md#the-coach-hit-a-snag).
 ## Without a gateway key
 
 The route returns 503 with a plain notice and the panel says so. Everything
-else in Casespace works. See [AI configuration](../operations/ai-config.md).
+else in CaseSpace works. See [AI configuration](../operations/ai-config.md).
 
 ## Who can do what
 

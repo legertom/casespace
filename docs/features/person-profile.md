@@ -15,7 +15,7 @@ code:
 # A person's profile
 
 One page per person: who they are, and every use case that credits them.
-Every name in Casespace links here — on [the roster](roster.md), in a
+Every name in CaseSpace links here — on [the roster](roster.md), in a
 record's [credit card](record.md), on the dashboard, and in a
 [comment mention](comments.md).
 

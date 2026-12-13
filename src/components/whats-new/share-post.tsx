@@ -5,7 +5,7 @@ import { PUBLIC_DESCRIPTION } from "@/lib/public-meta";
 
 /**
  * Share a post: a button opening a dialog with the permalink ready to copy
- * and a preview of the unfurl. Casespace is sign-in only — scrapers bounce
+ * and a preview of the unfurl. CaseSpace is sign-in only — scrapers bounce
  * to /signin, so a pasted link previews as the app's own card everywhere
  * (Slack, iMessage), never as the post body. The preview shows that card,
  * so the sharer sees exactly what their recipient will.
@@ -135,19 +135,19 @@ function ShareDialog({
           {/* The real card: /opengraph-image is what scrapers are served. */}
           <img
             src="/opengraph-image"
-            alt="Casespace — Clever's AI use-case casebook and program scoreboard"
+            alt="CaseSpace — Clever's AI use-case casebook and program scoreboard"
             className="aspect-[1200/630] w-full border-b border-hairline object-cover"
           />
           <div className="p-3">
             <p className="text-xs text-ink-faint">{host}</p>
-            <p className="mt-0.5 text-sm font-semibold">Casespace</p>
+            <p className="mt-0.5 text-sm font-semibold">CaseSpace</p>
             <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-ink-muted">
               {PUBLIC_DESCRIPTION}
             </p>
           </div>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-ink-faint">
-          Casespace is sign-in only, so pasted links unfurl as the app&rsquo;s
+          CaseSpace is sign-in only, so pasted links unfurl as the app&rsquo;s
           card — the post itself stays behind sign-in. Teammates who open the
           link land right on this week.
         </p>

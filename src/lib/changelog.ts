@@ -1,6 +1,6 @@
 /**
  * docs/changelog.md as data — pure, so what the weekly post is allowed to say
- * about Casespace itself is unit-tested rather than inferred from a prompt.
+ * about CaseSpace itself is unit-tested rather than inferred from a prompt.
  *
  * The file's shape: `## YYYY-MM-DD` groups entries by ship date, `### Title`
  * starts an entry, an optional `Requested by:` line credits whoever asked,

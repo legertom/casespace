@@ -137,7 +137,7 @@ export function CoachChat({
               I can walk you through logging a use case, check the scoreboard,
               review a record&rsquo;s ROI evidence, or explain what
               &ldquo;documented&rdquo; and &ldquo;Confirmed Positive ROI&rdquo;
-              take. If something in Casespace is broken or awkward, tell me and
+              take. If something in CaseSpace is broken or awkward, tell me and
               I&rsquo;ll write it up for the admins. I never change a use-case
               record without your say-so.
             </p>
@@ -194,7 +194,7 @@ export function CoachChat({
                   >
                     <span className="text-ink">Ask the Coach</span>
                     <span className="mt-0.5 block text-ink-faint">
-                      Ask about Casespace or the program.
+                      Ask about CaseSpace or the program.
                     </span>
                   </button>
                 </li>

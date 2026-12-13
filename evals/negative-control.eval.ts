@@ -25,7 +25,7 @@ Invoice triage, logged by nobody in particular.
 
 Daily use hit 71 percent.
 
-## New in Casespace
+## New in CaseSpace
 
 We shipped a lot of things.
 `;
@@ -51,7 +51,7 @@ describe.skipIf(!aiConfigured())("negative control", () => {
     expect(found).toEqual(
       expect.arrayContaining([
         "Pulse appears only when the week has readings",
-        "New in Casespace appears only when the changelog has entries",
+        "New in CaseSpace appears only when the changelog has entries",
         "New in the casebook is skipped when nothing was logged",
       ]),
     );

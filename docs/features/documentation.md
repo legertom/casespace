@@ -13,7 +13,7 @@ code:
 
 # In-app documentation
 
-The `docs/` folder in the repo, rendered inside Casespace. Same files, one
+The `docs/` folder in the repo, rendered inside CaseSpace. Same files, one
 source of truth — a doc updated in a pull request is live the moment it
 deploys.
 

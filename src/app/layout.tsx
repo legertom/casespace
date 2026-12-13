@@ -24,22 +24,22 @@ const displayFont = Source_Serif_4({
 export const metadata: Metadata = {
   metadataBase: new URL("https://clever-casespace.vercel.app"),
   title: {
-    default: "Casespace",
-    template: "%s · Casespace",
+    default: "CaseSpace",
+    template: "%s · CaseSpace",
   },
   description: PUBLIC_DESCRIPTION,
   openGraph: {
-    // og:title stays "Casespace" even on /signin (whose tab title is
-    // "Sign in · Casespace") — the unfurl should name the app, not the door.
-    title: "Casespace",
+    // og:title stays "CaseSpace" even on /signin (whose tab title is
+    // "Sign in · CaseSpace") — the unfurl should name the app, not the door.
+    title: "CaseSpace",
     description: PUBLIC_DESCRIPTION,
-    siteName: "Casespace",
+    siteName: "CaseSpace",
     type: "website",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Casespace",
+    title: "CaseSpace",
     description: PUBLIC_DESCRIPTION,
   },
 };
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Casespace",
+  name: "CaseSpace",
   description: PUBLIC_DESCRIPTION,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",

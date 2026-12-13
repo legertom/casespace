@@ -36,7 +36,7 @@ is a set, not a choice:
 | `built` | AI-built | AI (e.g. Claude Code) *built* the tool; it doesn't run at runtime |
 
 `built` still satisfies the "AI tool & approach identified" gate — an
-AI-built tool is an AI use case. Casespace itself is AI-built *and* agentic.
+AI-built tool is an AI use case. CaseSpace itself is AI-built *and* agentic.
 None selected means nobody has said yet, not "none of the above".
 
 ## Sources
@@ -63,7 +63,7 @@ was made from, and shows on both records — the far end reads the inverse:
 | `relates_to` | Relates to | Relates to (symmetric) |
 
 See [linked workflows](../features/linked-workflows.md). **Link kinds are
-not URL kinds** — a link joins two records; a URL points out of Casespace at
+not URL kinds** — a link joins two records; a URL points out of CaseSpace at
 the thing itself.
 
 ## URL kinds

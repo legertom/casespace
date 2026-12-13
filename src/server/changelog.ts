@@ -14,9 +14,9 @@ import {
 const CHANGELOG = path.join(process.cwd(), "docs", "changelog.md");
 
 /**
- * What shipped in Casespace during the given week. Never throws: a missing or
+ * What shipped in CaseSpace during the given week. Never throws: a missing or
  * unreadable changelog means the post covers the casebook without a "New in
- * Casespace" section, which is a worse post but still a true one.
+ * CaseSpace" section, which is a worse post but still a true one.
  */
 export async function changelogForWeek(
   weekStart: string,

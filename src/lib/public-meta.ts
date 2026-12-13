@@ -1,5 +1,5 @@
 /**
- * The one public description of Casespace. Anonymous visitors only ever see
+ * The one public description of CaseSpace. Anonymous visitors only ever see
  * /signin, so this line — via the root meta tags and the JSON-LD — is what a
  * Slack unfurl, a search snippet, or an AI scraper has to go on. The share
  * dialog quotes it too: it is the honest preview of any shared link.

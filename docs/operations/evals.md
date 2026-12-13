@@ -36,7 +36,7 @@ few dozen model calls.
 
 ## Why the weekly post
 
-The weekly post is the only AI write in Casespace that no human sees before
+The weekly post is the only AI write in CaseSpace that no human sees before
 its audience does — the [cron job](../integrations/cron.md) drafts it and it
 publishes to everyone at Clever. Everywhere else the AI proposes and a person
 clicks. See [AI configuration](ai-config.md#the-rule-about-writes).
@@ -80,7 +80,7 @@ eval at all.
 
 **A judged pass** — `evals/harness.ts`. One model call per fixture grades the
 rules that need reading comprehension: was every number supported by the data,
-did the "New in Casespace" section stay inside the changelog it was given, was
+did the "New in CaseSpace" section stay inside the changelog it was given, was
 the rollback reported with its reason but without its dollar figure.
 
 ## Why the Coach's feedback tool
@@ -234,7 +234,7 @@ on its own.
   non-deterministic, and they cost money. `pnpm test` stays pure, offline, and
   under a second. Separate config, separate command.
 - **Eval model calls are not logged to `ai_usage`.** Everywhere else in
-  Casespace, [every model call logs](ai-config.md#usage-logging). Evals are dev
+  CaseSpace, [every model call logs](ai-config.md#usage-logging). Evals are dev
   tooling running outside the app against fixtures; logging them would put
   invented weeks into the program's own usage record. They are tagged
   `feature:eval` in the AI Gateway dashboard instead, so the spend is still

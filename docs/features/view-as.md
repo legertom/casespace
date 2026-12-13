@@ -10,7 +10,7 @@ code:
 
 # View as
 
-An admin can preview Casespace with reduced permissions, to see what an AI
+An admin can preview CaseSpace with reduced permissions, to see what an AI
 Lead or a Viewer actually sees.
 
 ## Using it

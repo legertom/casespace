@@ -30,7 +30,7 @@ export const proposalTools = {
 
   propose_feedback: tool({
     description:
-      "Propose a product-feedback report about Casespace itself — a bug, a gap, something confusing, or a change someone wants in the tool. Not for anything about a use-case record; that is propose_update. Ask what they were doing and what they expected before proposing. The human's decision comes back as the tool result.",
+      "Propose a product-feedback report about CaseSpace itself — a bug, a gap, something confusing, or a change someone wants in the tool. Not for anything about a use-case record; that is propose_update. Ask what they were doing and what they expected before proposing. The human's decision comes back as the tool result.",
     inputSchema: feedbackProposalSchema,
   }),
 };

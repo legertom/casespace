@@ -17,7 +17,7 @@ code:
 
 # Notifications
 
-A bell in the header. **In-app only** — Casespace sends no email.
+A bell in the header. **In-app only** — CaseSpace sends no email.
 
 ## What raises one
 

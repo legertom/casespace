@@ -73,7 +73,7 @@ expected after-value, build and maintenance hours, the revisit date, the
 measurement method — keeps the hours, and drops the dollar amounts the
 module prints, before the model sees anything. What it finds wins over what
 the model guesses; the prose lines are left to the model. The module's own
-computed ROI line is ignored: Casespace recomputes from the inputs. The
+computed ROI line is ignored: CaseSpace recomputes from the inputs. The
 module only knows Productivity and Revenue, so a Productivity entry whose
 baseline isn't in hours ("5.5 days/case") arrives with no value type rather
 than as time saved — those days are not hours, and you choose.

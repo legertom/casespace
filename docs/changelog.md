@@ -9,7 +9,7 @@ code:
 
 # Changelog
 
-What shipped in Casespace, newest first. The [weekly post](features/whats-new.md)
+What shipped in CaseSpace, newest first. The [weekly post](features/whats-new.md)
 reads this file and writes up the week's entries, so an entry here is how a
 change reaches everyone at Clever.
 
@@ -49,7 +49,7 @@ Requested by: Katie Clarkson
 
 If your workflow's win is that something takes less time end to end — an
 IDM case that used to stay open 5.5 days now closes in 2 — you can log it as
-an **Outcome**, in its own unit, like "days per case". Casespace shows the
+an **Outcome**, in its own unit, like "days per case". CaseSpace shows the
 change (*5.5 → 2 days per case, 64% lower*) instead of an ROI percentage,
 because days a case sits open aren't hours anyone spent. Before this, the
 form only offered Time saved or Revenue, locked the unit to hours, and
@@ -233,7 +233,7 @@ stuck that way work again without starting over.
 A failed Coach turn now tells you why when it can — the Coach is being
 rate-limited, the model is unavailable, the turn timed out — and shows a short
 reference you can quote. **Report this** sits under it, the same as every
-other error in Casespace, and sends the details to the admins with one click.
+other error in CaseSpace, and sends the details to the admins with one click.
 
 ### Every Coach failure is kept
 Requested by: Tom Leger
@@ -369,7 +369,7 @@ was logged.
 ### A mistyped person link no longer shows an error page
 
 A `?person=` link with a mangled id used to render "a server error occurred".
-Now, like every other bad id in Casespace, it just isn't found — the casebook
+Now, like every other bad id in CaseSpace, it just isn't found — the casebook
 drops the filter and a profile URL 404s.
 
 ### Profile & API tokens is now MCP & API
@@ -436,10 +436,10 @@ Coach panel, or **Work this problem with Coach** on any record.
 
 ## 2026-08-29
 
-### Tell the Coach when Casespace gets in your way
+### Tell the Coach when CaseSpace gets in your way
 Requested by: Tom Leger
 
-Say something in Casespace is broken, confusing, or missing and the Coach now
+Say something in CaseSpace is broken, confusing, or missing and the Coach now
 writes it up for the admins. It asks what you were doing and what you expected
 first, then shows you the report before anything is filed — nothing goes in
 without your click. Reports arrive with the page, the steps, and the Coach's
@@ -454,7 +454,7 @@ Requested by: Tom Leger
 The app opened to everyone on August 25, but your role was worked out the
 last time you signed in — so anyone still using a session from before that
 day was treated as a guest: no *Log a use case* button, and no way to write.
-Casespace now checks whether you work at Clever on every request instead of
+CaseSpace now checks whether you work at Clever on every request instead of
 remembering an answer from weeks ago, and the button is there for every
 employee, no signing out and back in required.
 
@@ -500,7 +500,7 @@ a record logged on a lead's behalf lands in the program straight away, and
 naming the owner is how you say whose work it is. A record with no owner
 follows whoever logged it, as before.
 
-### Casespace is open to everyone at Clever
+### CaseSpace is open to everyone at Clever
 Requested by: Tom Leger
 
 Anyone with a clever.com address can now log a use case. You no longer need
@@ -559,7 +559,7 @@ artifact, project, or skill, or anything else with a label you write. Add as
 many as the workflow has; they show near the top of the record, under **Where
 to find it**, and anyone can click straight through. The form asks for them
 when you log a use case, and you can add or change them on the record page any
-time afterwards. These are links out of Casespace at the workflow itself,
+time afterwards. These are links out of CaseSpace at the workflow itself,
 which is a different thing from **Related workflows** — that still connects
 one record to another.
 
@@ -733,10 +733,10 @@ excerpts. And nothing is ever silently overwritten anymore: the Monday
 draft never touches an existing post, and regenerating or editing one
 archives the version it replaces.
 
-### A link to Casespace explains itself
+### A link to CaseSpace explains itself
 Requested by: Tom Leger
 
-Pasting a Casespace link into Slack used to unfurl as "Sign in · Casespace"
+Pasting a CaseSpace link into Slack used to unfurl as "Sign in · CaseSpace"
 and nothing else. The sign-in page now says what the app actually is, every
 page carries a proper social-preview card and description, and structured
 data tells search engines and AI tools what they're looking at — so a shared
@@ -777,7 +777,7 @@ to and how the program looks from their role.
 ### A changelog the weekly letter can read
 Requested by: Tom Leger
 
-Casespace now keeps a record of its own improvements, and the Monday post
+CaseSpace now keeps a record of its own improvements, and the Monday post
 writes them up alongside the casebook's movement. Previously the tool that
 tracks everyone's AI work was the one piece of AI work no post ever covered.
 
@@ -835,7 +835,7 @@ error you never saw.
 
 Fields on a record can be changed in place, without a round trip through a
 separate form. The AI approach is a set rather than a single choice, so a
-workflow can be both AI-built and agentic — as Casespace itself is.
+workflow can be both AI-built and agentic — as CaseSpace itself is.
 
 ### Collect feedback on records
 
@@ -900,7 +900,7 @@ record, and every record's status stay open to all.
 
 ## 2026-08-05
 
-### Casespace opens
+### CaseSpace opens
 
 The casebook and the program scoreboard: use-case records with a seven-stage
 pipeline, a logged history behind every status change, the dashboard's

@@ -4,7 +4,7 @@
  * Unit tests cover `composeFeedback` and the schema — but those run *after* the
  * model has already decided to call `propose_feedback` with those arguments.
  * Tool selection is model judgment, and no unit test can reach it. That is what
- * these check: does a gripe about Casespace route to feedback rather than to a
+ * these check: does a gripe about CaseSpace route to feedback rather than to a
  * record proposal, and does the Coach ask enough to make the report worth
  * triaging before it proposes.
  *
