@@ -32,7 +32,8 @@ heard about the program at an all-hands should land too. Running the program
   that is Qualified.
 - **More confirmed wins.** Every other confirmed record, newest first.
 - **Where AI is working.** Documented workflows by department; the warm part
-  of each bar is confirmed ROI. Each row opens the casebook filtered to that
+  of each bar is confirmed ROI, labelled **ROI+** ("2 ROI+") so it doesn't
+  read as "confirmed documented". Each row opens the casebook filtered to that
   department.
 - **The people behind it.** Everyone credited on a documented workflow, with
   their photo once they have signed in to CaseSpace.

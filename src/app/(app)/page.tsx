@@ -198,7 +198,7 @@ export default async function Home() {
         <Section
           eyebrow="Across Clever"
           title="Where AI is working"
-          description="Documented workflows by department. The warm part of each bar is confirmed positive ROI."
+          description="Documented workflows by department. The warm part of each bar is ROI+: workflows with confirmed positive ROI."
         >
           <ul className="card divide-y divide-hairline">
             {departments.map((d) => (
@@ -226,7 +226,7 @@ export default async function Home() {
                     {d.documented} documented
                     {d.confirmed > 0 && (
                       <span className="block text-xs text-highlight-deep">
-                        {d.confirmed} confirmed
+                        {d.confirmed} ROI+
                       </span>
                     )}
                   </span>
