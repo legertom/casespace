@@ -9,7 +9,6 @@ import {
   ReadyToConfirmBadge,
   StatusBadge,
 } from "@/components/status-badge";
-import { Coachmark } from "@/components/coachmark";
 import { AvatarStack, type AvatarPerson } from "@/components/ui/avatar";
 import { PersonLinks } from "@/components/person-link";
 import { LaunchButton } from "@/components/record/launch-button";
@@ -40,26 +39,13 @@ export function RecordHeader({
   // Score the ROI with the Coach, or have it reviewed for confirmation —
   // one door, labelled by what the record still needs. See lib/roi.
   const roiAction = roiCoachAction(uc, editable);
-  // An unscored record of your own has a clearer next step than the discovery
-  // hint points at, so that hint steps aside. (The Score button itself carries
-  // no hint bubble: an admin met it on every unscored record they opened.)
-  const nudgeRoi = roiAction === "score" && mine;
   // The record's next step as a big band under the title: Move to Launched
   // before launch, Score the ROI once it is live with no number yet. Both
-  // are for the record's own people. While one shows, the discovery hint
-  // stays down, since it would otherwise sit on the band, and the row's
-  // Score button steps aside for the band's.
+  // are for the record's own people. While the ROI band shows, the row's
+  // Score button steps aside for the band's. The buttons in the row carry
+  // no hint bubbles: they sat on the bands, and admins met them on every
+  // record they opened.
   const roiBand = offersRoiButton(uc, { mine, editable });
-  const band = canLaunch || roiBand;
-
-  const discovery = (
-    <Link
-      href={`/coach?intent=discovery&useCase=${uc.id}`}
-      className="btn-secondary"
-    >
-      Work this problem with Coach
-    </Link>
-  );
 
   return (
     <>
@@ -128,16 +114,13 @@ export function RecordHeader({
         <div className="flex flex-wrap justify-end gap-2">
           {/* Open to anyone who can see the record, unlike the two beside it:
               thinking about somebody else's problem with them is not an edit,
-              and the checkpoint it produces is the thinker's own note. Its
-              hint steps aside when the record has a clearer next step: an
-              ROI of your own to score, or a big band. */}
-          {nudgeRoi || band ? (
-            discovery
-          ) : (
-            <Coachmark id="work-this-problem" note="Feeling stuck? Try this button">
-              {discovery}
-            </Coachmark>
-          )}
+              and the checkpoint it produces is the thinker's own note. */}
+          <Link
+            href={`/coach?intent=discovery&useCase=${uc.id}`}
+            className="btn-secondary"
+          >
+            Work this problem with Coach
+          </Link>
           {roiAction === "score" && !roiBand && (
             <Link href={`/coach?review=${uc.id}`} className="btn-primary">
               Score the ROI with the Coach

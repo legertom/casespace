@@ -12,7 +12,6 @@ code:
   - src/app/(app)/use-cases/[id]/page.tsx
   - src/app/(app)/use-cases/[id]/edit/page.tsx
   - src/components/record/record-header.tsx
-  - src/components/coachmark.tsx
   - src/components/record/record-about.tsx
   - src/components/record/record-worksheet.tsx
   - src/components/record/record-roi.tsx
@@ -116,8 +115,7 @@ after-value for revenue (`roiWorkedOut`, `offersRoiButton`). A record with
 its number but an open checklist item, say a success criterion not yet
 ticked, keeps the ordinary Score button instead: the band is for records
 nobody has measured, and the checklist under the ROI panel says what is
-left on the others. While either band shows, the Discovery hint beside the
-title stays down, since it would otherwise sit on top of it.
+left on the others.
 
 **The big Launched button shows only on your own records.** AI Leads may
 move any record through the first five statuses — most records were typed
@@ -191,19 +189,13 @@ without the badge — the checklist warns, never blocks. And a Qualified
 record an admin took out of the program never shows it: the 15 counts only
 program records, so it isn't waiting on anyone.
 
-**The Score button has no hint bubble.** *Score the ROI with the Coach*
-used to carry one, *Not scored yet…*, but everyone who could edit the
-record met it, admins on every unscored record they opened, and the label
-already says what the button does. Your own live records with no number get
-the big *Has it paid off?* band instead. On your own unscored record the
-Discovery hint below still steps aside: scoring is the clearer next step.
-
-**The hint under "Work this problem with Coach" only appears once.** People
-were walking past that button, so it carries a coachmark — *Feeling stuck? Try
-this button* — until you either dismiss it or take it. Which hints you have
-seen is kept in your browser, not on the server: it is not program data, it
-does not belong in the casebook, and the worst that happens when you switch
-laptops is that you see a good hint twice.
+**The buttons beside the title carry no hint bubbles.** *Work this problem
+with Coach* and *Score the ROI with the Coach* each used to have one
+(*Feeling stuck? Try this button* and *Not scored yet…*). The ROI one came
+back on every record until dismissed there, so admins met it on every
+unscored record they opened, and both sat on top of the big bands. The labels
+say what the buttons do, and a record's real next step, Launched or the ROI,
+gets the big band instead.
 
 **Links are edited as a set, not in place.** Every other field on this page
 is click-to-edit; "Where to find it" opens a small editor with a Save button

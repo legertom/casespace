@@ -56,7 +56,8 @@ ROI, it's **Score the ROI with the Coach**, which walks you through Kate's
 three steps and drafts the numbers for you to confirm. Both show only on
 your own records, and go away once the step is done. The sidebar menu is
 still there for moving a record back or to another stage. And the little
-"Not scored yet" bubble that hung off the Score button is gone.
+"Not scored yet" and "Feeling stuck?" bubbles that hung off the buttons
+beside the title are gone.
 
 ### Before you sign in, CaseSpace explains itself
 Requested by: Tom Leger
