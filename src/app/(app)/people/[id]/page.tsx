@@ -2,15 +2,16 @@ import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/current-user";
-import {
-  DEPARTMENT_LABELS,
-  countsTowardDocumented,
-  countsTowardRoi,
-} from "@/lib/domain";
+import { DEPARTMENT_LABELS } from "@/lib/domain";
 import { creditsIdentity } from "@/lib/people-match";
+import { fmtRoundHours, hoursSavedPerYear } from "@/lib/showcase";
 import { listUseCases, type UseCaseRow } from "@/server/use-case-queries";
 import { myProfile, personProfile } from "@/server/person-profile";
+import { authorPhotos } from "@/server/showcase-queries";
 import { CommunityBadge, StatusBadge } from "@/components/status-badge";
+import { Avatar } from "@/components/ui/avatar";
+import { Orbit } from "@/components/ui/orbit";
+import { Section } from "@/components/ui/section";
 
 /**
  * `me` is a reserved id, not a person: directory ids are UUIDs, so it can
@@ -55,95 +56,120 @@ export default async function PersonPage({
   // everything you're credited on — so a record you filed and forgot to put
   // your name on is still somewhere you can find it. `mine` is a superset of
   // `credits`, so one fetch answers both halves.
-  const rows = await listUseCases(
-    isMe ? { mine: profile.identity } : { credits: profile.identity },
-  );
+  const [rows, photoOf] = await Promise.all([
+    listUseCases(
+      isMe ? { mine: profile.identity } : { credits: profile.identity },
+    ),
+    authorPhotos([
+      { userId: profile.identity.userId, personId: profile.personId },
+    ]),
+  ]);
   const credited = rows.filter((r) => creditsIdentity(r, profile.identity));
   const loggedOnly = isMe
     ? rows.filter((r) => !creditsIdentity(r, profile.identity))
     : [];
 
-  const documented = credited.filter((r) =>
-    countsTowardDocumented(r.status),
-  ).length;
-  const confirmed = credited.filter((r) => countsTowardRoi(r.status)).length;
+  const photo = photoOf({
+    userId: profile.identity.userId,
+    personId: profile.personId,
+  });
 
   const casebookHref = profile.personId
     ? `/use-cases?person=${profile.personId}`
     : "/use-cases?mine=1";
 
-  return (
-    <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-4xl tracking-tight">{profile.name}</h1>
-          <p className="mt-2 text-ink-muted">
-            {[
-              profile.title,
-              profile.lead
-                ? `AI Lead — ${DEPARTMENT_LABELS[profile.lead.department]}`
-                : null,
-              profile.lead?.teams.map((t) => t.name).join(", ") || null,
-            ]
-              .filter(Boolean)
-              .join(" · ") || "At Clever."}
-          </p>
-          {profile.email && (
-            <p className="mt-1 text-sm">
-              <a
-                href={`mailto:${profile.email}`}
-                className="text-ink-muted underline-offset-2 hover:text-accent hover:underline"
-              >
-                {profile.email}
-              </a>
-              {profile.lead?.emailUnverified && (
-                <span className="ml-2 rounded-sm bg-accent-wash px-1.5 py-0.5 text-xs text-accent-deep">
-                  unverified
-                </span>
-              )}
-            </p>
-          )}
-        </div>
-        {isMe && (
-          <Link
-            href="/profile"
-            className="text-sm text-accent underline underline-offset-2"
-          >
-            MCP &amp; API
-          </Link>
-        )}
-      </div>
+  const role = [
+    profile.title,
+    profile.lead?.teams.map((t) => t.name).join(", ") || null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
-      <section className="mt-12">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-hairline-strong pb-2">
-          <h2 className="font-serif text-2xl tracking-tight">
-            {isMe ? "Your use cases" : `Use cases crediting ${firstName(profile.name)}`}
-          </h2>
-          {credited.length > 0 && (
-            <Link
-              href={casebookHref}
-              className="text-sm text-accent underline underline-offset-2"
-            >
-              Filter and search these in the casebook
+  return (
+    <div className="space-y-16 md:space-y-20">
+      <header className="relative overflow-hidden rounded-3xl bg-wash px-6 py-10 md:px-10 md:py-12">
+        <Orbit
+          satellites={2}
+          className="pointer-events-none absolute -right-52 top-1/2 hidden w-[40rem] -translate-y-1/2 opacity-60 lg:block"
+        />
+        <div className="relative flex flex-wrap items-center justify-between gap-6">
+          <div className="flex min-w-0 flex-wrap items-center gap-5 md:gap-7">
+            <Avatar
+              name={profile.name}
+              image={photo}
+              size="xl"
+              className="bg-paper! shadow-card"
+            />
+            <div className="min-w-0">
+              <p className="eyebrow text-accent-deep">
+                {profile.lead
+                  ? `AI Lead · ${DEPARTMENT_LABELS[profile.lead.department]}`
+                  : "At Clever"}
+              </p>
+              <h1 className="mt-2 font-serif text-4xl leading-[1.1] tracking-tight text-ink md:text-5xl">
+                {profile.name}
+              </h1>
+              {role && (
+                <p className="mt-2 text-[1.0625rem] text-ink-muted">{role}</p>
+              )}
+              {profile.email && (
+                <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="text-accent-deep underline-offset-2 hover:underline"
+                  >
+                    {profile.email}
+                  </a>
+                  {profile.lead?.emailUnverified && (
+                    <span className="rounded-full bg-paper px-2 py-0.5 text-xs font-medium text-accent-deep">
+                      unverified
+                    </span>
+                  )}
+                </p>
+              )}
+            </div>
+          </div>
+          {isMe && (
+            <Link href="/profile" className="btn-secondary">
+              MCP &amp; API
             </Link>
           )}
         </div>
-        <p className="mt-3 text-ink-muted">
-          {credited.length === 0
+      </header>
+
+      <Section
+        eyebrow={isMe ? "Your work" : "Their work"}
+        title={
+          isMe ? "What you built" : `What ${firstName(profile.name)} built`
+        }
+        description={
+          credited.length === 0
             ? isMe
               ? "Nothing credits you yet."
               : `Nothing credits ${firstName(profile.name)} yet.`
-            : `${count(credited.length, "use case")} — owned or authored. ` +
-              `${documented} counting toward the 45, ${confirmed} confirmed.`}
-        </p>
+            : isMe
+              ? "Every use case that names you as owner or author."
+              : `Every use case that names ${firstName(profile.name)} as owner or author.`
+        }
+        action={
+          credited.length > 0 ? (
+            <Link
+              href={casebookHref}
+              className="font-medium text-accent-deep hover:underline"
+            >
+              Filter and search these in the casebook →
+            </Link>
+          ) : undefined
+        }
+      >
         {credited.length === 0 ? (
-          <p className="mt-2 max-w-md text-ink-muted">
+          <p className="max-w-md text-ink-muted">
             {isMe ? (
               <>
                 Built something with AI, however small?{" "}
                 <Link
                   href="/use-cases/new"
-                  className="text-accent underline underline-offset-2"
+                  className="font-medium text-accent-deep underline underline-offset-2"
                 >
                   Log it in five minutes.
                 </Link>
@@ -158,51 +184,79 @@ export default async function PersonPage({
         ) : (
           <RecordList rows={credited} />
         )}
-      </section>
+      </Section>
 
       {loggedOnly.length > 0 && (
-        <section className="mt-12">
-          <h2 className="border-b border-hairline-strong pb-2 font-serif text-2xl tracking-tight">
-            Logged by you, credited to someone else
-          </h2>
-          <p className="mt-3 max-w-prose text-ink-muted">
-            You filed {count(loggedOnly.length, "record")} that name someone
-            else as owner or author. They count toward that person, not you —
-            they are here so you can still find them.
-          </p>
+        <Section
+          title="Logged by you, credited to someone else"
+          description="You filed these, but they name someone else as owner or author. They count toward that person, not you — they are here so you can still find them."
+        >
           <RecordList rows={loggedOnly} />
-        </section>
+        </Section>
       )}
     </div>
   );
 }
 
+/**
+ * The person's records as casebook rows. A confirmed win carries the warm
+ * edge and, when it saves time, the hours chip — the same signal the
+ * casebook uses. Order is the casebook's, not a ranking.
+ */
 function RecordList({ rows }: { rows: UseCaseRow[] }) {
   return (
-    <ul className="mt-4 divide-y divide-hairline border-y border-hairline">
-      {rows.map((uc) => (
-        <li key={uc.id}>
-          <Link
-            href={`/use-cases/${uc.id}`}
-            className="block py-3 transition-colors hover:bg-surface"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <span className="truncate font-serif text-lg">{uc.title}</span>
-              <span className="flex items-center gap-2">
-                {!uc.inProgram && <CommunityBadge />}
-                <StatusBadge status={uc.status} />
-              </span>
-            </div>
-            <p className="mt-1 line-clamp-1 text-sm text-ink-muted">
-              {uc.description}
-            </p>
-          </Link>
-        </li>
-      ))}
+    <ul className="card divide-y divide-hairline overflow-hidden">
+      {rows.map((uc) => {
+        const confirmed = uc.status === "confirmed_positive_roi";
+        const hours = confirmed ? hoursSavedPerYear(uc) : null;
+        const where = [
+          uc.department ? DEPARTMENT_LABELS[uc.department] : null,
+          uc.teamName,
+        ]
+          .filter((x, i, a) => x && a.indexOf(x) === i)
+          .join(" · ");
+        return (
+          <li key={uc.id} className="relative">
+            {confirmed && (
+              <span
+                aria-hidden
+                className="absolute inset-y-0 left-0 w-1 bg-highlight"
+              />
+            )}
+            <Link
+              href={`/use-cases/${uc.id}`}
+              className="group block px-5 py-4 transition-colors hover:bg-surface md:px-6"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+                <span className="min-w-0 font-serif text-xl leading-snug tracking-tight text-ink group-hover:text-accent-deep">
+                  {uc.title}
+                </span>
+                <span className="flex shrink-0 flex-wrap items-center gap-2">
+                  {!uc.inProgram && <CommunityBadge />}
+                  <StatusBadge status={uc.status} />
+                </span>
+              </div>
+              <p className="mt-1.5 line-clamp-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+                {uc.description}
+              </p>
+              {(hours != null || where) && (
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                  {hours != null && (
+                    <span className="inline-flex items-center rounded-full bg-highlight-wash px-2.5 py-0.5 text-xs font-semibold text-highlight-deep">
+                      about {fmtRoundHours(hours)} hours a year
+                    </span>
+                  )}
+                  {where && (
+                    <span className="text-xs text-ink-faint">{where}</span>
+                  )}
+                </div>
+              )}
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
 const firstName = (name: string) => name.split(" ")[0];
-
-const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;

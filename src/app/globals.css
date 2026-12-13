@@ -55,7 +55,10 @@
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  /* Name next/font's variable directly: `@theme inline` tokens like
+     --font-sans are inlined into utilities but never emitted as CSS
+     variables, so var(--font-sans) here would be empty. */
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -123,16 +126,38 @@ body {
   border-radius: 2px;
 }
 
-/* Markdown inside Coach messages and What's New posts */
+/* Markdown inside Coach messages and What's New posts (and comment bodies,
+   which borrow .post-md). Sizes are left to the container, so a comment's
+   text-sm and an article's larger body both read right. Headings name
+   --font-display (next/font's variable) because --font-serif lives in
+   `@theme inline` and is never emitted as a CSS variable. */
 .coach-md > * + *,
 .post-md > * + * {
   margin-top: 0.6em;
 }
+.post-md > * + * {
+  margin-top: 0.85em;
+}
+.post-md > :first-child {
+  margin-top: 0;
+}
 .coach-md a,
 .post-md a {
-  color: var(--color-accent);
+  color: var(--color-accent-deep);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent-deep) 35%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms;
+}
+.coach-md a:hover,
+.post-md a:hover {
+  text-decoration-color: currentColor;
+}
+.coach-md strong,
+.post-md strong {
+  font-weight: 600;
+  color: var(--color-ink);
 }
 .coach-md ul,
 .post-md ul {
@@ -144,36 +169,46 @@ body {
   list-style: decimal;
   padding-left: 1.25rem;
 }
+.coach-md li::marker,
+.post-md li::marker {
+  color: var(--color-accent);
+}
+.post-md ol > li::marker {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.post-md li + li {
+  margin-top: 0.3em;
+}
 .coach-md h1,
 .coach-md h2,
 .coach-md h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display), ui-serif, Georgia, serif;
   font-size: 1.05rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
 }
 .coach-md code,
 .post-md code {
   background: var(--color-accent-wash);
-  border-radius: 3px;
-  padding: 0 0.25em;
-  font-size: 0.9em;
+  color: var(--color-ink);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.875em;
 }
-.coach-md table,
-.post-md table {
+.coach-md table {
   border-collapse: collapse;
   font-size: 0.9em;
 }
 .coach-md th,
-.coach-md td,
-.post-md th,
-.post-md td {
+.coach-md td {
   border: 1px solid var(--color-hairline);
   padding: 0.3em 0.6em;
   text-align: left;
 }
-.coach-md blockquote,
-.post-md blockquote {
-  border-left: 2px solid var(--color-hairline-strong);
+.coach-md blockquote {
+  border-left: 2px solid var(--color-accent);
   padding-left: 0.9em;
   color: var(--color-ink-muted);
 }
@@ -182,8 +217,8 @@ body {
 .post-md .mention {
   background: var(--color-accent-wash);
   color: var(--color-accent-deep);
-  border-radius: 3px;
-  padding: 0 0.25em;
+  border-radius: 4px;
+  padding: 0 0.3em;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -195,7 +230,8 @@ body {
   color: var(--color-paper);
 }
 
-/* What's New editorial column */
+/* What's New editorial column: a comfortable measure, the display face for
+   headings, navy text and Clever Blue for the details. */
 .post-md {
   max-width: 65ch;
   line-height: 1.75;
@@ -203,48 +239,101 @@ body {
 .post-md h1,
 .post-md h2,
 .post-md h3 {
-  font-family: var(--font-serif);
-  margin-top: 1.4em;
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin-top: 1.6em;
 }
 .post-md h1 {
-  font-size: 1.6rem;
+  font-size: 1.75rem;
 }
 .post-md h2 {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 .post-md h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.post-md h1 + *,
+.post-md h2 + *,
+.post-md h3 + * {
+  margin-top: 0.5em;
+}
+.post-md blockquote {
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--color-wash);
+  padding: 0.7em 1em;
+  color: var(--color-ink-muted);
+}
+.post-md hr {
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
+  margin: 2em 0;
+}
+.post-md img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+.post-md table {
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+.post-md th,
+.post-md td {
+  border-bottom: 1px solid var(--color-hairline);
+  padding: 0.55em 0.75em;
+  text-align: left;
+  vertical-align: top;
+}
+.post-md th {
+  background: var(--color-surface);
+  border-bottom-color: var(--color-hairline-strong);
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 /* Documentation at /docs — the editorial column, plus what reference prose
-   needs and a weekly post doesn't: fenced code, rules, and a fourth level. */
+   needs and a weekly post doesn't: a wider measure for tables, fenced code,
+   rules, a fourth level, and a lede. The page renders the doc's # title in
+   its header, so the body usually opens on the summary paragraph. */
+.docs-md {
+  max-width: 75ch;
+}
+.docs-md > p:first-child {
+  font-size: 1.125em;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
 .docs-md h1 {
   font-size: 2rem;
   margin-top: 0;
 }
+.docs-md h2 {
+  margin-top: 2em;
+}
 .docs-md h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display), ui-serif, Georgia, serif;
   font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
   margin-top: 1.4em;
 }
 .docs-md pre {
   background: var(--color-surface);
   border: 1px solid var(--color-hairline);
-  border-radius: 4px;
-  padding: 0.75em 0.9em;
+  border-radius: 8px;
+  padding: 0.85em 1em;
   overflow-x: auto;
   font-size: 0.85em;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 .docs-md pre code {
   background: none;
   padding: 0;
   font-size: inherit;
-}
-.docs-md hr {
-  border: 0;
-  border-top: 1px solid var(--color-hairline);
-  margin: 2em 0;
 }
 .docs-md table {
   width: 100%;

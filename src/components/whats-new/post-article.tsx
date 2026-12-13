@@ -12,7 +12,8 @@ type Post = typeof posts.$inferSelect;
  * One post, rendered in full — the article page and the newest post on the
  * archive index share this so the two can't drift. `titleAs` keeps the
  * heading level right for where it sits ("h1" on the article page, "h2"
- * under the index's own h1).
+ * under the index's own h1), and sizes it to match: a page title on its own
+ * page, a lead story on the index.
  */
 export function PostArticle({
   post,
@@ -25,41 +26,47 @@ export function PostArticle({
 }) {
   return (
     <article>
-      <p className="text-sm uppercase tracking-widest text-ink-faint">
+      <p className="eyebrow text-accent-deep">
         Week of {fmtDate(post.weekStart)}
       </p>
-      <Title className="mt-2 max-w-[26ch] font-serif text-4xl leading-tight">
+      <Title
+        className={`mt-2 max-w-[28ch] font-serif leading-[1.1] tracking-tight text-ink ${
+          Title === "h1" ? "text-4xl md:text-[2.75rem]" : "text-3xl md:text-4xl"
+        }`}
+      >
         <Link
           href={`/whats-new/${post.weekStart}`}
-          className="hover:text-accent"
+          className="hover:text-accent-deep"
         >
           {post.title}
         </Link>
       </Title>
-      <p className="mt-3 text-sm text-ink-faint">
-        Drafted by the program&rsquo;s writer
-        {post.generatedAt ? ` on ${fmtDate(post.generatedAt)}` : ""}
-        {post.editedAt ? ` · edited ${fmtDate(post.editedAt)}` : ""}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {isAdmin && (
-          <>
-            <Link
-              href={`/whats-new/${post.weekStart}/edit`}
-              className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-surface"
-            >
-              Edit
-            </Link>
-            <RegenerateButton
-              weekStart={post.weekStart}
-              label="Regenerate draft"
-              edited={post.editedAt !== null}
-            />
-          </>
-        )}
-        <SharePostButton weekStart={post.weekStart} />
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <p className="text-sm text-ink-muted">
+          Drafted by the program&rsquo;s writer
+          {post.generatedAt ? ` on ${fmtDate(post.generatedAt)}` : ""}
+          {post.editedAt ? ` · edited ${fmtDate(post.editedAt)}` : ""}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {isAdmin && (
+            <>
+              <Link
+                href={`/whats-new/${post.weekStart}/edit`}
+                className="btn-secondary"
+              >
+                Edit
+              </Link>
+              <RegenerateButton
+                weekStart={post.weekStart}
+                label="Regenerate draft"
+                edited={post.editedAt !== null}
+              />
+            </>
+          )}
+          <SharePostButton weekStart={post.weekStart} />
+        </div>
       </div>
-      <div className="post-md mt-8 border-t border-hairline pt-8">
+      <div className="post-md mt-8 border-t border-hairline pt-8 text-[1.0625rem] text-ink">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body}</ReactMarkdown>
       </div>
     </article>

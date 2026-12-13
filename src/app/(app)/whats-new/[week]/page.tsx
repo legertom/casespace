@@ -68,11 +68,12 @@ export default async function PostPage({
 
   return (
     <div className="max-w-3xl">
-      <p className="text-sm text-ink-faint">
-        <Link href="/whats-new" className="hover:text-accent">
+      <p className="text-sm text-ink-muted">
+        <Link href="/whats-new" className="hover:text-accent-deep">
           What&rsquo;s New
-        </Link>{" "}
-        / Week of {fmtDate(post.weekStart)}
+        </Link>
+        <span aria-hidden className="mx-2 text-ink-faint">/</span>
+        Week of {fmtDate(post.weekStart)}
       </p>
 
       <div className="mt-6">
@@ -84,27 +85,30 @@ export default async function PostPage({
       </div>
 
       {(newer || older) && (
-        <nav className="mt-12 flex justify-between gap-6 border-t border-hairline pt-6 text-sm">
+        <nav
+          aria-label="More weeks"
+          className="mt-16 grid gap-4 border-t border-hairline pt-8 sm:grid-cols-2"
+        >
           {older ? (
             <Link
               href={`/whats-new/${older.weekStart}`}
-              className="max-w-[45%] hover:text-accent"
+              className="card group block p-5 transition-shadow hover:shadow-lift"
             >
-              ← {fmtDate(older.weekStart)}
-              <span className="block truncate text-xs text-ink-faint">
+              <span className="eyebrow">← {fmtDate(older.weekStart)}</span>
+              <span className="mt-1.5 block truncate font-serif text-lg tracking-tight text-ink group-hover:text-accent-deep">
                 {older.title}
               </span>
             </Link>
           ) : (
-            <span />
+            <span className="hidden sm:block" />
           )}
           {newer && (
             <Link
               href={`/whats-new/${newer.weekStart}`}
-              className="max-w-[45%] text-right hover:text-accent"
+              className="card group block p-5 text-right transition-shadow hover:shadow-lift"
             >
-              {fmtDate(newer.weekStart)} →
-              <span className="block truncate text-xs text-ink-faint">
+              <span className="eyebrow">{fmtDate(newer.weekStart)} →</span>
+              <span className="mt-1.5 block truncate font-serif text-lg tracking-tight text-ink group-hover:text-accent-deep">
                 {newer.title}
               </span>
             </Link>

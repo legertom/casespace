@@ -2,8 +2,9 @@
 title: A person's profile
 surface: /people/[id]
 audience: everyone
-updated: 2026-09-02
+updated: 2026-12-13
 code:
+  - src/server/showcase-queries.ts
   - src/app/(app)/people/[id]/page.tsx
   - src/server/person-profile.ts
   - src/server/identity.ts
@@ -19,6 +20,11 @@ Every name in CaseSpace links here — on [the roster](roster.md), in a
 record's [credit card](record.md), on the dashboard, and in a
 [comment mention](comments.md).
 
+Faces are each person's Google profile photo, saved when they sign in to
+CaseSpace (`users.image`); someone who hasn't signed in yet shows their
+initials. A photo is matched through the person's user account or the
+directory row it is linked to.
+
 Your own is your name in the header — click it, or take **My profile**
 from the menu it opens. Either way that is `/people/me`.
 
@@ -28,9 +34,9 @@ from the menu it opens. Either way that is `/people/me`.
 - **Their roster row**, when they have one: AI Lead, which department, which
   teams, and their email. Most of Clever is not on
   [the roster](roster.md) and that section simply doesn't render.
-- **Use cases crediting them** — owned or authored — each with its stage,
-  and a count line: how many there are, how many count toward the 45, how
-  many are confirmed.
+- **What they built** — every use case crediting them, owned or authored,
+  each with its stage. Confirmed wins carry a warm edge and their "about N
+  hours a year" chip.
 - **A link into [the casebook](casebook.md)** filtered to them, for when you
   want the filters, the stage tabs, and search over the same set.
 
@@ -69,8 +75,13 @@ edited on each record.
 - **A name with no directory row isn't a link.** Credit typed by hand carries
   no id, so there is nothing honest to point at, and the name renders as
   plain text.
-- **The counts are counts, not a score.** There is no ranking, no target
-  bar, and no dollars — see [the program](../concepts/program.md).
+- **No counts.** Until December 2026 the profile led with a count line —
+  how many use cases, how many toward the 45, how many confirmed. It was
+  meant as a count, not a score, but a number beside a person's name reads
+  as one, so the profile now shows the work itself and nothing tallies it.
+  There is no ranking, no target bar, and no dollars — see
+  [the program](../concepts/program.md). The program's counts live on
+  [Program](dashboard.md).
 
 ## Related
 

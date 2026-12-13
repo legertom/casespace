@@ -27,7 +27,13 @@ interface TeamOpt {
 }
 
 const inputCls =
-  "rounded-md border border-hairline-strong bg-surface px-2.5 py-1.5 text-sm";
+  "rounded-md border border-hairline-strong bg-paper px-2.5 py-1.5 text-sm text-ink transition-colors focus:border-accent";
+
+const smallPrimary =
+  "rounded-md bg-accent px-2.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-deep disabled:opacity-60";
+
+const quietLink =
+  "text-sm underline-offset-2 hover:text-accent-deep hover:underline";
 
 export function LeadRowAdmin({
   lead,
@@ -99,7 +105,7 @@ export function LeadRowAdmin({
   };
 
   return (
-    <div className="mt-2 space-y-2 border-t border-hairline pt-2">
+    <div className="mt-3 space-y-3 border-t border-hairline pt-3">
       <div className="flex flex-wrap items-center gap-2">
         {editingEmail ? (
           <form
@@ -129,7 +135,7 @@ export function LeadRowAdmin({
             <button
               type="submit"
               disabled={pending || email === lead.email}
-              className="rounded-md bg-ink px-2.5 py-1.5 text-sm text-paper disabled:opacity-60"
+              className={smallPrimary}
             >
               Save
             </button>
@@ -140,7 +146,7 @@ export function LeadRowAdmin({
                 setEmail(lead.email);
                 setEditingEmail(false);
               }}
-              className="text-sm text-ink-muted underline-offset-2 hover:text-accent hover:underline"
+              className={`${quietLink} text-ink-muted`}
             >
               Cancel
             </button>
@@ -149,7 +155,7 @@ export function LeadRowAdmin({
           <button
             type="button"
             onClick={() => setEditingEmail(true)}
-            className="text-sm text-ink underline-offset-2 hover:text-accent hover:underline"
+            className={`${quietLink} font-medium text-ink`}
             title="Edit email"
             aria-label={`Edit email ${lead.email}`}
           >
@@ -157,7 +163,7 @@ export function LeadRowAdmin({
           </button>
         )}
         {lead.emailUnverified && (
-          <span className="rounded-sm bg-accent-wash px-1.5 py-0.5 text-xs text-accent-deep">
+          <span className="rounded-full bg-accent-wash px-2 py-0.5 text-xs font-medium text-accent-deep">
             unverified placeholder
           </span>
         )}
@@ -182,7 +188,7 @@ export function LeadRowAdmin({
         <button
           type="button"
           onClick={() => setEditingTeams((v) => !v)}
-          className="text-sm text-ink-muted underline-offset-2 hover:text-accent hover:underline"
+          className={`${quietLink} text-ink-muted`}
         >
           {editingTeams ? "Close teams" : "Reassign teams"}
         </button>
@@ -190,7 +196,7 @@ export function LeadRowAdmin({
           <button
             type="button"
             onClick={() => setConfirmRemove(true)}
-            className="text-sm text-ink-faint underline-offset-2 hover:text-accent hover:underline"
+            className={`${quietLink} text-ink-faint`}
           >
             Remove
           </button>
@@ -201,21 +207,25 @@ export function LeadRowAdmin({
               type="button"
               disabled={pending}
               onClick={() => run(() => removeLeadAction(lead.id))}
-              className="rounded-md bg-accent px-2 py-1 text-white"
+              className="rounded-md bg-accent px-2 py-1 font-medium text-white hover:bg-accent-deep"
             >
               Yes
             </button>
-            <button type="button" onClick={() => setConfirmRemove(false)}>
+            <button
+              type="button"
+              onClick={() => setConfirmRemove(false)}
+              className={`${quietLink} text-ink-muted`}
+            >
               No
             </button>
           </span>
         )}
       </div>
       <fieldset className="text-sm">
-        <legend className="text-xs font-medium uppercase tracking-wide text-ink-faint">
+        <legend className="eyebrow">
           2026 monthly 1:1s
         </legend>
-        <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
           {LEAD_SYNC_MONTHS.map((month) => {
             const checked = completedSyncMonths.includes(month.value);
             return (
@@ -225,6 +235,7 @@ export function LeadRowAdmin({
               >
                 <input
                   type="checkbox"
+                  className="accent-accent"
                   checked={checked}
                   disabled={pending}
                   onChange={(event) =>
@@ -239,7 +250,7 @@ export function LeadRowAdmin({
         </div>
       </fieldset>
       {editingTeams && (
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 rounded-md bg-surface px-3 py-2.5">
           {allTeams
             .filter((t) => t.department === lead.department)
             .map((t) => (
@@ -262,7 +273,7 @@ export function LeadRowAdmin({
             type="button"
             disabled={pending}
             onClick={() => run(() => setLeadTeamsAction(lead.id, teamIds))}
-            className="rounded-md bg-ink px-2.5 py-1 text-sm text-paper disabled:opacity-60"
+            className={smallPrimary}
           >
             Save teams
           </button>
@@ -294,9 +305,12 @@ export function AddLeadForm({
   const [newTeam, setNewTeam] = useState("");
 
   return (
-    <div className="card p-5">
-      <h2 className="font-serif text-xl">Add an AI Lead</h2>
-      <div className="mt-4 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+    <div className="card p-6 md:p-7">
+      <p className="eyebrow">Admin</p>
+      <h2 className="mt-1.5 font-serif text-2xl tracking-tight text-ink">
+        Add an AI Lead
+      </h2>
+      <div className="mt-5 grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
         <PeoplePicker
           label="Person"
           hint="From the directory (or as written)."
@@ -374,14 +388,14 @@ export function AddLeadForm({
                   }
                 });
               }}
-              className="rounded-md border border-hairline-strong px-2.5 py-1.5 text-sm disabled:opacity-60"
+              className="rounded-md border border-hairline-strong bg-paper px-2.5 py-1.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent-deep disabled:opacity-60"
             >
               Add team
             </button>
           </div>
         </fieldset>
       </div>
-      <div className="mt-4 flex items-center gap-3">
+      <div className="mt-6 flex items-center gap-3">
         <button
           type="button"
           disabled={pending || person.length === 0 || !email}
@@ -404,7 +418,7 @@ export function AddLeadForm({
               }
             });
           }}
-          className="rounded-md bg-accent px-4 py-2 text-sm text-white hover:bg-accent-deep disabled:opacity-60"
+          className="btn-primary disabled:opacity-60"
         >
           {pending ? "Adding…" : "Add to roster"}
         </button>
