@@ -116,7 +116,7 @@ export function MentionTextarea({
         className="w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm"
       />
       {query && matches.length === 0 && maybeTruncated && q.length > 0 && (
-        <div className="absolute z-10 mt-1 w-64 rounded-md border border-hairline bg-surface px-3 py-2 text-sm text-ink-muted shadow-sm">
+        <div className="absolute z-10 mt-1 w-64 rounded-lg border border-hairline bg-paper px-3 py-2 text-sm text-ink-muted shadow-lift">
           Nobody listed matches — but not everyone is listed. If someone seems
           missing, they may still have an account.
         </div>
@@ -125,7 +125,7 @@ export function MentionTextarea({
         <ul
           role="listbox"
           aria-label="Mention someone"
-          className="absolute z-10 mt-1 w-64 overflow-hidden rounded-md border border-hairline bg-surface shadow-sm"
+          className="absolute z-10 mt-1 w-64 overflow-hidden rounded-lg border border-hairline bg-paper shadow-lift"
         >
           {matches.map((p) => (
             <li key={p.id} role="option" aria-selected={false}>

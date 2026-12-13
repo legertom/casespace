@@ -156,7 +156,7 @@ export function LiveGroupsCard({ onDecision }: { onDecision: (result: string) =>
       {loading && <p className="mt-3 text-sm text-ink-faint">Loading the AI Leads roster…</p>}
       {!loading && [...byDepartment.entries()].map(([department, members]) => (
         <div key={department} className="mt-4">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+          <h4 className="eyebrow">
             {department.replaceAll("_", " ")}
           </h4>
           <div className="mt-2 flex flex-wrap gap-2">

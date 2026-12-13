@@ -30,32 +30,7 @@ export async function getFeaturedIds(): Promise<string[]> {
 export async function getShowcaseRecords(): Promise<ShowcaseRecord[]> {
   const rows = await listUseCases();
 
-  const userIds = new Set<string>();
-  const personIds = new Set<string>();
-  for (const r of rows) {
-    for (const a of r.authors) {
-      if (a.userId) userIds.add(a.userId);
-      if (a.personId) personIds.add(a.personId);
-    }
-  }
-
-  const photoByUser = new Map<string, string>();
-  const photoByPerson = new Map<string, string>();
-  const conds = [
-    userIds.size ? inArray(users.id, [...userIds]) : null,
-    personIds.size ? inArray(users.personId, [...personIds]) : null,
-  ].filter((c) => c !== null);
-  if (conds.length) {
-    const found = await getDb()
-      .select({ id: users.id, personId: users.personId, image: users.image })
-      .from(users)
-      .where(conds.length === 1 ? conds[0] : or(...conds));
-    for (const u of found) {
-      if (!u.image) continue;
-      photoByUser.set(u.id, u.image);
-      if (u.personId) photoByPerson.set(u.personId, u.image);
-    }
-  }
+  const photoOf = await authorPhotos(rows.flatMap((r) => r.authors));
 
   return rows.map((r) => ({
     id: r.id,
@@ -80,10 +55,46 @@ export async function getShowcaseRecords(): Promise<ShowcaseRecord[]> {
       displayName: a.displayName,
       personId: a.personId,
       userId: a.userId,
-      image:
-        (a.userId ? photoByUser.get(a.userId) : undefined) ??
-        (a.personId ? photoByPerson.get(a.personId) : undefined) ??
-        null,
+      image: photoOf(a),
     })),
   }));
+}
+
+type Credited = { userId: string | null; personId: string | null };
+
+/**
+ * Google photos for a set of credited people: by user id first, then
+ * through the directory row a user is linked to. One query however many
+ * people. Returns a lookup that answers null for anyone without a photo.
+ */
+export async function authorPhotos(
+  authors: Credited[],
+): Promise<(a: Credited) => string | null> {
+  const userIds = new Set<string>();
+  const personIds = new Set<string>();
+  for (const a of authors) {
+    if (a.userId) userIds.add(a.userId);
+    if (a.personId) personIds.add(a.personId);
+  }
+  const photoByUser = new Map<string, string>();
+  const photoByPerson = new Map<string, string>();
+  const conds = [
+    userIds.size ? inArray(users.id, [...userIds]) : null,
+    personIds.size ? inArray(users.personId, [...personIds]) : null,
+  ].filter((c) => c !== null);
+  if (conds.length) {
+    const found = await getDb()
+      .select({ id: users.id, personId: users.personId, image: users.image })
+      .from(users)
+      .where(conds.length === 1 ? conds[0] : or(...conds));
+    for (const u of found) {
+      if (!u.image) continue;
+      photoByUser.set(u.id, u.image);
+      if (u.personId) photoByPerson.set(u.personId, u.image);
+    }
+  }
+  return (a) =>
+    (a.userId ? photoByUser.get(a.userId) : undefined) ??
+    (a.personId ? photoByPerson.get(a.personId) : undefined) ??
+    null;
 }

@@ -194,7 +194,9 @@ const PERIOD_WORD: Record<BaselinePeriod, string> = {
  * saved, "5.5 → 2 days per case (64% lower)" for an outcome. Null when the
  * measurement isn't there to say it.
  */
-export function beforeAfterLine(uc: ShowcaseRecord): string | null {
+export function beforeAfterLine(
+  uc: RoiRecordFields & { baselineUnit: string | null },
+): string | null {
   if (uc.valueType === "time_saved") {
     if (uc.baselineValue == null || uc.postValue == null || !uc.baselinePeriod)
       return null;

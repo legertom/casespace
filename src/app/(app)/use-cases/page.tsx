@@ -163,7 +163,7 @@ export default async function UseCasesPage({
     <div>
       <div>
         <div>
-          <h1 className="font-serif text-4xl">
+          <h1 className="font-serif text-4xl tracking-tight">
             {personName
               ? `Use cases for ${personName}`
               : eltLabel

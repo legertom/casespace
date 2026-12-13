@@ -39,7 +39,7 @@ export function RoiReadout({
     <div
       className={`rounded-md border border-hairline bg-paper p-3 text-sm ${className ?? ""}`}
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+      <p className="eyebrow">
         {label} ROI
       </p>
       <p className="mt-1 font-mono text-xs text-ink-muted">

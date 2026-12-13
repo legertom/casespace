@@ -23,7 +23,7 @@ export function RecordUrls({
 
   return (
     <section id="where">
-      <h2 className="font-serif text-2xl">Where to find it</h2>
+      <h2 className="font-serif text-2xl tracking-tight">Where to find it</h2>
 
       {safe.length === 0 ? (
         <p className="mt-3 max-w-prose text-sm text-ink-muted">

@@ -29,8 +29,8 @@ export function RecordCredit({
   teamChoices: TeamChoice[];
 }) {
   return (
-    <div className="rounded-md border border-hairline bg-surface p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-faint">
+    <div className="card p-4">
+      <h2 className="eyebrow">
         Credit
       </h2>
       <dl className="mt-3 space-y-3 text-sm">

@@ -16,7 +16,7 @@ export function GroupReport({ run }: { run: SavedGroupRun }) {
   return (
     <article className="space-y-6 rounded-lg border border-hairline-strong bg-paper p-5 print:border-0 print:p-0">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">AI Leads sorting report</p>
+        <p className="eyebrow">AI Leads sorting report</p>
         <h1 className="mt-1 font-serif text-3xl">Live meeting groups</h1>
         <p className="mt-2 text-sm text-ink-muted">
           {formatMeetingRunDate(run.createdAt)} · {run.report.latecomer ? `Updated from ${run.method === "jev" ? "Jev" : "Claude Opus"} groups` : run.method === "jev" ? "Jev selected the groups" : "Claude Opus formed the groups"} · {run.attendees.length} attendees

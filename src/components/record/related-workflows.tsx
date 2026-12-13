@@ -35,7 +35,7 @@ export function RelatedWorkflows({
 
   return (
     <section id="related">
-      <h2 className="font-serif text-2xl">Related workflows</h2>
+      <h2 className="font-serif text-2xl tracking-tight">Related workflows</h2>
 
       {groups.length === 0 ? (
         <p className="mt-3 max-w-prose text-sm text-ink-muted">
@@ -46,7 +46,7 @@ export function RelatedWorkflows({
         <div className="mt-4 max-w-prose space-y-4">
           {groups.map((group) => (
             <div key={group.label}>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+              <h3 className="eyebrow">
                 {group.label}
               </h3>
               <ul className="mt-1.5 space-y-1.5">

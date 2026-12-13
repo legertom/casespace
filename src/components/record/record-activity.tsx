@@ -44,7 +44,7 @@ export function RecordActivity({
 
   return (
     <section>
-      <h2 className="font-serif text-2xl">
+      <h2 className="font-serif text-2xl tracking-tight">
         Activity{live > 0 ? ` · ${live}` : ""}
       </h2>
 

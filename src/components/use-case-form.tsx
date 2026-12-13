@@ -413,7 +413,7 @@ export function UseCaseForm({
   const statusSection = isEdit ? (
     current && (
       <section className="space-y-2">
-        <h2 className="font-serif text-2xl">Where does it stand?</h2>
+        <h2 className="font-serif text-2xl tracking-tight">Where does it stand?</h2>
         <p className="text-sm">
           <span className="font-medium">{STATUS_LABELS[current.status]}.</span>{" "}
           <span className="text-ink-muted">
@@ -432,7 +432,7 @@ export function UseCaseForm({
     )
   ) : (
     <section className="space-y-4">
-      <h2 className="font-serif text-2xl">Where does it stand?</h2>
+      <h2 className="font-serif text-2xl tracking-tight">Where does it stand?</h2>
       <Field
         label="Status"
         hint="This decides how much of the rest applies right now — an idea in discovery has no ROI to measure yet. Qualified and Confirmed Positive ROI are granted later by an admin; they record Kate's decisions."
@@ -466,7 +466,7 @@ export function UseCaseForm({
 
       {/* ------------------------------------------------ identity */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl">The workflow</h2>
+        <h2 className="font-serif text-2xl tracking-tight">The workflow</h2>
         <Field label="Title" hint="Name the workflow so a colleague would recognize it.">
           <input
             required
@@ -555,7 +555,7 @@ export function UseCaseForm({
 
       {/* ------------------------------------------------ people */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl">People</h2>
+        <h2 className="font-serif text-2xl tracking-tight">People</h2>
         <PeoplePicker
           label="Authors"
           hint="Everyone who built it. Credit lands on real people."
@@ -575,7 +575,7 @@ export function UseCaseForm({
 
       {/* ------------------------------------------------ tooling */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl">Tool &amp; approach</h2>
+        <h2 className="font-serif text-2xl tracking-tight">Tool &amp; approach</h2>
         <Field label="AI tools" hint="Comma-separated, e.g. Claude, Zapier, Cursor.">
           <input
             value={aiTools}
@@ -611,7 +611,7 @@ export function UseCaseForm({
 
       {/* ------------------------------------------------ where to find it */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl">Where to find it</h2>
+        <h2 className="font-serif text-2xl tracking-tight">Where to find it</h2>
         <p className="max-w-prose text-sm text-ink-muted">
           Links to the thing itself — the live tool, the repo, the Claude
           artifact, project, or skill. Add as many as it has. For anything else,
@@ -622,7 +622,7 @@ export function UseCaseForm({
 
       {/* ------------------------------------------------ discovery */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl">Workflow discovery</h2>
+        <h2 className="font-serif text-2xl tracking-tight">Workflow discovery</h2>
         <Field
           label="Current workflow, start to finish"
           hint="One step per line — how the work happens today."
@@ -693,7 +693,7 @@ export function UseCaseForm({
 
       {/* ------------------------------------------------ gates */}
       <section className="space-y-3">
-        <h2 className="font-serif text-2xl">The four documented gates</h2>
+        <h2 className="font-serif text-2xl tracking-tight">The four documented gates</h2>
         <p className="text-sm text-ink-muted">
           All four must hold for a use case to count as documented.
         </p>
@@ -772,7 +772,7 @@ export function UseCaseForm({
 
       {/* ------------------------------------------------ success + ROI, Kate's three steps */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl">Success &amp; ROI</h2>
+        <h2 className="font-serif text-2xl tracking-tight">Success &amp; ROI</h2>
         <p className="max-w-prose text-sm text-ink-muted">
           Kate&rsquo;s ROI method in three steps. Fill in the step you&rsquo;re
           at and come back for the rest. Estimates are fine &mdash; just say

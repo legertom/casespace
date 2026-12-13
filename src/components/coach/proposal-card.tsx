@@ -194,7 +194,7 @@ export function ProposalCard({
 
   return (
     <div className="my-2 rounded-md border border-hairline-strong bg-surface p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+      <p className="eyebrow">
         Proposed use case — nothing saves without you
       </p>
       <h3 className="mt-1.5 font-serif text-lg">{proposal.title}</h3>
@@ -477,7 +477,7 @@ export function UpdateProposalCard({
 
   return (
     <div className="my-2 rounded-md border border-hairline-strong bg-surface p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+      <p className="eyebrow">
         Proposed edit — nothing changes without you
       </p>
       <p className="mt-1.5 text-sm">{reason}</p>

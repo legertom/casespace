@@ -99,7 +99,7 @@ export default async function CoachPage({
   return (
     <div className="grid h-[calc(100vh-9.5rem)] grid-cols-1 gap-10 lg:grid-cols-[15rem_1fr]">
       <aside className="hidden min-h-0 flex-col lg:flex">
-        <h1 className="font-serif text-2xl">The Coach</h1>
+        <h1 className="font-serif text-2xl tracking-tight">The Coach</h1>
         <Link
           href="/coach"
           className="mt-4 rounded-md border border-hairline-strong px-3 py-1.5 text-center text-sm hover:bg-surface"
@@ -107,7 +107,7 @@ export default async function CoachPage({
           New conversation
         </Link>
         <div className="mt-5 min-h-0 flex-1 overflow-y-auto">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+          <h2 className="eyebrow">
             Recent
           </h2>
           <ul className="mt-2 space-y-1">

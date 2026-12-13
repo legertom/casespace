@@ -22,7 +22,7 @@ export function FeedbackItem({ item }: { item: Item }) {
 
   return (
     <li
-      className={`rounded-md border border-hairline bg-surface p-4 ${resolved ? "opacity-60" : ""}`}
+      className={`card p-4 ${resolved ? "opacity-60" : ""}`}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-sm text-ink-faint">

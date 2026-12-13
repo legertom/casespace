@@ -21,6 +21,9 @@ import {
   listRecordLinks,
 } from "@/server/use-case-link-queries";
 import { getUseCase } from "@/server/use-case-queries";
+import { authorPhotos, getFeaturedIds } from "@/server/showcase-queries";
+import { FeatureToggle } from "@/components/record/feature-toggle";
+import { RecordImpact } from "@/components/record/record-impact";
 import { AskCoachSelection } from "@/components/coach/ask-coach-selection";
 import { DeleteUseCase } from "@/components/delete-use-case";
 import type { Choice, TeamChoice } from "@/components/record/inline-field";
@@ -51,11 +54,18 @@ export default async function UseCaseDetailPage({
   const uc = await getUseCase(id).catch(() => null);
   if (!uc) notFound();
 
-  const [comments, mentionable, links] = await Promise.all([
+  const isAdmin = canManageProgram(user.role);
+  const [comments, mentionable, links, photoOf, featuredIds] = await Promise.all([
     listComments(uc.id),
     listMentionableUsers(),
     listRecordLinks(uc.id),
+    authorPhotos(uc.authors),
+    isAdmin ? getFeaturedIds() : Promise.resolve([] as string[]),
   ]);
+  const faces = uc.authors.map((a) => ({
+    name: a.displayName,
+    image: photoOf(a),
+  }));
   // Only someone who can link needs the candidate list.
   const canLink = canLinkUseCases(user.role);
   const linkable = canLink ? await listLinkableUseCases(uc.id) : [];
@@ -103,9 +113,11 @@ export default async function UseCaseDetailPage({
           record={record}
           editable={editable}
           mine={isOwnUseCase(sessionUser, ownership)}
+          faces={faces}
         />
+        <RecordImpact uc={uc} />
 
-        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_20rem]">
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_20rem]">
           <div className="min-w-0 space-y-10">
             <RecordAbout
               uc={uc}
@@ -160,12 +172,14 @@ export default async function UseCaseDetailPage({
               teamChoices={teamChoices}
             />
             <RecordGates uc={uc} record={record} editable={editable} />
-            {canManageProgram(user.role) && (
-              <div className="rounded-md border border-hairline bg-surface p-4">
-                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-ink-faint">
-                  Program
-                </h2>
+            {isAdmin && (
+              <div className="card space-y-4 p-5">
+                <h2 className="eyebrow">Program</h2>
                 <ProgramToggle id={uc.id} inProgram={uc.inProgram} />
+                <FeatureToggle
+                  id={uc.id}
+                  featured={featuredIds.includes(uc.id)}
+                />
               </div>
             )}
             <StatusControls

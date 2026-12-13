@@ -20,7 +20,7 @@ export function RecordAbout({
 }) {
   return (
     <section>
-      <h2 className="font-serif text-2xl">What it does</h2>
+      <h2 className="font-serif text-2xl tracking-tight">What it does</h2>
       <InlineField
         record={record}
         field="description"

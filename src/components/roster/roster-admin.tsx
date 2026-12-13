@@ -294,7 +294,7 @@ export function AddLeadForm({
   const [newTeam, setNewTeam] = useState("");
 
   return (
-    <div className="rounded-md border border-hairline bg-surface p-5">
+    <div className="card p-5">
       <h2 className="font-serif text-xl">Add an AI Lead</h2>
       <div className="mt-4 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <PeoplePicker

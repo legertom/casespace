@@ -56,7 +56,7 @@ export default async function WinsPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-serif text-4xl">Wins</h1>
+          <h1 className="font-serif text-4xl tracking-tight">Wins</h1>
           <p className="mt-2 max-w-prose text-ink-muted">
             Every workflow confirmed at positive ROI, with the annual-ROI note
             recorded at confirmation — the raw material for the end-of-year
@@ -67,7 +67,7 @@ export default async function WinsPage() {
         {wins.length > 0 && <CopyWins markdown={toMarkdown(wins, asOf)} />}
       </div>
 
-      <p className="mt-8 font-serif text-2xl">
+      <p className="mt-8 font-serif text-2xl tracking-tight">
         {wins.length}
         <span className="text-lg text-ink-faint"> of {TARGET_ROI} confirmed</span>
       </p>
@@ -86,7 +86,7 @@ export default async function WinsPage() {
           {wins.map((w) => (
             <li
               key={w.id}
-              className="rounded-md border border-hairline bg-surface p-5"
+              className="card p-5"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <Link

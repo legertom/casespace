@@ -32,7 +32,7 @@ export default async function NewUseCaseFormPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-4xl">Log a use case</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Log a use case</h1>
       <p className="mt-2 max-w-xl text-ink-muted">
         Only the title and &ldquo;What it does&rdquo; are required — saving a
         half-filled record early is expected. You can return and edit

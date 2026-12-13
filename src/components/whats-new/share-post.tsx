@@ -128,7 +128,7 @@ function ShareDialog({
           </button>
         </div>
 
-        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-ink-faint">
+        <p className="mt-6 eyebrow">
           How the link previews
         </p>
         <div className="mt-2 overflow-hidden rounded-md border border-hairline bg-surface">

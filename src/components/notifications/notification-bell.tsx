@@ -37,7 +37,7 @@ export async function NotificationBell({
       triggerClassName="relative flex cursor-pointer items-center text-ink-muted hover:text-ink"
       /* A 20rem panel hung off this bell would run past the left edge of a
          phone, so below md it spans the header instead. */
-      panelClassName="fixed inset-x-4 top-14 z-20 rounded-md border border-hairline bg-surface p-3 shadow-sm md:absolute md:inset-x-auto md:right-0 md:top-auto md:mt-2 md:w-80"
+      panelClassName="fixed inset-x-4 top-14 z-20 rounded-lg border border-hairline bg-paper p-3 shadow-lift md:absolute md:inset-x-auto md:right-0 md:top-auto md:mt-2 md:w-80"
       trigger={
         <>
           <svg

@@ -116,7 +116,7 @@ export default async function NewUseCasePage({
 
   return (
     <div className="max-w-2xl">
-      <h1 className="font-serif text-4xl">Log a use case</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Log a use case</h1>
       <p className="mt-3 max-w-prose text-ink-muted">
         Three ways in — all of them land as the same record. Only a title and
         a description are required, so save early and come back as the work

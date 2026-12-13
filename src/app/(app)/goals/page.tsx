@@ -18,7 +18,7 @@ export default async function GoalsPage() {
   ]);
   return (
     <div>
-      <h1 className="font-serif text-4xl">
+      <h1 className="font-serif text-4xl tracking-tight">
         {showPulse ? <>Goals &amp; adoption trends</> : "Goals"}
       </h1>
       <p className="mt-2 max-w-prose text-ink-muted">
@@ -40,9 +40,9 @@ export default async function GoalsPage() {
             target: TARGET_ROI,
           },
         ].map((g) => (
-          <div key={g.label} className="rounded-md border border-hairline bg-surface p-5">
+          <div key={g.label} className="card p-5">
             <p className="text-sm font-medium text-ink-muted">{g.label}</p>
-            <p className="mt-1.5 font-serif text-4xl">
+            <p className="mt-1.5 font-serif text-4xl tracking-tight">
               {g.actual}
               <span className="text-xl text-ink-faint"> of {g.target}</span>
             </p>
@@ -53,7 +53,7 @@ export default async function GoalsPage() {
       {showPulse && (
       <section aria-label="Pulse metrics" className="mt-12 space-y-10">
         {pulse.map((m) => (
-          <div key={m.key} className="rounded-md border border-hairline bg-surface p-5">
+          <div key={m.key} className="card p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-serif text-xl">{m.label}</h2>
               <p className="text-sm text-ink-muted">

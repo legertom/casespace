@@ -13,7 +13,7 @@ export default async function FromNotesPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="font-serif text-4xl">Start from notes</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Start from notes</h1>
       <p className="mt-2 text-ink-muted">
         Paste whatever exists — meeting notes, a doc excerpt, a Slack thread,
         or the ROI training&rsquo;s &ldquo;Copy for CaseSpace&rdquo; text.

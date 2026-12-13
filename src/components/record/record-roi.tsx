@@ -1,3 +1,4 @@
+import { hasDollarFigure } from "@/lib/showcase";
 import { etDateString, roiGaps, SUCCESS_MET_LABELS } from "@/lib/domain";
 import { fmtDate } from "@/lib/format";
 import {
@@ -48,6 +49,7 @@ export function RecordRoi({
   record: { id: string; title: string };
   editable: boolean;
 }) {
+  const netImpactHasDollars = hasDollarFigure(uc.netImpactStatement);
   const confirmed = uc.status === "confirmed_positive_roi";
   const gaps = roiGaps(uc);
   const open = roiStepFor({
@@ -75,7 +77,7 @@ export function RecordRoi({
   return (
     // The "scored" bell lands here — see openNotificationAction.
     <section id="roi" className="scroll-mt-6">
-      <h2 className="font-serif text-2xl">Success &amp; ROI</h2>
+      <h2 className="font-serif text-2xl tracking-tight">Success &amp; ROI</h2>
       <p className="mt-1 max-w-prose text-sm text-ink-muted">
         Kate&rsquo;s method in three steps. Hours, counts and rates, never
         dollars.{" "}
@@ -369,24 +371,43 @@ export function RecordRoi({
               compare={expChange}
             />
           )}
-          {(uc.netImpactStatement || editable) && (
-            <InlineField
-              record={record}
-              field="netImpactStatement"
-              label="Net impact statement"
-              value={uc.netImpactStatement}
-              editor={{ kind: "textarea", rows: 3 }}
-              canEdit={editable}
-            >
-              <Line k="Net impact">
-                {uc.netImpactStatement ?? (
-                  <Empty>
-                    one plain sentence of net impact, in{" "}
-                    {outcome ? "the measure's own unit" : "hours and counts"}
-                  </Empty>
-                )}
-              </Line>
-            </InlineField>
+          {/* Dollars stay off open pages. A net-impact sentence that carries
+              one is withheld from everyone who can't edit it — server-side, so
+              the figure never reaches their HTML — and flagged to those who
+              can, so it gets reworded in hours. */}
+          {netImpactHasDollars && !editable ? (
+            <Line k="Net impact">
+              <Empty>
+                withheld here — it mentions a dollar figure, and dollars stay
+                off open pages
+              </Empty>
+            </Line>
+          ) : (
+            (uc.netImpactStatement || editable) && (
+              <InlineField
+                record={record}
+                field="netImpactStatement"
+                label="Net impact statement"
+                value={uc.netImpactStatement}
+                editor={{ kind: "textarea", rows: 3 }}
+                canEdit={editable}
+              >
+                <Line k="Net impact">
+                  {uc.netImpactStatement ?? (
+                    <Empty>
+                      one plain sentence of net impact, in{" "}
+                      {outcome ? "the measure's own unit" : "hours and counts"}
+                    </Empty>
+                  )}
+                  {netImpactHasDollars && (
+                    <span className="mt-1 block text-xs text-flag">
+                      Mentions a dollar figure, so only the record&rsquo;s
+                      editors see it. Reword it in hours and everyone will.
+                    </span>
+                  )}
+                </Line>
+              </InlineField>
+            )
           )}
           <InlineField
             record={record}

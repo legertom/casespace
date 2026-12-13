@@ -46,8 +46,8 @@ export function RecordGates({
 }) {
   const gates = documentedGatesComplete(uc);
   return (
-    <div className="rounded-md border border-hairline bg-surface p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-faint">
+    <div className="card p-4">
+      <h2 className="eyebrow">
         Documented gates {gates ? "· all four met" : ""}
       </h2>
       <ul className="mt-3 space-y-2">

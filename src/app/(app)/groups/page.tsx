@@ -20,7 +20,7 @@ export default async function GroupsPage() {
   }).from(meetingGroupRuns).leftJoin(users, eq(meetingGroupRuns.createdBy, users.id))
     .orderBy(desc(meetingGroupRuns.createdAt));
   return <main className="mx-auto max-w-4xl">
-    <h1 className="font-serif text-4xl">Saved groups</h1>
+    <h1 className="font-serif text-4xl tracking-tight">Saved groups</h1>
     <p className="mt-2 text-ink-muted">Every successful sorting attempt is saved automatically. Open its assignments and explanation report, or remove an attempt you no longer need.</p>
     <Link href="/coach" className="mt-4 inline-block text-sm text-accent underline underline-offset-2">Form live groups with the Coach</Link>
     {runs.length === 0 ? <p className="mt-10 text-ink-muted">No grouping attempts yet.</p> : <ol className="mt-8 space-y-3">

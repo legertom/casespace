@@ -112,7 +112,7 @@ export function PeoplePicker({
             <ul
               id={listId}
               role="listbox"
-              className="absolute z-10 mt-1 w-full overflow-hidden rounded-md border border-hairline bg-surface shadow-sm"
+              className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-hairline bg-paper shadow-lift"
             >
               {matches.map((p) => (
                 <li key={p.id} role="option" aria-selected={false}>

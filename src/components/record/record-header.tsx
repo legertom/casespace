@@ -6,11 +6,12 @@ import type { UseCaseDetail } from "@/server/use-case-queries";
 import { InlineField } from "@/components/record/inline-field";
 import {
   CommunityBadge,
-  ConfirmedRoiBadge,
   ReadyToConfirmBadge,
   StatusBadge,
 } from "@/components/status-badge";
 import { Coachmark } from "@/components/coachmark";
+import { AvatarStack, type AvatarPerson } from "@/components/ui/avatar";
+import { PersonLinks } from "@/components/person-link";
 
 /**
  * Breadcrumb, title, badges, and the record-level actions — plus the
@@ -21,14 +22,16 @@ export function RecordHeader({
   record,
   editable,
   mine,
+  faces,
 }: {
   uc: UseCaseDetail;
   record: { id: string; title: string };
   editable: boolean;
+  /** The credited authors' faces, in credit order. */
+  faces: AvatarPerson[];
   /** The viewer owns, authored, or logged this record — not merely an admin who can edit it. */
   mine: boolean;
 }) {
-  const confirmed = uc.status === "confirmed_positive_roi";
   // Score the ROI with the Coach, or have it reviewed for confirmation —
   // one door, labelled by what the record still needs. See lib/roi.
   const roiAction = roiCoachAction(uc, editable);
@@ -39,7 +42,7 @@ export function RecordHeader({
   const discovery = (
     <Link
       href={`/coach?intent=discovery&useCase=${uc.id}`}
-      className="block rounded-md border border-hairline-strong px-3.5 py-1.5 text-sm hover:bg-surface"
+      className="btn-secondary"
     >
       Work this problem with Coach
     </Link>
@@ -47,13 +50,29 @@ export function RecordHeader({
 
   return (
     <>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-2xl">
-          <p className="text-sm text-ink-faint">
-            <Link href="/use-cases" className="hover:text-accent">
+      <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-5">
+        <div className="min-w-0 max-w-3xl">
+          <p className="text-sm text-ink-muted">
+            <Link href="/use-cases" className="hover:text-accent-deep">
               Use cases
-            </Link>{" "}
-            / {uc.department ? DEPARTMENT_LABELS[uc.department] : "Unassigned"}
+            </Link>
+            <span aria-hidden className="mx-2 text-ink-faint">/</span>
+            {uc.department ? (
+              <Link
+                href={`/use-cases?department=${uc.department}`}
+                className="hover:text-accent-deep"
+              >
+                {DEPARTMENT_LABELS[uc.department]}
+              </Link>
+            ) : (
+              "Unassigned"
+            )}
+            {uc.teamName && uc.teamName !== (uc.department ? DEPARTMENT_LABELS[uc.department] : null) && (
+              <>
+                <span aria-hidden className="mx-2 text-ink-faint">/</span>
+                {uc.teamName}
+              </>
+            )}
           </p>
           <InlineField
             record={record}
@@ -64,17 +83,16 @@ export function RecordHeader({
             canEdit={editable}
             required
           >
-            <h1 className="mt-1 font-serif text-4xl leading-tight">
+            <h1 className="mt-2 font-serif text-4xl leading-[1.1] tracking-tight md:text-5xl">
               {uc.title}
             </h1>
           </InlineField>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <StatusBadge status={uc.status} />
             {/* Shown to everyone: it is derived from the status and checklist
                 the page already shows everyone, and it tells the record's own
                 people that the ball is in Kate's court. */}
             {isReadyToConfirm(uc) && <ReadyToConfirmBadge />}
-            {confirmed && <ConfirmedRoiBadge />}
             {!uc.inProgram && <CommunityBadge />}
             {uc.rejectionReason && editable && (
               <span className="text-sm text-flag">
@@ -82,6 +100,17 @@ export function RecordHeader({
               </span>
             )}
           </div>
+          {uc.authors.length > 0 && (
+            <div className="mt-5 flex items-center gap-3">
+              <AvatarStack people={faces} size="md" max={5} />
+              <p className="text-sm text-ink-muted">
+                Built by{" "}
+                <span className="font-medium text-ink">
+                  <PersonLinks people={uc.authors} />
+                </span>
+              </p>
+            </div>
+          )}
         </div>
         <div className="flex flex-wrap justify-end gap-2">
           {/* Open to anyone who can see the record, unlike the two beside it:
@@ -103,7 +132,7 @@ export function RecordHeader({
             >
               <Link
                 href={`/coach?review=${uc.id}`}
-                className="block rounded-md bg-accent px-3.5 py-1.5 text-sm text-white hover:bg-accent-deep"
+                className="btn-primary"
               >
                 Score the ROI with the Coach
               </Link>
@@ -112,7 +141,7 @@ export function RecordHeader({
           {roiAction === "review" && (
             <Link
               href={`/coach?review=${uc.id}`}
-              className="rounded-md border border-hairline-strong px-3.5 py-1.5 text-sm hover:bg-surface"
+              className="btn-secondary"
             >
               Review the ROI for confirmation
             </Link>
@@ -120,7 +149,7 @@ export function RecordHeader({
           {editable && (
             <Link
               href={`/use-cases/${uc.id}/edit`}
-              className="rounded-md border border-hairline-strong px-3.5 py-1.5 text-sm hover:bg-surface"
+              className="btn-secondary"
             >
               Edit everything
             </Link>
@@ -129,14 +158,14 @@ export function RecordHeader({
       </div>
 
       {editable && (
-        <p className="mt-4 text-sm text-ink-faint">
+        <p className="mt-6 rounded-md bg-surface px-3 py-2 text-sm text-ink-muted">
           Click any field to edit it in place. Highlight any text to ask the
           Coach about it.
         </p>
       )}
 
       {uc.rejectionReason && editable && (
-        <div className="mt-6 max-w-2xl border-l-2 border-flag bg-surface px-4 py-3">
+        <div className="mt-6 max-w-2xl rounded-r-md border-l-2 border-flag bg-flag-wash px-4 py-3">
           <p className="text-sm">
             <strong>Rejected at the Qualified gate.</strong>{" "}
             {uc.rejectionReason}

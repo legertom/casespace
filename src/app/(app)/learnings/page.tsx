@@ -23,7 +23,7 @@ function Stat({
   hint?: string;
 }) {
   return (
-    <div className="rounded-md border border-hairline bg-surface p-4">
+    <div className="card p-4">
       <p className="font-serif text-3xl">{value}</p>
       <p className="mt-1 text-sm">{label}</p>
       {hint && <p className="mt-0.5 text-xs text-ink-faint">{hint}</p>}
@@ -92,7 +92,7 @@ export default async function LearningsPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-4xl">Coach learnings</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Coach learnings</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         What the AI doors proposed over the last {data.windowDays} days, and
         what people did about it. <strong>Admin-only.</strong> This page is
@@ -137,7 +137,7 @@ export default async function LearningsPage() {
           </div>
 
           <section className="mt-12">
-            <h2 className="font-serif text-2xl">What the Coach gets wrong</h2>
+            <h2 className="font-serif text-2xl tracking-tight">What the Coach gets wrong</h2>
             <p className="mt-1 max-w-prose text-sm text-ink-muted">
               Field by field, from proposals someone edited before saving.
               &ldquo;Overruled&rdquo; means it guessed and the human disagreed —
@@ -149,7 +149,7 @@ export default async function LearningsPage() {
           </section>
 
           <section className="mt-12">
-            <h2 className="font-serif text-2xl">Where the wizard loses people</h2>
+            <h2 className="font-serif text-2xl tracking-tight">Where the wizard loses people</h2>
             <p className="mt-1 max-w-prose text-sm text-ink-muted">
               Intake conversations that got past a first exchange and still
               never reached a proposal, bucketed by the step the Coach was
@@ -201,7 +201,7 @@ export default async function LearningsPage() {
           </section>
 
           <section className="mt-12">
-            <h2 className="font-serif text-2xl">Why people dismissed a proposal</h2>
+            <h2 className="font-serif text-2xl tracking-tight">Why people dismissed a proposal</h2>
             <p className="mt-1 max-w-prose text-sm text-ink-muted">
               In their words, newest first. The most useful thing on this page —
               go and ask them.
@@ -216,7 +216,7 @@ export default async function LearningsPage() {
                 {data.dismissals.map((d) => (
                   <li
                     key={d.proposalRef}
-                    className="rounded-md border border-hairline bg-surface p-4"
+                    className="card p-4"
                   >
                     <blockquote className="border-l-2 border-hairline-strong pl-3 text-sm leading-relaxed">
                       {d.note}

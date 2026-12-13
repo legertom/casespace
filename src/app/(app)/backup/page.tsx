@@ -72,7 +72,7 @@ export default async function BackupPage() {
 
   return (
     <div className="max-w-3xl">
-      <h1 className="font-serif text-4xl">Backup</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Backup</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         A copy of every use case and everything needed to put it back: one zip,
         made from the database as it is right now. Keep it somewhere that
@@ -91,7 +91,7 @@ export default async function BackupPage() {
         and every status note — annual-ROI notes included.
       </p>
 
-      <h2 className="mt-10 font-serif text-2xl">Saved automatically</h2>
+      <h2 className="mt-10 font-serif text-2xl tracking-tight">Saved automatically</h2>
       {!configured ? (
         <p className="mt-2 max-w-prose border-l-2 border-accent bg-accent-wash px-4 py-3 text-sm">
           Scheduled backups aren&rsquo;t set up here: there is no Blob store
@@ -124,7 +124,7 @@ export default async function BackupPage() {
           </div>
           {stored.length > 0 && (
             <>
-              <ul className="mt-4 divide-y divide-hairline rounded-md border border-hairline bg-surface">
+              <ul className="mt-4 divide-y divide-hairline card">
                 {stored.slice(0, SHOWN).map((b) => (
                   <li
                     key={b.name}
@@ -155,7 +155,7 @@ export default async function BackupPage() {
         </>
       )}
 
-      <h2 className="mt-10 font-serif text-2xl">What&rsquo;s in it</h2>
+      <h2 className="mt-10 font-serif text-2xl tracking-tight">What&rsquo;s in it</h2>
       <p className="mt-2 max-w-prose text-sm text-ink-muted">
         <code>use-cases.csv</code> is every record on one line, with names
         instead of ids, for opening in a spreadsheet. The{" "}
@@ -181,7 +181,7 @@ export default async function BackupPage() {
         </tbody>
       </table>
 
-      <h2 className="mt-10 font-serif text-2xl">What isn&rsquo;t</h2>
+      <h2 className="mt-10 font-serif text-2xl tracking-tight">What isn&rsquo;t</h2>
       <p className="mt-2 max-w-prose text-sm text-ink-muted">
         Coach conversations and Discovery checkpoints, which are private to the
         people who had them; API tokens; What&rsquo;s New posts; feedback;
@@ -189,7 +189,7 @@ export default async function BackupPage() {
         README lists each one and why.
       </p>
 
-      <h2 className="mt-10 font-serif text-2xl">Rebuilding from one</h2>
+      <h2 className="mt-10 font-serif text-2xl tracking-tight">Rebuilding from one</h2>
       <p className="mt-2 max-w-prose text-sm text-ink-muted">
         There is no restore button, on purpose: putting a backup back is done
         from the repository, into an empty database, by someone who means to.{" "}

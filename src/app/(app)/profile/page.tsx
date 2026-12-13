@@ -33,7 +33,7 @@ export default async function ProfilePage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="font-serif text-4xl">MCP &amp; API</h1>
+      <h1 className="font-serif text-4xl tracking-tight">MCP &amp; API</h1>
       <p className="mt-2 text-ink-muted">
         Filing from your editor, as {user.name} — signed in with{" "}
         {aliases.map((a) => a.email).join(" · ")}, role: {user.role}.{" "}
@@ -47,7 +47,7 @@ export default async function ProfilePage() {
       </p>
 
       <section className="mt-12">
-        <h2 className="font-serif text-2xl">Personal access tokens</h2>
+        <h2 className="font-serif text-2xl tracking-tight">Personal access tokens</h2>
         <p className="mt-2 text-ink-muted">
           File use cases from your editor — the API and MCP server authenticate
           with these. A token can do what you can do here, no more.
@@ -67,7 +67,7 @@ export default async function ProfilePage() {
       </section>
 
       <section className="mt-12 space-y-4 text-sm leading-relaxed">
-        <h2 className="font-serif text-2xl">Filing from anywhere</h2>
+        <h2 className="font-serif text-2xl tracking-tight">Filing from anywhere</h2>
         <div>
           <h3 className="font-semibold">MCP (Claude Code, Cursor)</h3>
           <p className="mt-1 text-ink-muted">

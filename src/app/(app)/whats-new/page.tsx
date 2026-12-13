@@ -76,7 +76,7 @@ export default async function WhatsNewPage({
 
       {earlier.length > 0 && (
         <section className="mt-16">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+          <h2 className="eyebrow">
             Earlier weeks
           </h2>
           <ul className="mt-4 space-y-10">

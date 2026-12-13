@@ -68,7 +68,7 @@ export function StatusControls({ id, current, role, canMove, roiGaps = [] }: Pro
 
   return (
     <div className="space-y-3">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-faint">
+      <h2 className="eyebrow">
         Move it forward
       </h2>
       {options.length > 0 && (

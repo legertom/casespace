@@ -26,7 +26,7 @@ export function RecordWorksheet({
     <>
       {(uc.currentSteps.length > 0 || editable) && (
         <section>
-          <h2 className="font-serif text-2xl">
+          <h2 className="font-serif text-2xl tracking-tight">
             The workflow, start to finish
           </h2>
           <InlineField
@@ -58,7 +58,7 @@ export function RecordWorksheet({
 
       {(anyRating || editable) && (
         <section>
-          <h2 className="font-serif text-2xl">Worksheet ratings</h2>
+          <h2 className="font-serif text-2xl tracking-tight">Worksheet ratings</h2>
           <InlineField
             record={record}
             label="Worksheet ratings"
@@ -95,7 +95,7 @@ export function RecordWorksheet({
 
       {(uc.functionalLeaderSuccess || editable) && (
         <section>
-          <h2 className="font-serif text-2xl">
+          <h2 className="font-serif text-2xl tracking-tight">
             The functional leader&rsquo;s view of success
           </h2>
           <InlineField

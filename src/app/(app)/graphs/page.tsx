@@ -12,7 +12,7 @@ export default async function GraphsPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-4xl">Pipeline drawings</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Pipeline drawings</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         Twenty-six drawings of the same seven counts: the bar chart this
         replaced, the fifteen the current one was chosen from, five ways to

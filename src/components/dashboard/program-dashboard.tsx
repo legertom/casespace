@@ -283,7 +283,7 @@ function HeroNumber({
   return (
     <Link
       href={href}
-      className="block rounded-md border border-hairline bg-surface p-6 transition-colors hover:border-hairline-strong"
+      className="card block p-6 transition-shadow hover:shadow-lift"
     >
       <p className="text-sm font-medium text-ink-muted">{label}</p>
       <p className="mt-2 font-serif text-6xl tracking-tight">
@@ -430,7 +430,7 @@ export async function ProgramDashboard() {
 
       {/* ------------------------------------------------ pipeline */}
       <section aria-label="Pipeline">
-        <h2 className="font-serif text-2xl">The pipeline</h2>
+        <h2 className="font-serif text-2xl tracking-tight">The pipeline</h2>
         <p className="mt-1 max-w-prose text-sm text-ink-muted">
           All {counts.total} use cases by status. Click a stage to see its
           records.
@@ -464,7 +464,7 @@ export async function ProgramDashboard() {
 
       {/* ------------------------------------------------ the 15 by ELT org */}
       <section aria-label="The 15 by ELT org">
-        <h2 className="font-serif text-2xl">The 15, by ELT owner</h2>
+        <h2 className="font-serif text-2xl tracking-tight">The 15, by ELT owner</h2>
         <p className="mt-1 max-w-prose text-sm text-ink-muted">
           Confirmed Positive ROI counts against each owner&rsquo;s share of the
           15. Shades show how far along the rest is. Click an owner to see their
@@ -536,7 +536,7 @@ export async function ProgramDashboard() {
 
       {/* ------------------------------------------------ team coverage */}
       <section aria-label="Team coverage">
-        <h2 className="font-serif text-2xl">Coverage by team</h2>
+        <h2 className="font-serif text-2xl tracking-tight">Coverage by team</h2>
         <p className="mt-1 max-w-prose text-sm text-ink-muted">
           Every AI Lead builds two workflows for their function.
           {quietTeams.length > 0 &&
@@ -607,7 +607,7 @@ export async function ProgramDashboard() {
       {/* ------------------------------------ community submissions */}
       {community && community.total > 0 && (
         <section aria-label="Community submissions">
-          <h2 className="font-serif text-2xl">Community submissions</h2>
+          <h2 className="font-serif text-2xl tracking-tight">Community submissions</h2>
           <p className="mt-2 max-w-prose text-sm text-ink-muted">
             {community.total} {community.total === 1 ? "record" : "records"}{" "}
             logged outside the program. Nothing here counts toward the 45 or the
@@ -643,7 +643,7 @@ export async function ProgramDashboard() {
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
         {/* ---------------------------------------------- movement */}
         <section aria-label="Movement this week">
-          <h2 className="font-serif text-2xl">Movement this week</h2>
+          <h2 className="font-serif text-2xl tracking-tight">Movement this week</h2>
           {movement.length === 0 ? (
             <p className="mt-3 text-sm text-ink-muted">
               A quiet week so far — nothing new logged, nothing moved.
@@ -679,7 +679,7 @@ export async function ProgramDashboard() {
 
         {/* ---------------------------------------------- attention */}
         <section aria-label="Needs attention">
-          <h2 className="font-serif text-2xl">Needs attention</h2>
+          <h2 className="font-serif text-2xl tracking-tight">Needs attention</h2>
           <div className="mt-4 space-y-6">
             {/* Only when there is something: unlike the lists below, an
                 empty one here is the normal state, not reassurance. */}

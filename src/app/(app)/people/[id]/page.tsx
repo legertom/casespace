@@ -76,7 +76,7 @@ export default async function PersonPage({
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-serif text-4xl">{profile.name}</h1>
+          <h1 className="font-serif text-4xl tracking-tight">{profile.name}</h1>
           <p className="mt-2 text-ink-muted">
             {[
               profile.title,
@@ -116,7 +116,7 @@ export default async function PersonPage({
 
       <section className="mt-12">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-hairline-strong pb-2">
-          <h2 className="font-serif text-2xl">
+          <h2 className="font-serif text-2xl tracking-tight">
             {isMe ? "Your use cases" : `Use cases crediting ${firstName(profile.name)}`}
           </h2>
           {credited.length > 0 && (
@@ -162,7 +162,7 @@ export default async function PersonPage({
 
       {loggedOnly.length > 0 && (
         <section className="mt-12">
-          <h2 className="border-b border-hairline-strong pb-2 font-serif text-2xl">
+          <h2 className="border-b border-hairline-strong pb-2 font-serif text-2xl tracking-tight">
             Logged by you, credited to someone else
           </h2>
           <p className="mt-3 max-w-prose text-ink-muted">

@@ -50,7 +50,7 @@ export default async function FeedbackPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-4xl">Feedback</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Feedback</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         What people hit while using CaseSpace — reported from the error banner
         or the feedback button, with the underlying error attached where there
@@ -59,7 +59,7 @@ export default async function FeedbackPage() {
       </p>
 
       <section className="mt-10">
-        <h2 className="font-serif text-2xl">
+        <h2 className="font-serif text-2xl tracking-tight">
           Open {open.length > 0 && <span className="text-ink-faint">({open.length})</span>}
         </h2>
         {open.length === 0 ? (
@@ -88,7 +88,7 @@ export default async function FeedbackPage() {
       )}
 
       <section className="mt-10">
-        <h2 className="font-serif text-2xl">
+        <h2 className="font-serif text-2xl tracking-tight">
           Coach failures{" "}
           {failures.length > 0 && (
             <span className="text-ink-faint">({failures.length})</span>
@@ -102,7 +102,7 @@ export default async function FeedbackPage() {
         {failures.length === 0 ? (
           <p className="mt-3 text-ink-muted">None. Quiet is good.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-hairline rounded-md border border-hairline bg-surface">
+          <ul className="mt-3 divide-y divide-hairline card">
             {failures.map((f) => (
               <li key={f.id} className="px-4 py-3">
                 <p className="text-sm text-ink-faint">

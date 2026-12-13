@@ -42,7 +42,7 @@ export function FeedbackProposalCard({
 
   return (
     <div className="my-2 rounded-md border border-hairline-strong bg-surface p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+      <p className="eyebrow">
         Product feedback — nothing files without you
       </p>
       <h3 className="mt-1.5 font-serif text-lg">{proposal.summary}</h3>

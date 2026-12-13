@@ -53,7 +53,7 @@ export default async function EditUseCasePage({
 
   return (
     <div>
-      <h1 className="font-serif text-4xl">Edit: {uc.title}</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Edit: {uc.title}</h1>
       <p className="mt-2 text-ink-muted">
         The same record, evolving — fill in what you know now and come back
         for the rest.

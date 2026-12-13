@@ -53,7 +53,7 @@ export default async function ReviewUseCasePage() {
 
   return (
     <div>
-      <h1 className="font-serif text-4xl">Review &amp; save</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Review &amp; save</h1>
       <div className="mt-8">
         <PrefillUseCaseForm
           people={people}

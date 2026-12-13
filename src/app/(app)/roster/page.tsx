@@ -27,7 +27,7 @@ export default async function RosterPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-4xl">The AI Leads</h1>
+      <h1 className="font-serif text-4xl tracking-tight">The AI Leads</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         {roster.length} leads across {DEPARTMENTS.length} departments — each
         building two workflows for their function.
@@ -39,7 +39,7 @@ export default async function RosterPage() {
           if (leads.length === 0) return null;
           return (
             <section key={d} aria-label={DEPARTMENT_LABELS[d]}>
-              <h2 className="border-b border-hairline-strong pb-2 font-serif text-2xl">
+              <h2 className="border-b border-hairline-strong pb-2 font-serif text-2xl tracking-tight">
                 {DEPARTMENT_LABELS[d]}
               </h2>
               <ul className="divide-y divide-hairline">

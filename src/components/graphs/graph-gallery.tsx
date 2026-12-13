@@ -349,7 +349,7 @@ export function GraphGallery({ live }: { live: number[] }) {
       <div className="space-y-16">
         <section className="space-y-5">
           <div className="max-w-prose space-y-3">
-            <h2 className="font-serif text-2xl">What was wrong with the old one</h2>
+            <h2 className="font-serif text-2xl tracking-tight">What was wrong with the old one</h2>
             <p className="text-ink-muted">
               Seven bars, each scaled against the busiest stage. That works when
               the numbers are large and spread out; ours are neither. The busiest
@@ -363,7 +363,7 @@ export function GraphGallery({ live }: { live: number[] }) {
 
         <section className="space-y-5">
           <div className="max-w-prose space-y-3">
-            <h2 className="font-serif text-2xl">What shipped</h2>
+            <h2 className="font-serif text-2xl tracking-tight">What shipped</h2>
             <p className="text-ink-muted">
               A transit line. One station per status, one standing figure for
               every record waiting there, so a busy stage is a crowded platform.
@@ -377,7 +377,7 @@ export function GraphGallery({ live }: { live: number[] }) {
 
         <section className="space-y-5">
           <div className="max-w-prose space-y-3">
-            <h2 className="font-serif text-2xl">As a sales funnel</h2>
+            <h2 className="font-serif text-2xl tracking-tight">As a sales funnel</h2>
             <p className="text-ink-muted">
               Five ways to restructure it the way Kate asked. All of them encode{" "}
               <strong className="font-medium text-ink">cumulative reach</strong>{" "}
@@ -422,7 +422,7 @@ export function GraphGallery({ live }: { live: number[] }) {
 
         <section className="space-y-12">
           <div className="max-w-prose space-y-3">
-            <h2 className="font-serif text-2xl">The fourteen it beat</h2>
+            <h2 className="font-serif text-2xl tracking-tight">The fourteen it beat</h2>
             <p className="text-ink-muted">
               Fifteen designs were drawn against the same data. Here are the
               fourteen that were not chosen, grouped into three families by what
@@ -447,7 +447,7 @@ export function GraphGallery({ live }: { live: number[] }) {
 
         <section className="space-y-5">
           <div className="max-w-prose space-y-3 border-t border-hairline pt-5">
-            <h2 className="font-serif text-2xl">Five worth considering next</h2>
+            <h2 className="font-serif text-2xl tracking-tight">Five worth considering next</h2>
             <p className="text-ink-muted">
               Every drawing above answers the same question: how many records are
               at each status right now. These five ask something the dashboard
@@ -469,7 +469,7 @@ export function GraphGallery({ live }: { live: number[] }) {
         </section>
 
         <section className="max-w-prose space-y-4 border-t border-hairline pt-5">
-          <h2 className="font-serif text-2xl">How it was decided</h2>
+          <h2 className="font-serif text-2xl tracking-tight">How it was decided</h2>
           <dl className="space-y-3 text-sm">
             {[
               ["Honest at 1", "Most stages hold a handful of records. Anything needing large numbers to say something was out."],

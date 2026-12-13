@@ -38,7 +38,7 @@ export function OutcomeReadout({
     <div
       className={`rounded-md border border-hairline bg-paper p-3 text-sm ${className ?? ""}`}
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+      <p className="eyebrow">
         {label} change
       </p>
       <p

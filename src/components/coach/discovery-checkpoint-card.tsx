@@ -78,7 +78,7 @@ export function DiscoveryCheckpointCard({
 
   return (
     <div className="my-2 rounded-md border border-hairline-strong bg-surface p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+      <p className="eyebrow">
         Discovery checkpoint — nothing saves without you
       </p>
       <h3 className="mt-1.5 font-serif text-lg">{checkpoint.workingTitle}</h3>
@@ -95,7 +95,7 @@ export function DiscoveryCheckpointCard({
       </dl>
 
       <div className="mt-3 border-t border-hairline pt-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+        <p className="eyebrow">
           Dominant constraint
         </p>
         <p className="mt-1 text-sm font-medium">
@@ -107,7 +107,7 @@ export function DiscoveryCheckpointCard({
       </div>
 
       <div className="mt-3 border-t border-hairline pt-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+        <p className="eyebrow">
           Best next step
         </p>
         <p className="mt-1 text-sm">{checkpoint.nextAction}</p>
@@ -124,7 +124,7 @@ export function DiscoveryCheckpointCard({
 
       {questions.length > 0 && (
         <div className="mt-3 border-t border-hairline pt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+          <p className="eyebrow">
             Still unresolved
           </p>
           <ul className="mt-1 list-disc pl-5 text-sm text-ink-muted">
