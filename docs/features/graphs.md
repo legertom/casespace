@@ -2,8 +2,9 @@
 title: Pipeline drawings
 surface: /graphs
 audience: everyone
-updated: 2026-08-17
+updated: 2026-12-13
 code:
+  - src/components/program/program-nav.tsx
   - src/app/(app)/graphs/page.tsx
   - src/components/graphs/graph-gallery.tsx
   - src/components/graphs/specimens.tsx
@@ -17,6 +18,9 @@ code:
 The design review behind the pipeline chart on [the dashboard](dashboard.md),
 kept in the app rather than in a slide deck. Twenty-six drawings of the same
 seven counts:
+
+It is the **Pipeline drawings** tab of Program in the header, beside
+[Overview](dashboard.md) and [Goals](goals.md).
 
 | Group | Numbered | Count |
 |---|---|---|

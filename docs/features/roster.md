@@ -2,8 +2,9 @@
 title: The AI Leads roster
 surface: /roster
 audience: everyone
-updated: 2026-09-02
+updated: 2026-12-13
 code:
+  - src/server/showcase-queries.ts
   - src/app/(app)/roster/page.tsx
   - src/components/roster/roster-admin.tsx
   - src/db/schema.ts
@@ -15,6 +16,11 @@ code:
 # The AI Leads
 
 Who is contributing, by department and team. Open to everyone.
+
+Faces are each person's Google profile photo, saved when they sign in to
+CaseSpace (`users.image`); someone who hasn't signed in yet shows their
+initials. A photo is matched through the person's user account or the
+directory row it is linked to.
 
 ## What's on it
 

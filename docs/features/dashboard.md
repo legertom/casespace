@@ -1,9 +1,11 @@
 ---
-title: The dashboard
+title: Program (the dashboard)
 surface: /dashboard
 audience: everyone
-updated: 2026-10-30
+updated: 2026-12-13
 code:
+  - src/components/program/program-nav.tsx
+  - src/lib/pipeline-ramp.ts
   - src/app/(app)/dashboard/page.tsx
   - src/server/dashboard-queries.ts
   - src/db/scopes.ts
@@ -19,10 +21,16 @@ code:
   - src/lib/ready-to-confirm.ts
 ---
 
-# The dashboard
+# Program (the dashboard)
 
-The program scoreboard. Open to everyone — every number here is visible to
-every authenticated user.
+The program scoreboard — **Program** in the header. Open to everyone — every
+number here is visible to every authenticated user. Its tabs are Overview
+(this page), [Goals](goals.md) and [Pipeline drawings](graphs.md); each is
+still its own URL.
+
+Until December 2026 this was also the home page. [Home](home.md) is now the
+showcase of what the program has achieved, for the whole company; this page
+is where the program is run.
 
 **Every number on this page counts program records only.** Anyone at Clever
 can log a use case; records owned outside the AI Leads roster are community

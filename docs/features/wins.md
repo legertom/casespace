@@ -2,7 +2,7 @@
 title: Wins
 surface: /wins
 audience: admin
-updated: 2026-08-25
+updated: 2026-12-13
 code:
   - src/app/(app)/wins/page.tsx
   - src/server/wins-queries.ts
@@ -12,7 +12,10 @@ code:
 # Wins
 
 The end-of-year report: every confirmed win with the annual-ROI note behind
-it. **Admin-only** (`canViewWins`).
+it. **Admin-only** (`canViewWins`), and reached from the **Run the program**
+section of the menu under your name, not the header. The open, everyone-sees
+version of the same wins — hours and before → after, never the notes — is
+the [home page](home.md).
 
 ## Why this page is gated
 

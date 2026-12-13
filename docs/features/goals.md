@@ -2,8 +2,9 @@
 title: Goals and the adoption pulse
 surface: /goals
 audience: everyone
-updated: 2026-08-14
+updated: 2026-12-13
 code:
+  - src/components/program/program-nav.tsx
   - src/app/(app)/goals/page.tsx
   - src/components/goals/pulse-chart.tsx
   - src/components/goals/snapshot-form.tsx
@@ -12,7 +13,7 @@ code:
 
 # Goals
 
-The program's targets, and the adoption pulse behind them.
+The program's targets, and the adoption pulse behind them. It is the **Goals** tab of Program in the header, beside [Overview](dashboard.md) and [Pipeline drawings](graphs.md).
 
 ## Targets
 

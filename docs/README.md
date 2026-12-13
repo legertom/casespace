@@ -33,6 +33,7 @@ The rules everything else cites.
 | [Roles and permissions](concepts/roles-and-permissions.md) | Viewer / Employee / AI Lead / admin, the three read exceptions, the four deliberate ones |
 | [Taxonomy](concepts/taxonomy.md) | Departments, approaches, sources, ratings, link kinds |
 | [People, roster, and ELT](concepts/people-and-elt.md) | Directory vs users vs roster vs ELT allocation |
+| [Look and feel](concepts/look-and-feel.md) | Clever's palette and type, the building blocks, swapping in the real fonts |
 
 ## Features
 
@@ -40,8 +41,8 @@ One doc per surface.
 
 | Doc | Surface |
 |---|---|
-| [Home](features/home.md) | `/` |
-| [The dashboard](features/dashboard.md) | `/dashboard` |
+| [Home — the showcase](features/home.md) | `/` |
+| [Program (the dashboard)](features/dashboard.md) | `/dashboard` |
 | [Pipeline drawings](features/graphs.md) | `/graphs` |
 | [The casebook](features/casebook.md) | `/use-cases` |
 | [The record page](features/record.md) | `/use-cases/[id]` |

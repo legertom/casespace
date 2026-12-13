@@ -4,8 +4,11 @@ surface:
   - /use-cases/[id]
   - /use-cases/[id]/edit
 audience: everyone
-updated: 2026-12-04
+updated: 2026-12-13
 code:
+  - src/components/record/record-impact.tsx
+  - src/components/record/feature-toggle.tsx
+  - src/lib/showcase.ts
   - src/app/(app)/use-cases/[id]/page.tsx
   - src/app/(app)/use-cases/[id]/edit/page.tsx
   - src/components/record/record-header.tsx
@@ -97,6 +100,27 @@ The vocabulary here is program jargon; the record page explains it rather
 than assuming.
 
 ## Rules that surprise people
+
+**A confirmed record opens on its impact.** Under the title, a confirmed
+record shows a band: hours given back a year, the before → after, and how
+long the build took to pay back, plus its net-impact sentence. Every figure
+comes from the same structured fields the Success & ROI section shows in
+full, so the band and the section can never disagree. A record without a
+measured after-value shows no hours there.
+
+**A net-impact sentence with a dollar figure is withheld from open view.**
+Dollars stay off open pages. If the sentence mentions one, anyone who can't
+edit the record sees "withheld here" in its place — removed on the server,
+so the figure never reaches their browser — and the impact band leaves it
+out for everyone. People who can edit the record still see it, with a note
+asking them to reword it in hours; once they do, everyone sees it. Kate's
+annual-ROI note is unaffected: it was always admin-only and stays on
+[Wins](wins.md).
+
+**Feature on the home page is an admin switch, beside Counts toward the
+program.** It adds the record to the [home page](home.md) spotlight, after
+the ones already there; unticking removes it. It changes nothing about the
+record itself.
 
 **Scoring a record leaves a line in Activity; rewording it does not.** When
 the actual ROI arrives, changes, or is removed, Activity gets one line with

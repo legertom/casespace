@@ -2,8 +2,9 @@
 title: The casebook
 surface: /use-cases
 audience: everyone
-updated: 2026-10-30
+updated: 2026-12-13
 code:
+  - src/lib/showcase.ts
   - src/app/(app)/use-cases/page.tsx
   - src/server/use-case-queries.ts
   - src/lib/program-scope.ts
@@ -55,6 +56,11 @@ extraction model, which maps it onto the same URL params. A name the
 directory doesn't know is dropped and said out loud, never guessed.
 
 ## Rules that surprise people
+
+**Confirmed rows carry an hours chip; nothing else does.** "About N hours a
+year" appears only on confirmed records whose measured numbers compute it,
+rounded so it never claims single-hour precision. A confirmed outcome or
+revenue record has no chip — its win isn't hours.
 
 **The casebook defaults to the program, not to everything.** This is the one
 deliberate exception to "the casebook shows everything", and it is there

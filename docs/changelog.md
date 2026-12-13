@@ -44,6 +44,21 @@ in-app report it came from.
 
 ## 2026-12-13
 
+### CaseSpace has a new look, and opens on what Clever has achieved
+Requested by: Tom Leger
+
+CaseSpace now wears Clever's brand — navy, Clever Blue, and the orbit
+drawing from clever.com — and its name is spelled CaseSpace. The home page
+is now a showcase: how many AI workflows are documented and confirmed, who
+built them, and about how many hours a year they give back, with a
+spotlight on a few of them told as short stories, every other confirmed win,
+where AI is working across departments, and a wall of everyone credited.
+Each confirmed record now opens on its impact — hours given back, before →
+after, and payback — and shows the faces of the people who built it once
+they've signed in. The scoreboard you knew as the dashboard is under
+**Program** in the header, alongside Goals and the pipeline drawings, at the
+same addresses as before.
+
 ### Log a workflow that makes things faster, not just one that saves hours
 Requested by: Katie Clarkson
 
