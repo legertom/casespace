@@ -12,8 +12,15 @@ const DOT_CLASSES: Record<UcStatus, string> = {
 
 /** Status chip: colored dot + label, never color alone. */
 export function StatusBadge({ status }: { status: UcStatus }) {
+  const confirmed = status === "confirmed_positive_roi";
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-ink-muted">
+    <span
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[0.8125rem] font-medium ${
+        confirmed
+          ? "bg-highlight-wash text-highlight-deep"
+          : "bg-surface text-ink-muted ring-1 ring-inset ring-hairline"
+      }`}
+    >
       <span
         aria-hidden
         className={`size-2 rounded-full ${DOT_CLASSES[status]}`}
@@ -28,7 +35,7 @@ export function ConfirmedRoiBadge() {
   return (
     <span
       title="Kate confirmed measured, positive annual ROI — counts toward the 15 (and the 45)."
-      className="inline-flex items-center rounded-sm bg-st-confirmed px-1.5 py-0.5 text-xs font-semibold text-white"
+      className="inline-flex items-center rounded-full bg-st-confirmed px-2.5 py-0.5 text-xs font-semibold text-white"
     >
       Confirmed ROI
     </span>
@@ -45,7 +52,7 @@ export function ReadyToConfirmBadge() {
   return (
     <span
       title="Qualified, and its ROI checklist is complete. Nothing is left for the people on it to do — Kate decides whether it moves to Confirmed Positive ROI and counts toward the 15."
-      className="inline-flex items-center whitespace-nowrap rounded-sm border border-st-confirmed px-1.5 py-0.5 text-xs font-medium text-st-confirmed"
+      className="inline-flex items-center whitespace-nowrap rounded-full border border-st-confirmed px-2.5 py-0.5 text-xs font-medium text-st-confirmed"
     >
       Ready to confirm
     </span>
@@ -63,7 +70,7 @@ export function CommunityBadge() {
   return (
     <span
       title="Owned by someone outside the AI Leads roster. It lives in the casebook like any other record — it just doesn't count toward the 45 or the 15 unless an admin adds it to the program."
-      className="inline-flex items-center rounded-sm border border-hairline-strong px-1.5 py-0.5 text-xs text-ink-muted"
+      className="inline-flex items-center rounded-full border border-hairline-strong px-2.5 py-0.5 text-xs text-ink-muted"
     >
       Community
     </span>

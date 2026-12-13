@@ -7,6 +7,7 @@
  * The one that shipped lives in components/dashboard/program-dashboard.tsx.
  */
 import { STATUSES, STATUS_LABELS, STATUS_SHORT_LABELS } from "@/lib/domain";
+import { PALETTE } from "@/lib/palette";
 import { onRamp, PIPELINE_RAMP } from "@/lib/pipeline-ramp";
 import { cumulativeReach } from "@/lib/pipeline-shapes";
 import { maxRankDepth, queueRanks } from "@/lib/platform-queue";
@@ -20,14 +21,14 @@ const RAMP = STATUSES.map((s) => PIPELINE_RAMP[s]);
 const FULL = STATUSES.map((s) => STATUS_LABELS[s]);
 const SHORT = STATUSES.map((s) => STATUS_SHORT_LABELS[s]);
 
-const PAPER = "#faf8f3";
-const INK = "#22201c";
-const MUTED = "#5c564c";
-const FAINT = "#8b8377";
-const HAIR = "#e5ded1";
-const HAIR_STRONG = "#d4caba";
-const WASH = "#f6e9e1";
-const WASH_DEEP = "#eddac9";
+const PAPER = PALETTE.paper;
+const INK = PALETTE.ink;
+const MUTED = PALETTE.inkMuted;
+const FAINT = PALETTE.inkFaint;
+const HAIR = PALETTE.hairline;
+const HAIR_STRONG = PALETTE.hairlineStrong;
+const WASH = PALETTE.accentWash;
+const WASH_DEEP = "#d6e6ff";
 
 const VIEW_W = 600;
 const SLOT = (VIEW_W - 40) / 7;

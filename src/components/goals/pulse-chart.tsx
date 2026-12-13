@@ -11,6 +11,7 @@ import {
   YAxis,
 } from "recharts";
 import type { PulsePoint } from "@/server/goals-queries";
+import { PALETTE } from "@/lib/palette";
 
 interface Props {
   points: PulsePoint[];
@@ -38,18 +39,18 @@ export function PulseChart({ points, targetValue, unit, label }: Props) {
           data={points}
           margin={{ top: 12, right: 76, bottom: 0, left: -18 }}
         >
-          <CartesianGrid stroke="#e5ded1" strokeWidth={1} vertical={false} />
+          <CartesianGrid stroke={PALETTE.hairline} strokeWidth={1} vertical={false} />
           <XAxis
             dataKey="date"
             tickFormatter={fmtTick}
-            tick={{ fill: "#8b8377", fontSize: 12 }}
+            tick={{ fill: PALETTE.inkFaint, fontSize: 12 }}
             tickLine={false}
-            axisLine={{ stroke: "#d4caba" }}
+            axisLine={{ stroke: PALETTE.hairlineStrong }}
           />
           <YAxis
             domain={[lo, hi]}
             tickFormatter={(v: number) => `${v}%`}
-            tick={{ fill: "#8b8377", fontSize: 12 }}
+            tick={{ fill: PALETTE.inkFaint, fontSize: 12 }}
             tickLine={false}
             axisLine={false}
             width={54}
@@ -58,30 +59,30 @@ export function PulseChart({ points, targetValue, unit, label }: Props) {
             formatter={(value) => [`${value}${unit}`, label]}
             labelFormatter={(d) => fmtTick(String(d))}
             contentStyle={{
-              backgroundColor: "#fffdf9",
-              border: "1px solid #d4caba",
+              backgroundColor: PALETTE.paper,
+              border: `1px solid ${PALETTE.hairlineStrong}`,
               borderRadius: 6,
               fontSize: 13,
-              color: "#22201c",
+              color: PALETTE.ink,
             }}
           />
           <ReferenceLine
             y={targetValue}
-            stroke="#8b8377"
+            stroke={PALETTE.inkFaint}
             strokeDasharray="5 4"
             label={{
               value: `target ${targetValue}${unit}`,
               position: "right",
-              fill: "#5c564c",
+              fill: PALETTE.inkMuted,
               fontSize: 11,
             }}
           />
           <Line
             type="monotone"
             dataKey="value"
-            stroke="#9a4520"
+            stroke={PALETTE.accent}
             strokeWidth={2}
-            dot={{ r: 4, fill: "#9a4520", strokeWidth: 0 }}
+            dot={{ r: 4, fill: PALETTE.accent, strokeWidth: 0 }}
             activeDot={{ r: 5 }}
             isAnimationActive={false}
           />

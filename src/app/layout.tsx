@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { DM_Sans, Source_Serif_4 } from "next/font/google";
 import { PUBLIC_DESCRIPTION } from "@/lib/public-meta";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
+/*
+ * Clever's brand faces are ABC Arizona Mix (headlines) and Messina Sans
+ * (body), both licensed. These are the closest free stand-ins. To use the
+ * real ones, swap these two loaders for `next/font/local` pointing at the
+ * licensed files and keep the same `variable` names — nothing else in the
+ * app names a font. See docs/concepts/look-and-feel.md.
+ */
+const bodyFont = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-source-sans",
+  variable: "--font-body",
 });
 
-const sourceSerif = Source_Serif_4({
+const displayFont = Source_Serif_4({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-source-serif",
+  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
@@ -53,7 +60,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${sourceSans.variable} ${sourceSerif.variable}`}>
+      <body className={`${bodyFont.variable} ${displayFont.variable}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}

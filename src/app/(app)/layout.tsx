@@ -12,6 +12,9 @@ import { startViewAsAction, stopViewAsAction } from "@/server/actions-view-as";
 import { CoachLauncher } from "@/components/coach/coach-launcher";
 import { HoverMenu } from "@/components/hover-menu";
 import { NotificationBell } from "@/components/notifications/notification-bell";
+import { Avatar } from "@/components/ui/avatar";
+import { OrbitMark, Wordmark } from "@/components/ui/orbit";
+import { PrimaryNav } from "@/components/ui/primary-nav";
 
 export default async function AppLayout({
   children,
@@ -26,68 +29,41 @@ export default async function AppLayout({
     await signOut({ redirectTo: "/signin" });
   }
 
+  const adminLinks = [
+    canViewWins(user.role) && { href: "/wins", label: "Wins" },
+    canViewCoachLearnings(user.role) && { href: "/learnings", label: "Coach learnings" },
+    user.role === "admin" && { href: "/groups", label: "Saved groups" },
+    user.role === "admin" && { href: "/feedback", label: "Feedback" },
+    user.role === "admin" && { href: "/backup", label: "Backup" },
+  ].filter((x): x is { href: string; label: string } => !!x);
+
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
       >
         Skip to content
       </a>
-      <header className="border-b border-hairline bg-paper">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-          <div className="flex items-baseline gap-8">
-            <Link href="/" className="font-serif text-xl tracking-tight">
-              Casespace
+      <header className="sticky top-0 z-30 border-b border-hairline bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+        <div className="mx-auto flex h-16 max-w-6xl items-stretch justify-between gap-6 px-6">
+          <div className="flex items-stretch gap-6">
+            <Link href="/" className="flex items-center" aria-label="CaseSpace home">
+              <Wordmark />
             </Link>
-            <nav
-              aria-label="Primary"
-              className="hidden gap-5 text-sm text-ink-muted md:flex"
-            >
-              <Link href="/dashboard" className="hover:text-ink">
-                Dashboard
-              </Link>
-              <Link href="/use-cases" className="hover:text-ink">
-                Use cases
-              </Link>
-              <Link href="/goals" className="hover:text-ink">
-                Goals
-              </Link>
-              {canViewWins(user.role) && (
-                <Link href="/wins" className="hover:text-ink">
-                  Wins
-                </Link>
-              )}
-              {canViewCoachLearnings(user.role) && (
-                <Link href="/learnings" className="hover:text-ink">
-                  Learnings
-                </Link>
-              )}
-              <Link href="/roster" className="hover:text-ink">
-                AI Leads
-              </Link>
-              <Link href="/whats-new" className="hover:text-ink">
-                What&rsquo;s New
-              </Link>
-              <Link href="/docs" className="hover:text-ink">
-                Docs
-              </Link>
-            </nav>
+            <PrimaryNav variant="bar" />
           </div>
           <div className="flex items-center gap-3 md:gap-4">
             {canCreateUseCase(user.role) && (
-              <Link
-                href="/use-cases/new"
-                className="hidden rounded-md bg-accent px-3.5 py-1.5 text-sm text-white transition-colors hover:bg-accent-deep md:inline-block"
-              >
+              <Link href="/use-cases/new" className="btn-primary hidden md:inline-flex">
                 Log a use case
               </Link>
             )}
             <HoverMenu
-              className="relative md:hidden"
+              className="relative lg:hidden"
               triggerLabel="Open menu"
-              triggerClassName="flex cursor-pointer items-center justify-center rounded-md border border-hairline p-1.5 text-ink-muted hover:text-ink"
-              panelClassName="absolute right-0 z-20 mt-2 w-52 rounded-md border border-hairline bg-surface p-3 shadow-sm"
+              triggerClassName="flex cursor-pointer items-center justify-center rounded-md border border-hairline p-2 text-ink-muted hover:text-ink"
+              panelClassName="absolute right-0 z-40 mt-2 w-60 rounded-lg border border-hairline bg-paper p-3 shadow-lift"
               trigger={
                 <svg
                   aria-hidden
@@ -103,44 +79,9 @@ export default async function AppLayout({
               }
             >
               <div>
-                <nav
-                  aria-label="Primary"
-                  className="flex flex-col text-sm text-ink-muted"
-                >
-                  <Link href="/dashboard" className="py-1.5 hover:text-ink">
-                    Dashboard
-                  </Link>
-                  <Link href="/use-cases" className="py-1.5 hover:text-ink">
-                    Use cases
-                  </Link>
-                  <Link href="/goals" className="py-1.5 hover:text-ink">
-                    Goals
-                  </Link>
-                  {canViewWins(user.role) && (
-                    <Link href="/wins" className="py-1.5 hover:text-ink">
-                      Wins
-                    </Link>
-                  )}
-                  {canViewCoachLearnings(user.role) && (
-                    <Link href="/learnings" className="py-1.5 hover:text-ink">
-                      Learnings
-                    </Link>
-                  )}
-                  <Link href="/roster" className="py-1.5 hover:text-ink">
-                    AI Leads
-                  </Link>
-                  <Link href="/whats-new" className="py-1.5 hover:text-ink">
-                    What&rsquo;s New
-                  </Link>
-                  <Link href="/docs" className="py-1.5 hover:text-ink">
-                    Docs
-                  </Link>
-                </nav>
+                <PrimaryNav variant="stack" />
                 {canCreateUseCase(user.role) && (
-                  <Link
-                    href="/use-cases/new"
-                    className="mt-2 block rounded-md bg-accent px-3 py-1.5 text-center text-sm text-white transition-colors hover:bg-accent-deep"
-                  >
+                  <Link href="/use-cases/new" className="btn-primary mt-3 w-full md:hidden">
                     Log a use case
                   </Link>
                 )}
@@ -156,22 +97,36 @@ export default async function AppLayout({
             <HoverMenu
               className="relative"
               href="/people/me"
-              trigger={user.name}
-              triggerClassName="block text-sm text-ink-muted hover:text-ink"
-              panelClassName="absolute right-0 z-20 mt-2 w-56 rounded-md border border-hairline bg-surface p-3 shadow-sm"
+              trigger={
+                <span className="flex items-center gap-2">
+                  <Avatar name={user.name} image={user.image} size="sm" />
+                  <span className="hidden xl:inline">{user.name}</span>
+                </span>
+              }
+              triggerClassName="block text-sm font-medium text-ink-muted hover:text-ink"
+              panelClassName="absolute right-0 z-40 mt-2 w-64 rounded-lg border border-hairline bg-paper p-4 shadow-lift"
             >
               <div>
-                <p className="truncate text-sm">{user.primaryEmail}</p>
-                <p className="mt-0.5 text-xs uppercase tracking-wide text-ink-faint">
+                <p className="truncate text-sm font-medium">{user.name}</p>
+                <p className="truncate text-sm text-ink-muted">{user.primaryEmail}</p>
+                <p className="eyebrow mt-1">
                   {user.viewingAs
                     ? `${user.realRole} · viewing as ${VIEW_AS_LABELS[user.viewingAs]}`
                     : user.role}
                 </p>
+                {adminLinks.length > 0 && (
+                  <div className="mt-3 border-t border-hairline pt-3 text-sm">
+                    <p className="eyebrow">Run the program</p>
+                    {adminLinks.map((l) => (
+                      <Link key={l.href} href={l.href} className="block py-1 hover:text-accent">
+                        {l.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
                 {isRealAdmin && (
                   <div className="mt-3 border-t border-hairline pt-3 text-sm">
-                    <p className="text-xs uppercase tracking-wide text-ink-faint">
-                      View as
-                    </p>
+                    <p className="eyebrow">View as</p>
                     {VIEW_AS_ROLES.map((r) => (
                       <form key={r} action={startViewAsAction.bind(null, r)}>
                         <button
@@ -203,13 +158,6 @@ export default async function AppLayout({
                   <Link href="/profile" className="block py-1 hover:text-accent">
                     MCP &amp; API
                   </Link>
-                  {user.role === "admin" && (
-                    <>
-                      <Link href="/groups" className="block py-1 hover:text-accent">Saved groups</Link>
-                      <Link href="/feedback" className="block py-1 hover:text-accent">Feedback</Link>
-                      <Link href="/backup" className="block py-1 hover:text-accent">Backup</Link>
-                    </>
-                  )}
                   <form action={doSignOut}>
                     <button type="submit" className="py-1 hover:text-accent">
                       Sign out
@@ -222,8 +170,8 @@ export default async function AppLayout({
         </div>
       </header>
       {user.viewingAs && (
-        <div className="border-b border-hairline bg-accent-wash">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-2 text-sm text-accent-deep">
+        <div className="border-b border-hairline bg-highlight-wash">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-2 text-sm text-ink">
             <p>
               Previewing as <strong>{VIEW_AS_PROSE[user.viewingAs]}</strong> —
               writes and admin surfaces are restricted to match.
@@ -236,7 +184,26 @@ export default async function AppLayout({
           </div>
         </div>
       )}
-      <main id="main" className="mx-auto max-w-6xl px-6 py-10">{children}</main>
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-6 py-10 md:py-12">
+        {children}
+      </main>
+      <footer className="border-t border-hairline bg-surface">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-6 text-sm text-ink-muted">
+          <p className="flex items-center gap-2">
+            <OrbitMark className="size-5" />
+            <span>
+              <span className="font-medium text-ink">CaseSpace</span> · Clever&rsquo;s
+              casebook of AI workflows
+            </span>
+          </p>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/use-cases" className="hover:text-ink">Use cases</Link>
+            <Link href="/dashboard" className="hover:text-ink">Program</Link>
+            <Link href="/whats-new" className="hover:text-ink">What&rsquo;s New</Link>
+            <Link href="/docs" className="hover:text-ink">Docs</Link>
+          </nav>
+        </div>
+      </footer>
       {aiConfigured() && <CoachLauncher />}
     </div>
   );

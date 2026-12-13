@@ -5,6 +5,7 @@ import {
   STATUS_LABELS,
   type UcStatus,
 } from "@/lib/domain";
+import { PALETTE } from "@/lib/palette";
 import { PIPELINE_RAMP } from "@/lib/pipeline-ramp";
 import { cumulativeReach } from "@/lib/pipeline-shapes";
 
@@ -30,11 +31,11 @@ const DESC_X = 590;
  */
 const VIEW_W = 1040;
 
-const HAIR = "#e5ded1";
-const INK = "#22201c";
-const MUTED = "#5c564c";
-const FAINT = "#8b8377";
-const FLAG = "#8f6a1e";
+const HAIR = PALETTE.hairline;
+const INK = PALETTE.ink;
+const MUTED = PALETTE.inkMuted;
+const FAINT = PALETTE.inkFaint;
+const FLAG = PALETTE.flag;
 
 /** Below this, a step is worth noticing rather than glancing past. */
 const WEAK_STEP = 60;

@@ -7,6 +7,7 @@
  * computed from a snapshot, not from the transitions in `status_changes`.
  */
 import { STATUSES, STATUS_LABELS, STATUS_SHORT_LABELS, TARGET_DOCUMENTED, TARGET_ROI } from "@/lib/domain";
+import { PALETTE } from "@/lib/palette";
 import { onRamp } from "@/lib/pipeline-ramp";
 import { cumulativeReach } from "@/lib/pipeline-shapes";
 import { maxRankDepth, queueRanks } from "@/lib/platform-queue";
@@ -29,8 +30,8 @@ import {
 
 const FULL = STATUSES.map((s) => STATUS_LABELS[s]);
 const SHORT = STATUSES.map((s) => STATUS_SHORT_LABELS[s]);
-const STRONG = "#d4caba";
-const FLAG = "#8f6a1e";
+const STRONG = PALETTE.hairlineStrong;
+const FLAG = PALETTE.flag;
 
 /** Step conversion into each stage, or null for the stage records enter at. */
 function steps(reach: number[]): (number | null)[] {

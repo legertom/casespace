@@ -9,6 +9,7 @@
  * nobody reads an illustrative figure as a measurement.
  */
 import { STATUSES } from "@/lib/domain";
+import { PALETTE } from "@/lib/palette";
 import { onRamp } from "@/lib/pipeline-ramp";
 import { queueRanks, maxRankDepth } from "@/lib/platform-queue";
 import {
@@ -33,7 +34,7 @@ import {
 
 /** How long a record has stood where it is. Three buckets, not a gradient —
  *  "stale" is already a defined thing in the program (21 days). */
-const DWELL = ["#ded6c7", "#b08a5a", "#8f6a1e"];
+const DWELL = [PALETTE.hairline, "#c9a14e", PALETTE.flag];
 const DWELL_LABEL = ["under a week", "one to three weeks", "over 21 days"];
 
 /**
@@ -354,7 +355,7 @@ export function ArrivalsDepartures({ n }: SpecimenProps) {
             <text x={cx} y={mid - up - 5} fontSize={11} fill={MUTED} textAnchor="middle" className="tabular-nums">
               {inFlow[i]}
             </text>
-            <text x={cx} y={mid + down + 12} fontSize={11} fill={stuck ? "#8f6a1e" : MUTED} textAnchor="middle" className="tabular-nums">
+            <text x={cx} y={mid + down + 12} fontSize={11} fill={stuck ? PALETTE.flag : MUTED} textAnchor="middle" className="tabular-nums">
               {outFlow[i]}
             </text>
             <text x={cx} y={mid + arm + 32} fontSize={10.5} fill={MUTED} textAnchor="middle">
