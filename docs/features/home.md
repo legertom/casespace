@@ -10,6 +10,7 @@ code:
   - src/server/actions-showcase.ts
   - src/components/showcase/showcase-cards.tsx
   - src/components/record/feature-toggle.tsx
+  - src/components/dashboard/pipeline-conversion.tsx
 ---
 
 # Home
@@ -37,8 +38,10 @@ heard about the program at an all-hands should land too. Running the program
   department.
 - **The people behind it.** Everyone credited on a documented workflow, with
   their photo once they have signed in to CaseSpace.
-- **What's coming.** How many records are in testing, being built, and in
-  discovery, with a link to Program.
+- **The pipeline.** The funnel from Program: every workflow in the program,
+  how many reached each stage or beyond, the step conversion between stages,
+  and the dashed Qualified gate. Each stage opens the casebook filtered to it,
+  with a link to the rest of Program.
 - **Your use cases**, if you can log one (admins skip this; they run the
   program from Program), and a call to log a new one.
 
@@ -97,6 +100,9 @@ do.
 the home page *was* the dashboard. It became the showcase because the people
 most likely to arrive are the whole company, not the people running the
 program; the dashboard moved one click away under Program, at the same URL.
+The one drawing they still share is the pipeline funnel: the home page renders
+the dashboard's own component from the same counts, so the two can never
+disagree — change the funnel and both pages change.
 
 ## Related
 

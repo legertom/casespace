@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/current-user";
 import { identityForUser } from "@/server/identity";
 import { listUseCases } from "@/server/use-case-queries";
 import { getProgramCounts } from "@/server/dashboard-queries";
+import { PipelineConversion } from "@/components/dashboard/pipeline-conversion";
 import { getFeaturedIds, getShowcaseRecords } from "@/server/showcase-queries";
 import { CommunityBadge, StatusBadge } from "@/components/status-badge";
 import { canCreateUseCase, canManageProgram } from "@/lib/permissions";
@@ -57,10 +58,6 @@ export default async function Home() {
   const people = peopleBehind(documented);
   const departments = departmentsAtWork(documented);
   const maxDept = Math.max(1, ...departments.map((d) => d.documented));
-
-  const building =
-    counts.byStatus.approved_by_fl + counts.byStatus.under_construction;
-  const testing = counts.byStatus.in_testing + counts.byStatus.launched;
 
   // Your own records, for anyone who can log one; admins run the program
   // from /dashboard and skip the fetch. Deliberately unscoped by program:
@@ -248,11 +245,11 @@ export default async function Home() {
         </Section>
       )}
 
-      {/* What's coming */}
+      {/* The pipeline: the Program dashboard's funnel, the same component */}
       <Section
-        eyebrow="On the way"
-        title="What's coming"
-        description="Workflows logged and moving toward documented."
+        eyebrow="The pipeline"
+        title="From idea to proven ROI"
+        description={`All ${counts.total} workflows in the program, by how far they have come. Click a stage to see its records.`}
         action={
           <Link
             href="/dashboard"
@@ -262,11 +259,14 @@ export default async function Home() {
           </Link>
         }
       >
-        <div className="grid gap-5 sm:grid-cols-3">
-          <ComingTile n={testing} label="In testing or launched" href="/use-cases?status=in_testing" />
-          <ComingTile n={building} label="Approved or being built" href="/use-cases?status=under_construction" />
-          <ComingTile n={counts.byStatus.in_discovery} label="In discovery" href="/use-cases?status=in_discovery" />
+        <div className="card p-5 md:p-6">
+          <PipelineConversion byStatus={counts.byStatus} />
         </div>
+        <p className="mt-4 max-w-prose text-sm leading-relaxed text-ink-muted">
+          The dashed line is the Qualified gate. Only Kate moves a record across
+          it — the last two stages are hers to set, and they are the two the
+          program counts.
+        </p>
       </Section>
 
       {/* Yours */}
@@ -366,19 +366,3 @@ function GoalBar({
   );
 }
 
-function ComingTile({
-  n,
-  label,
-  href,
-}: {
-  n: number;
-  label: string;
-  href: string;
-}) {
-  return (
-    <Link href={href} className="card block p-6 transition-shadow hover:shadow-lift">
-      <p className="font-serif text-4xl leading-none tabular-nums text-ink">{n}</p>
-      <p className="mt-2 text-sm text-ink-muted">{label}</p>
-    </Link>
-  );
-}

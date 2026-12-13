@@ -62,7 +62,8 @@ drawing from clever.com — and its name is spelled CaseSpace. The home page
 is now a showcase: how many AI workflows are documented and confirmed, who
 built them, and about how many hours a year they give back, with a
 spotlight on a few of them told as short stories, every other confirmed win,
-where AI is working across departments, and a wall of everyone credited.
+where AI is working across departments, a wall of everyone credited, and
+the pipeline funnel showing how far every workflow has come.
 Each confirmed record now opens on its impact — hours given back, before →
 after, and payback — and shows the faces of the people who built it once
 they've signed in. The scoreboard you knew as the dashboard is under
