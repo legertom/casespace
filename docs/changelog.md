@@ -42,9 +42,10 @@ in-app report it came from.
 
 ---
 
-## 2026-12-04
+## 2026-12-13
 
 ### Log a workflow that makes things faster, not just one that saves hours
+Requested by: Katie Clarkson
 
 If your workflow's win is that something takes less time end to end — an
 IDM case that used to stay open 5.5 days now closes in 2 — you can log it as
