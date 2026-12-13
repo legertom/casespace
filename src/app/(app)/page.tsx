@@ -118,7 +118,7 @@ export default async function Home() {
             )}
           </div>
 
-          <div className="mt-10 grid max-w-lg grid-cols-2 gap-6 border-t border-hairline-strong/60 pt-6">
+          <div className="mt-10 grid max-w-lg grid-cols-1 gap-5 border-t border-hairline-strong/60 pt-6 sm:grid-cols-2 sm:gap-6">
             <GoalBar
               label="Documented"
               value={counts.documented}
@@ -350,9 +350,9 @@ function GoalBar({
   const pct = Math.min(1, value / target) * 100;
   return (
     <div>
-      <p className="flex items-baseline justify-between text-sm">
+      <p className="flex items-baseline justify-between gap-3 text-sm">
         <span className="font-medium text-ink">{label}</span>
-        <span className="tabular-nums text-ink-muted">
+        <span className="shrink-0 tabular-nums text-ink-muted">
           {value} of {target}
         </span>
       </p>

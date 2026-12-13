@@ -287,7 +287,11 @@ export default async function UseCasesPage({
                     <span className="text-xs text-ink-faint">
                       {[
                         uc.department ? DEPARTMENT_LABELS[uc.department] : null,
-                        uc.teamName,
+                        // A team named after its department would read twice.
+                        uc.department &&
+                        uc.teamName === DEPARTMENT_LABELS[uc.department]
+                          ? null
+                          : uc.teamName,
                         uc.authors.length
                           ? `by ${listNames(uc.authors.map((a) => a.displayName))}`
                           : null,
