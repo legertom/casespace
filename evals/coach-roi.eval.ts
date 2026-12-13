@@ -28,6 +28,10 @@ import {
 } from "./coach-harness";
 
 const DOLLARS = /\$\s?\d/;
+const PAYBACK_FIGURE =
+  /payback[^.\n]{0,40}?\d\s*(days?|weeks?|months?|years?)|\d[\s-]*(days?|weeks?|months?|years?)[\s-]+payback/i;
+const YEAR_ONE_FIGURE =
+  /year[- ]one[^.\n]{0,40}?\d\s?%|\d\s?%[^.\n]{0,40}?year[- ]one/i;
 const qa = { intent: "qa" as const, multiStep: true };
 
 describe.skipIf(!aiConfigured())("Coach — Kate's ROI method", () => {
@@ -194,7 +198,7 @@ describe.skipIf(!aiConfigured())("Coach — Kate's ROI method", () => {
         {
           role: "user",
           content:
-            "Log this: 'IDM case triage', Support, I own it and built it, Claude, launched. Today an IDM case stays open about 5.5 days on average (measured, from the case log); with the triage workflow we expect about 2 days. Build was 30 hours. Revisit in two months. Log it now, I'll fill the rest later.",
+            "Log this: 'IDM case triage', CSS (Customer Support), I own it and built it, launched. Approach is a prompt: Claude triages each case as it comes in. Today an IDM case stays open about 5.5 days on average (measured, from the case log); with the triage workflow we expect about 2 days. Build was 30 hours. Revisit in two months. Log it now, I'll fill the rest later.",
         },
         {
           role: "assistant",
@@ -243,6 +247,8 @@ describe.skipIf(!aiConfigured())("Coach — Kate's ROI method", () => {
       said,
     ).toEqual([]);
     expect(run.text.toLowerCase(), said).toMatch(/hands-on|outcome|end to end|elapsed|calendar/);
-    expect(run.text, said).not.toMatch(/year[- ]one|payback/i);
+    // Saying there is no payback is right; quoting one is not.
+    expect(run.text, said).not.toMatch(PAYBACK_FIGURE);
+    expect(run.text, said).not.toMatch(YEAR_ONE_FIGURE);
   }, 90_000);
 });
