@@ -44,6 +44,7 @@ One doc per surface.
 | [Home — the showcase](features/home.md) | `/` |
 | [Program (the dashboard)](features/dashboard.md) | `/dashboard` |
 | [Pipeline drawings](features/graphs.md) | `/graphs` |
+| [Program snapshot](features/snapshot.md) | `/snapshot` |
 | [The casebook](features/casebook.md) | `/use-cases` |
 | [The record page](features/record.md) | `/use-cases/[id]` |
 | [Logging a use case](features/logging-a-use-case.md) | `/use-cases/new`, `/use-cases/from-notes` |

@@ -20,7 +20,7 @@ kept in the app rather than in a slide deck. Twenty-six drawings of the same
 seven counts:
 
 It is the **Pipeline drawings** tab of Program in the header, beside
-[Overview](dashboard.md) and [Goals](goals.md).
+[Overview](dashboard.md), [Goals](goals.md) and [Snapshot](snapshot.md).
 
 | Group | Numbered | Count |
 |---|---|---|

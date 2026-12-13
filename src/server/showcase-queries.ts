@@ -7,7 +7,7 @@ import {
   parseFeatured,
   type ShowcaseRecord,
 } from "@/lib/showcase";
-import { listUseCases } from "./use-case-queries";
+import { listUseCases, type UseCaseRow } from "./use-case-queries";
 
 /** The admin's featured list, in their order. Empty until someone picks. */
 export async function getFeaturedIds(): Promise<string[]> {
@@ -32,7 +32,15 @@ export async function getShowcaseRecords(): Promise<ShowcaseRecord[]> {
 
   const photoOf = await authorPhotos(rows.flatMap((r) => r.authors));
 
-  return rows.map((r) => ({
+  return rows.map((r) => toShowcaseRecord(r, photoOf));
+}
+
+/** One record row, shaped for the showcase. Shared with the program snapshot. */
+export function toShowcaseRecord(
+  r: UseCaseRow,
+  photoOf: (a: Credited) => string | null,
+): ShowcaseRecord {
+  return {
     id: r.id,
     title: r.title,
     description: r.description,
@@ -57,7 +65,7 @@ export async function getShowcaseRecords(): Promise<ShowcaseRecord[]> {
       userId: a.userId,
       image: photoOf(a),
     })),
-  }));
+  };
 }
 
 type Credited = { userId: string | null; personId: string | null };

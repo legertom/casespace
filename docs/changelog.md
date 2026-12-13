@@ -44,6 +44,19 @@ in-app report it came from.
 
 ## 2026-12-13
 
+### Every program number on one page, ready to copy
+Requested by: Tom Leger
+
+Program has a new **Snapshot** tab. It puts every number the program has
+right now on one page: documented and confirmed workflows against the goal,
+hours a year given back, the people and departments behind them, what is
+waiting on Kate, every confirmed win with its before and after, and what is
+still on its way. One button, **Copy it all as text**, copies all of it
+with each workflow's story, links and the AI Leads, so you can paste it
+into a slide deck, a status doc, or an AI assistant that can't open
+CaseSpace itself. It says what time it was taken, because the numbers move
+every day while AI Leads add their results.
+
 ### Launch your workflow, then score its ROI, with one big button
 Requested by: Tom Leger
 

@@ -25,8 +25,8 @@ code:
 
 The program scoreboard — **Program** in the header. Open to everyone — every
 number here is visible to every authenticated user. Its tabs are Overview
-(this page), [Goals](goals.md) and [Pipeline drawings](graphs.md); each is
-still its own URL.
+(this page), [Goals](goals.md), [Pipeline drawings](graphs.md) and
+[Snapshot](snapshot.md); each is still its own URL.
 
 Until December 2026 this was also the home page. [Home](home.md) is now the
 showcase of what the program has achieved, for the whole company; this page

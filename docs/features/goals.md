@@ -13,7 +13,7 @@ code:
 
 # Goals
 
-The program's targets, and the adoption pulse behind them. It is the **Goals** tab of Program in the header, beside [Overview](dashboard.md) and [Pipeline drawings](graphs.md).
+The program's targets, and the adoption pulse behind them. It is the **Goals** tab of Program in the header, beside [Overview](dashboard.md), [Pipeline drawings](graphs.md) and [Snapshot](snapshot.md).
 
 ## Targets
 

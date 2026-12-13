@@ -11,7 +11,7 @@ import { usePathname } from "next/navigation";
 export const PRIMARY_NAV: { href: string; label: string; match: string[] }[] = [
   { href: "/", label: "Home", match: ["/"] },
   { href: "/use-cases", label: "Use cases", match: ["/use-cases"] },
-  { href: "/dashboard", label: "Program", match: ["/dashboard", "/goals", "/graphs"] },
+  { href: "/dashboard", label: "Program", match: ["/dashboard", "/goals", "/graphs", "/snapshot"] },
   { href: "/roster", label: "AI Leads", match: ["/roster", "/people"] },
   { href: "/whats-new", label: "What’s New", match: ["/whats-new"] },
   { href: "/docs", label: "Docs", match: ["/docs"] },

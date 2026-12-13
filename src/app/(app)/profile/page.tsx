@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/db/client";
@@ -7,17 +6,9 @@ import { requireUser } from "@/lib/current-user";
 import { fmtDate } from "@/lib/format";
 import { PatManager } from "@/components/profile/pat-manager";
 import { PageHeader } from "@/components/ui/page-header";
+import { appOrigin } from "@/server/app-origin";
 
 export const metadata = { title: "MCP & API" };
-
-/** The deployment's origin, from the request — NEXT_PUBLIC_APP_URL overrides. */
-async function appOrigin(): Promise<string> {
-  if (process.env.NEXT_PUBLIC_APP_URL) return process.env.NEXT_PUBLIC_APP_URL;
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
-  const proto = h.get("x-forwarded-proto") ?? "http";
-  return `${proto}://${host}`;
-}
 
 export default async function ProfilePage() {
   const user = await requireUser();

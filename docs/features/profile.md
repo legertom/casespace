@@ -2,9 +2,10 @@
 title: MCP & API
 surface: /profile
 audience: everyone
-updated: 2026-09-02
+updated: 2026-12-13
 code:
   - src/app/(app)/profile/page.tsx
+  - src/server/app-origin.ts
   - src/components/profile/pat-manager.tsx
   - src/server/actions-pats.ts
   - src/server/pat.ts
