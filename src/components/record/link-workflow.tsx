@@ -72,7 +72,7 @@ export function LinkWorkflow({ useCaseId, candidates, linkedIds }: Props) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-4 rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-surface"
+        className="btn-secondary mt-4 px-3.5 py-1.5"
       >
         Link a workflow
       </button>
@@ -80,14 +80,14 @@ export function LinkWorkflow({ useCaseId, candidates, linkedIds }: Props) {
   }
 
   return (
-    <div className="mt-4 max-w-prose rounded-md border border-hairline bg-surface p-4">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
+    <div className="mt-4 max-w-prose rounded-lg border border-hairline bg-surface p-4">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-ink">
         <span>This workflow</span>
         <select
           aria-label="How the two are related"
           value={kind}
           onChange={(e) => setKind(e.target.value as LinkKind)}
-          className="rounded-md border border-hairline-strong bg-paper px-2 py-1.5 text-sm"
+          className="rounded-md border border-hairline-strong bg-paper px-2 py-1.5 text-sm focus:border-accent"
         >
           {LINK_KINDS.map((k) => (
             <option key={k} value={k}>
@@ -116,13 +116,13 @@ export function LinkWorkflow({ useCaseId, candidates, linkedIds }: Props) {
             setPicked(null);
             setQuery(e.target.value);
           }}
-          className="w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm"
+          className="w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm placeholder:text-ink-faint focus:border-accent"
         />
         {!picked && matches.length > 0 && (
           <ul
             id={listId}
             role="listbox"
-            className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-hairline bg-paper shadow-lift"
+            className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-hairline bg-paper py-1 shadow-lift"
           >
             {matches.map((c) => (
               <li key={c.id} role="option" aria-selected={false}>
@@ -133,7 +133,7 @@ export function LinkWorkflow({ useCaseId, candidates, linkedIds }: Props) {
                     setPicked(c);
                     setQuery("");
                   }}
-                  className="flex w-full items-baseline justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-accent-wash"
+                  className="flex w-full items-baseline justify-between gap-3 px-3 py-2 text-left text-sm text-ink hover:bg-accent-wash"
                 >
                   <span className="truncate">{c.title}</span>
                   <span className="shrink-0 text-xs text-ink-faint">
@@ -158,14 +158,14 @@ export function LinkWorkflow({ useCaseId, candidates, linkedIds }: Props) {
           type="button"
           onClick={submit}
           disabled={!picked || pending}
-          className="rounded-md bg-ink px-3 py-1.5 text-sm text-paper hover:bg-ink/85 disabled:opacity-60"
+          className="btn-primary px-3.5 py-1.5 disabled:opacity-60"
         >
           {pending ? "Linking…" : "Link"}
         </button>
         <button
           type="button"
           onClick={reset}
-          className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-paper"
+          className="btn-secondary px-3.5 py-1.5"
         >
           Cancel
         </button>
@@ -193,7 +193,7 @@ export function UnlinkButton({ id, title }: { id: string; title: string }) {
           })
         }
         aria-label={`Unlink ${title}`}
-        className="text-xs text-ink-faint underline-offset-2 hover:text-accent hover:underline disabled:opacity-60"
+        className="text-xs text-ink-faint underline-offset-2 hover:text-flag hover:underline disabled:opacity-60"
       >
         {pending ? "Removing…" : "Unlink"}
       </button>

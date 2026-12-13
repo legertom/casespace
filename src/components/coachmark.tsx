@@ -58,18 +58,18 @@ export function Coachmark({
       {showing && (
         <div
           role="note"
-          className="absolute right-0 top-full z-10 mt-2 flex w-max max-w-64 items-start gap-2 rounded-md border border-accent/30 bg-accent-wash px-3 py-2 text-sm text-accent-deep shadow-sm"
+          className="absolute right-0 top-full z-10 mt-2.5 flex w-max max-w-64 items-start gap-2 rounded-lg border border-accent/25 bg-wash px-3.5 py-2.5 text-sm leading-snug text-ink shadow-lift"
         >
           <span
             aria-hidden
-            className="absolute -top-1.5 right-6 size-3 rotate-45 border-l border-t border-accent/30 bg-accent-wash"
+            className="absolute -top-1.5 right-6 size-3 rotate-45 rounded-tl-[2px] border-l border-t border-accent/25 bg-wash"
           />
           <span className="relative">{note}</span>
           <button
             type="button"
             onClick={dismiss}
             aria-label="Dismiss hint"
-            className="relative -mr-1 -mt-0.5 px-1 text-base leading-none text-accent-deep/60 hover:text-accent-deep"
+            className="relative -mr-1.5 -mt-1 rounded-md px-1.5 py-0.5 text-base leading-none text-accent-deep/70 hover:bg-paper hover:text-accent-deep"
           >
             ×
           </button>

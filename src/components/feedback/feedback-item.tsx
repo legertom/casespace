@@ -21,12 +21,12 @@ export function FeedbackItem({ item }: { item: Item }) {
   const resolved = !!item.resolvedAt;
 
   return (
-    <li
-      className={`card p-4 ${resolved ? "opacity-60" : ""}`}
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <li className={`card p-5 ${resolved ? "bg-surface shadow-none" : ""}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-ink-faint">
-          {item.reporterName ?? "Someone"} · {item.createdAt}
+          <span className="font-medium text-ink-muted">
+            {item.reporterName ?? "Someone"}
+          </span> · {item.createdAt}
           {item.path && <span> · {item.path}</span>}
           {item.errorRef && <span> · ref {item.errorRef}</span>}
         </p>
@@ -39,16 +39,16 @@ export function FeedbackItem({ item }: { item: Item }) {
               router.refresh();
             })
           }
-          className="rounded-md border border-hairline-strong px-2.5 py-1 text-xs hover:bg-paper disabled:opacity-60"
+          className="btn-secondary px-3 py-1 text-xs disabled:opacity-60"
         >
           {resolved ? "Reopen" : "Mark resolved"}
         </button>
       </div>
-      <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">
+      <p className={`mt-2 whitespace-pre-line text-sm leading-relaxed ${resolved ? "text-ink-muted" : "text-ink"}`}>
         {item.message}
       </p>
       {item.errorDetail && (
-        <p className="mt-2 break-words font-mono text-xs text-ink-muted">
+        <p className="mt-3 break-words rounded-md border border-hairline bg-surface px-3 py-2 font-mono text-xs text-ink-muted">
           {item.errorDetail}
         </p>
       )}

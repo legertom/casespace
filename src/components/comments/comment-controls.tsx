@@ -105,14 +105,14 @@ export function CommentControls({
               type="button"
               onClick={save}
               disabled={pending || !draft.trim()}
-              className="rounded-md bg-ink px-3 py-1.5 text-sm text-paper hover:bg-ink/85 disabled:opacity-60"
+              className="btn-primary px-3.5 py-1.5 disabled:opacity-60"
             >
               {pending ? "Saving…" : "Save"}
             </button>
             <button
               type="button"
               onClick={discard}
-              className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm"
+              className="btn-secondary px-3.5 py-1.5"
             >
               Cancel
             </button>
@@ -123,12 +123,12 @@ export function CommentControls({
       )}
 
       {!editing && (
-        <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-ink-faint">
+        <div className="mt-1.5 flex flex-wrap items-center gap-4 text-xs font-medium text-ink-faint">
           {canReply && !replying && (
             <button
               type="button"
               onClick={() => setReplying(true)}
-              className="underline-offset-2 hover:text-accent hover:underline"
+              className="underline-offset-2 hover:text-accent-deep hover:underline"
             >
               Reply
             </button>
@@ -141,27 +141,27 @@ export function CommentControls({
                 setDrafted(mentioned);
                 setEditing(true);
               }}
-              className="underline-offset-2 hover:text-accent hover:underline"
+              className="underline-offset-2 hover:text-accent-deep hover:underline"
             >
               Edit
             </button>
           )}
           {canDelete &&
             (confirming ? (
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex items-center gap-2 text-ink-muted">
                 Remove it?
                 <button
                   type="button"
                   onClick={remove}
                   disabled={pending}
-                  className="underline underline-offset-2 hover:text-accent disabled:opacity-60"
+                  className="underline underline-offset-2 hover:text-accent-deep disabled:opacity-60"
                 >
                   {pending ? "Removing…" : "Yes"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirming(false)}
-                  className="underline underline-offset-2 hover:text-accent"
+                  className="underline underline-offset-2 hover:text-accent-deep"
                 >
                   Keep
                 </button>
@@ -170,7 +170,7 @@ export function CommentControls({
               <button
                 type="button"
                 onClick={() => setConfirming(true)}
-                className="underline-offset-2 hover:text-accent hover:underline"
+                className="underline-offset-2 hover:text-accent-deep hover:underline"
               >
                 Remove
               </button>

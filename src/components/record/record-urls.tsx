@@ -23,28 +23,28 @@ export function RecordUrls({
 
   return (
     <section id="where">
-      <h2 className="font-serif text-2xl tracking-tight">Where to find it</h2>
+      <h2 className="font-serif text-2xl leading-tight tracking-tight text-ink md:text-[1.75rem]">Where to find it</h2>
 
       {safe.length === 0 ? (
-        <p className="mt-3 max-w-prose text-sm text-ink-muted">
+        <p className="mt-3 max-w-prose text-sm leading-relaxed text-ink-muted">
           No links yet. Point at the live tool, the repo, or the Claude
           artifact, so the next person can see it rather than read about it.
         </p>
       ) : (
-        <ul className="mt-4 max-w-prose space-y-1.5">
+        <ul className="card mt-4 max-w-prose divide-y divide-hairline">
           {safe.map((u) => (
             <li
               key={u.id}
-              className="flex flex-wrap items-baseline gap-x-3 text-sm"
+              className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-3 text-sm"
             >
-              <span className="w-16 shrink-0 text-xs uppercase tracking-wide text-ink-faint">
+              <span className="eyebrow w-16 shrink-0">
                 {urlDisplayLabel(u)}
               </span>
               <a
                 href={u.url}
                 target="_blank"
                 rel="noopener noreferrer nofollow ugc"
-                className="min-w-0 break-all underline decoration-hairline-strong underline-offset-2 hover:text-accent hover:decoration-accent"
+                className="min-w-0 break-all text-accent-deep underline decoration-accent/30 underline-offset-2 hover:decoration-accent-deep"
               >
                 {u.url}
               </a>

@@ -47,11 +47,11 @@ export function ErrorNote({ result, className }: Props) {
   return (
     <div
       role="alert"
-      className={`border-l-2 border-accent bg-accent-wash px-4 py-3 text-sm ${className ?? ""}`}
+      className={`rounded-r-md border-l-2 border-flag bg-flag-wash px-4 py-3 text-sm text-ink ${className ?? ""}`}
     >
-      <p>{result.error}</p>
+      <p className="font-medium">{result.error}</p>
       {result.detail && (
-        <p className="mt-1.5 break-words font-mono text-xs text-ink-muted">
+        <p className="mt-1.5 break-words rounded-md bg-paper/70 px-2 py-1 font-mono text-xs text-ink-muted">
           {result.detail}
         </p>
       )}
@@ -77,21 +77,21 @@ export function ErrorNote({ result, className }: Props) {
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="mt-1 w-full resize-y rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm"
+            className="mt-1 w-full resize-y rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm focus:border-accent"
           />
           <div className="mt-1.5 flex items-center gap-2">
             <button
               type="button"
               onClick={send}
               disabled={pending}
-              className="rounded-md bg-ink px-3 py-1.5 text-xs text-paper hover:bg-ink/85 disabled:opacity-60"
+              className="btn-primary px-3 py-1.5 text-xs disabled:opacity-60"
             >
               {pending ? "Sending…" : "Send report"}
             </button>
             <button
               type="button"
               onClick={() => setReporting(false)}
-              className="rounded-md border border-hairline-strong px-3 py-1.5 text-xs hover:bg-surface"
+              className="btn-secondary px-3 py-1.5 text-xs"
             >
               Cancel
             </button>
@@ -102,7 +102,7 @@ export function ErrorNote({ result, className }: Props) {
         <button
           type="button"
           onClick={() => setReporting(true)}
-          className="mt-2 rounded-md border border-hairline-strong bg-paper px-3 py-1.5 text-xs hover:bg-surface"
+          className="btn-secondary mt-2.5 px-3 py-1.5 text-xs"
         >
           Report this
         </button>

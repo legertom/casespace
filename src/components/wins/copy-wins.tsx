@@ -16,7 +16,7 @@ export function CopyWins({ markdown }: { markdown: string }) {
     <button
       type="button"
       onClick={copy}
-      className="rounded-md border border-hairline-strong px-3.5 py-1.5 text-sm hover:bg-surface"
+      className="btn-secondary"
     >
       {copied ? "Copied" : "Copy as Markdown"}
     </button>

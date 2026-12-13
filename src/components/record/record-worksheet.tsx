@@ -26,7 +26,7 @@ export function RecordWorksheet({
     <>
       {(uc.currentSteps.length > 0 || editable) && (
         <section>
-          <h2 className="font-serif text-2xl tracking-tight">
+          <h2 className="font-serif text-2xl leading-tight tracking-tight text-ink md:text-[1.75rem]">
             The workflow, start to finish
           </h2>
           <InlineField
@@ -36,10 +36,10 @@ export function RecordWorksheet({
             value={uc.currentSteps}
             editor={{ kind: "lines", rows: 7 }}
             canEdit={editable}
-            className="mt-3"
+            className="mt-4"
           >
             {uc.currentSteps.length > 0 ? (
-              <ol className="max-w-prose list-decimal space-y-1.5 pl-5 leading-relaxed">
+              <ol className="max-w-prose list-decimal space-y-2 pl-6 leading-relaxed text-ink marker:font-semibold marker:text-accent-deep">
                 {uc.currentSteps.map((s, i) => (
                   <li key={i}>{s}</li>
                 ))}
@@ -58,26 +58,26 @@ export function RecordWorksheet({
 
       {(anyRating || editable) && (
         <section>
-          <h2 className="font-serif text-2xl tracking-tight">Worksheet ratings</h2>
+          <h2 className="font-serif text-2xl leading-tight tracking-tight text-ink md:text-[1.75rem]">Worksheet ratings</h2>
           <InlineField
             record={record}
             label="Worksheet ratings"
             ratings={ratings}
             editor={{ kind: "ratings" }}
             canEdit={editable}
-            className="mt-3"
+            className="mt-4"
           >
             {anyRating ? (
-              <dl className="grid max-w-prose grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3">
+              <dl className="grid max-w-prose grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:grid-cols-3">
                 {RATING_FIELDS.filter(([k]) => uc[k] !== null).map(
                   ([k, label]) => (
                     <div
                       key={k}
-                      className="flex items-baseline justify-between border-b border-hairline pb-1.5"
+                      className="flex items-baseline justify-between gap-3 rounded-md border border-hairline bg-surface px-3 py-2"
                     >
                       <dt className="text-sm text-ink-muted">{label}</dt>
                       {/* A long label may wrap; the score never should. */}
-                      <dd className="shrink-0 whitespace-nowrap text-sm font-semibold">
+                      <dd className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums text-ink">
                         {uc[k]} / 5
                       </dd>
                     </div>
@@ -95,7 +95,7 @@ export function RecordWorksheet({
 
       {(uc.functionalLeaderSuccess || editable) && (
         <section>
-          <h2 className="font-serif text-2xl tracking-tight">
+          <h2 className="font-serif text-2xl leading-tight tracking-tight text-ink md:text-[1.75rem]">
             The functional leader&rsquo;s view of success
           </h2>
           <InlineField
@@ -105,9 +105,9 @@ export function RecordWorksheet({
             value={uc.functionalLeaderSuccess}
             editor={{ kind: "textarea", rows: 3 }}
             canEdit={editable}
-            className="mt-3"
+            className="mt-4"
           >
-            <p className="max-w-prose leading-relaxed">
+            <p className="max-w-prose leading-relaxed text-ink">
               {uc.functionalLeaderSuccess ?? (
                 <Empty>
                   Not captured yet — what would the head of this function

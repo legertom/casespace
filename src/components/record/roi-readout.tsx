@@ -37,16 +37,16 @@ export function RoiReadout({
   const negative = f.yearOneRoiPct < 0;
   return (
     <div
-      className={`rounded-md border border-hairline bg-paper p-3 text-sm ${className ?? ""}`}
+      className={`rounded-lg border border-accent/15 bg-wash p-4 text-sm ${className ?? ""}`}
     >
-      <p className="eyebrow">
+      <p className="eyebrow text-accent-deep">
         {label} ROI
       </p>
       <p className="mt-1 font-mono text-xs text-ink-muted">
         ({fmtHours(f.hoursSavedPerYear)} − {fmtHours(f.buildHours)}) ÷{" "}
         {fmtHours(f.buildHours)} × 100
       </p>
-      <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
+      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
         <Kv
           k="Year one"
           v={fmtPct(f.yearOneRoiPct)}
@@ -69,7 +69,7 @@ export function RoiReadout({
           the payback and the year-two figure. Never invent a year-end number.
         </p>
       )}
-      <p className="mt-2 text-xs text-ink-faint">
+      <p className="mt-3 text-xs text-ink-muted">
         In hours, never dollars. At one rate for build time and saved time it
         is the same percentage — which is the workshop&rsquo;s assumption too.
       </p>
@@ -90,8 +90,12 @@ function Kv({
 }) {
   return (
     <div>
-      <dt className="text-xs text-ink-faint">{k}</dt>
-      <dd className={`${hero ? "text-lg font-medium" : ""} ${className}`}>{v}</dd>
+      <dt className="text-xs text-ink-muted">{k}</dt>
+      <dd
+        className={`tabular-nums ${hero ? "font-serif text-2xl leading-tight tracking-tight" : "font-medium"} ${className || "text-ink"}`}
+      >
+        {v}
+      </dd>
     </div>
   );
 }

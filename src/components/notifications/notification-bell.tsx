@@ -1,5 +1,6 @@
 import { fmtDate } from "@/lib/format";
 import { HoverMenu } from "@/components/hover-menu";
+import { Avatar } from "@/components/ui/avatar";
 import {
   listNotifications,
   unreadNotificationCount,
@@ -34,10 +35,10 @@ export async function NotificationBell({
       triggerLabel={
         unread > 0 ? `Notifications, ${unread} unread` : "Notifications"
       }
-      triggerClassName="relative flex cursor-pointer items-center text-ink-muted hover:text-ink"
+      triggerClassName="relative flex size-9 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface hover:text-ink"
       /* A 20rem panel hung off this bell would run past the left edge of a
          phone, so below md it spans the header instead. */
-      panelClassName="fixed inset-x-4 top-14 z-20 rounded-lg border border-hairline bg-paper p-3 shadow-lift md:absolute md:inset-x-auto md:right-0 md:top-auto md:mt-2 md:w-80"
+      panelClassName="fixed inset-x-4 top-[4.5rem] z-20 rounded-lg border border-hairline bg-paper p-2 shadow-lift md:absolute md:inset-x-auto md:right-0 md:top-auto md:mt-2 md:w-96"
       trigger={
         <>
           <svg
@@ -54,7 +55,7 @@ export async function NotificationBell({
             <path d="M8.4 16.2a1.8 1.8 0 0 0 3.2 0" />
           </svg>
           {unread > 0 && (
-            <span className="absolute -right-1.5 -top-1 min-w-4 rounded-full bg-accent px-1 text-center text-[10px] font-medium leading-4 text-white">
+            <span className="absolute right-0.5 top-0.5 min-w-4 rounded-full bg-accent px-1 text-center text-[10px] font-semibold leading-4 text-white ring-2 ring-paper">
               {unread > 9 ? "9+" : unread}
             </span>
           )}
@@ -62,15 +63,13 @@ export async function NotificationBell({
       }
     >
       <div>
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-xs uppercase tracking-wide text-ink-faint">
-            Notifications
-          </p>
+        <div className="flex items-baseline justify-between gap-3 border-b border-hairline px-2 pb-2.5 pt-1.5">
+          <p className="eyebrow">Notifications</p>
           {unread > 0 && (
             <form action={markAllNotificationsReadAction}>
               <button
                 type="submit"
-                className="text-xs text-ink-muted hover:text-accent"
+                className="text-xs font-medium text-accent-deep underline-offset-2 hover:underline"
               >
                 Mark all read
               </button>
@@ -78,28 +77,31 @@ export async function NotificationBell({
           )}
         </div>
         {items.length === 0 ? (
-          <p className="mt-3 text-sm text-ink-muted">
+          <p className="px-2 py-4 text-sm leading-relaxed text-ink-muted">
             Nothing yet. Comments and links on your records land here.
             {isAdmin &&
               " So does every use case as it's logged, and every one ready for Confirmed Positive ROI."}
           </p>
         ) : (
-          <ul className="mt-2 max-h-96 divide-y divide-hairline overflow-y-auto">
+          <ul className="mt-1 max-h-96 space-y-0.5 overflow-y-auto">
             {items.map((n) => (
               <li key={n.id}>
                 <form action={openNotificationAction.bind(null, n.id)}>
                   <button
                     type="submit"
-                    className="flex w-full items-start gap-2 py-2 text-left text-sm hover:text-accent"
+                    className="flex w-full items-start gap-2.5 rounded-md px-2 py-2.5 text-left text-sm transition-colors hover:bg-surface"
                   >
                     <span
                       aria-hidden
-                      className={`mt-1.5 size-1.5 shrink-0 rounded-full ${
+                      className={`mt-2.5 size-1.5 shrink-0 rounded-full ${
                         n.readAt ? "bg-transparent" : "bg-accent"
                       }`}
                     />
-                    <span className={n.readAt ? "text-ink-muted" : ""}>
-                      <span className={n.readAt ? "" : "font-medium"}>
+                    <Avatar name={n.actorName ?? "Someone"} size="sm" />
+                    <span
+                      className={`min-w-0 flex-1 ${n.readAt ? "text-ink-muted" : "text-ink"}`}
+                    >
+                      <span className={`leading-snug ${n.readAt ? "" : "font-medium"}`}>
                         {line(n)}
                       </span>
                       <span className="mt-0.5 block text-xs text-ink-faint">

@@ -15,7 +15,7 @@ export function DeleteUseCase({ id, title }: { id: string; title: string }) {
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="text-sm text-ink-faint underline-offset-2 hover:text-accent hover:underline"
+        className="text-sm text-ink-muted underline-offset-2 hover:text-flag hover:underline"
       >
         Delete this use case
       </button>
@@ -23,8 +23,8 @@ export function DeleteUseCase({ id, title }: { id: string; title: string }) {
   }
 
   return (
-    <div className="space-y-2 text-sm">
-      <p>
+    <div className="max-w-prose space-y-3 rounded-lg border border-flag/30 bg-flag-wash p-4 text-sm">
+      <p className="text-ink">
         Remove <strong>{title}</strong> from the casebook? It&rsquo;s a soft
         delete — an admin can restore it from the database.
       </p>
@@ -38,14 +38,14 @@ export function DeleteUseCase({ id, title }: { id: string; title: string }) {
               if (res?.error) setError(res);
             })
           }
-          className="rounded-md bg-accent px-3 py-1.5 text-white hover:bg-accent-deep disabled:opacity-60"
+          className="rounded-md bg-flag px-3.5 py-1.5 font-medium text-white transition-colors hover:bg-ink disabled:opacity-60"
         >
           {pending ? "Removing…" : "Yes, remove it"}
         </button>
         <button
           type="button"
           onClick={() => setConfirming(false)}
-          className="rounded-md border border-hairline-strong px-3 py-1.5"
+          className="btn-secondary px-3.5 py-1.5"
         >
           Keep it
         </button>

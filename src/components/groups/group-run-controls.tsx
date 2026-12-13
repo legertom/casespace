@@ -23,13 +23,13 @@ export function GroupRunControls({ id, showPrint = true }: { id: string; showPri
     }
   }
   return <div className="flex flex-wrap items-center gap-3 print:hidden">
-    {showPrint && <button type="button" onClick={() => window.print()} className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-surface">Print or save PDF</button>}
-    {!confirming ? <button type="button" onClick={() => { setConfirming(true); setError(null); }} className="rounded-md border border-red-300 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50">Delete attempt</button>
-      : <span role="group" aria-label="Confirm deletion" className="flex flex-wrap items-center gap-2 text-sm">
+    {showPrint && <button type="button" onClick={() => window.print()} className="btn-secondary">Print or save PDF</button>}
+    {!confirming ? <button type="button" onClick={() => { setConfirming(true); setError(null); }} className="btn-secondary text-flag hover:border-flag hover:bg-flag-wash hover:text-flag">Delete attempt</button>
+      : <span role="group" aria-label="Confirm deletion" className="flex flex-wrap items-center gap-2 rounded-md bg-flag-wash px-3 py-2 text-sm text-ink">
         <span>Delete this attempt and its report permanently?</span>
-        <button type="button" disabled={deleting} onClick={() => setConfirming(false)} className="rounded-md border border-hairline-strong px-3 py-1.5 hover:bg-surface">Cancel</button>
-        <button type="button" disabled={deleting} onClick={deleteRun} className="rounded-md border border-red-300 px-3 py-1.5 font-medium text-red-700 hover:bg-red-50 disabled:opacity-50">{deleting ? "Deleting…" : "Delete permanently"}</button>
+        <button type="button" disabled={deleting} onClick={() => setConfirming(false)} className="btn-secondary px-3 py-1.5">Cancel</button>
+        <button type="button" disabled={deleting} onClick={deleteRun} className="rounded-md border border-flag bg-paper px-3 py-1.5 font-medium text-flag hover:bg-flag hover:text-paper disabled:opacity-50">{deleting ? "Deleting…" : "Delete permanently"}</button>
       </span>}
-    {error && <span role="alert" className="text-sm text-red-700">{error}</span>}
+    {error && <span role="alert" className="text-sm text-flag">{error}</span>}
   </div>;
 }

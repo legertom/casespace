@@ -37,16 +37,16 @@ export function GateToggle({ id, field, checked, label, help, children }: Props)
 
   return (
     <li className="text-sm" title={help}>
-      <label className="flex items-start gap-2">
+      <label className="flex cursor-pointer items-start gap-2">
         <input
           type="checkbox"
           checked={checked}
           disabled={pending}
           onChange={(e) => toggle(e.target.checked)}
           aria-label={label}
-          className="mt-0.5"
+          className="mt-0.5 size-4 shrink-0 accent-[var(--color-accent)]"
         />
-        <span className={checked ? "" : "text-ink-muted"}>{children}</span>
+        <span className={checked ? "text-ink" : "text-ink-muted"}>{children}</span>
       </label>
       {error && <ErrorNote result={error} className="mt-1" />}
     </li>

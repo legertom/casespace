@@ -59,7 +59,7 @@ export function EditUrls({
           setRows(toRows(urls));
           setOpen(true);
         }}
-        className="mt-4 rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-surface"
+        className="btn-secondary mt-4 px-3.5 py-1.5"
       >
         {urls.length === 0 ? "Add a link" : "Edit links"}
       </button>
@@ -67,7 +67,7 @@ export function EditUrls({
   }
 
   return (
-    <div className="mt-4 max-w-prose rounded-md border border-hairline bg-surface p-4">
+    <div className="mt-4 max-w-prose rounded-lg border border-hairline bg-surface p-4">
       <UrlRows value={rows} onChange={setRows} />
       {error && <ErrorNote result={error} className="mt-2" />}
       <div className="mt-4 flex items-center gap-3">
@@ -75,14 +75,14 @@ export function EditUrls({
           type="button"
           onClick={save}
           disabled={pending}
-          className="rounded-md bg-ink px-3 py-1.5 text-sm text-paper disabled:opacity-50"
+          className="btn-primary px-3.5 py-1.5 disabled:opacity-50"
         >
           {pending ? "Saving…" : "Save links"}
         </button>
         <button
           type="button"
           onClick={cancel}
-          className="text-sm text-ink-muted hover:text-ink"
+          className="btn-secondary px-3.5 py-1.5"
         >
           Cancel
         </button>

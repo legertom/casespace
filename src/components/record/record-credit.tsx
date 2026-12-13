@@ -29,11 +29,11 @@ export function RecordCredit({
   teamChoices: TeamChoice[];
 }) {
   return (
-    <div className="card p-4">
+    <div className="card p-5">
       <h2 className="eyebrow">
         Credit
       </h2>
-      <dl className="mt-3 space-y-3 text-sm">
+      <dl className="mt-4 space-y-3.5 text-sm">
         <InlineField
           record={record}
           field="authors"
@@ -47,10 +47,10 @@ export function RecordCredit({
           canEdit={editable}
         >
           <div>
-            <dt className="text-ink-faint">
+            <dt className="text-xs font-medium text-ink-faint">
               {uc.authors.length === 1 ? "Author" : "Authors"}
             </dt>
-            <dd className="mt-0.5">
+            <dd className="mt-0.5 text-ink">
               {uc.authors.length > 0 ? (
                 <PersonLinks people={uc.authors} />
               ) : (
@@ -78,8 +78,8 @@ export function RecordCredit({
           canEdit={editable}
         >
           <div>
-            <dt className="text-ink-faint">Owner</dt>
-            <dd className="mt-0.5">
+            <dt className="text-xs font-medium text-ink-faint">Owner</dt>
+            <dd className="mt-0.5 text-ink">
               {uc.ownerName ? (
                 <PersonLink
                   name={uc.ownerName}
@@ -105,12 +105,12 @@ export function RecordCredit({
         >
           <div>
             <dt
-              className="text-ink-faint"
+              className="text-xs font-medium text-ink-faint"
               title="The ELT (executive leadership team) owner whose target this record counts toward."
             >
               Counts toward
             </dt>
-            <dd className="mt-0.5">{uc.eltOrgName ?? "Unallocated"}</dd>
+            <dd className="mt-0.5 text-ink">{uc.eltOrgName ?? "Unallocated"}</dd>
           </div>
         </InlineField>
         <InlineField
@@ -126,8 +126,8 @@ export function RecordCredit({
           canEdit={editable}
         >
           <div>
-            <dt className="text-ink-faint">Team</dt>
-            <dd className="mt-0.5">
+            <dt className="text-xs font-medium text-ink-faint">Team</dt>
+            <dd className="mt-0.5 text-ink">
               {[
                 uc.department ? DEPARTMENT_LABELS[uc.department] : null,
                 uc.teamName,
@@ -138,8 +138,8 @@ export function RecordCredit({
           </div>
         </InlineField>
         <div>
-          <dt className="text-ink-faint">Logged</dt>
-          <dd className="mt-0.5">
+          <dt className="text-xs font-medium text-ink-faint">Logged</dt>
+          <dd className="mt-0.5 text-ink">
             {fmtDate(uc.createdAt)} by {uc.createdByName ?? "—"} · via{" "}
             {uc.source}
           </dd>

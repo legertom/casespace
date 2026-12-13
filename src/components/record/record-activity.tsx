@@ -44,11 +44,11 @@ export function RecordActivity({
 
   return (
     <section>
-      <h2 className="font-serif text-2xl tracking-tight">
+      <h2 className="font-serif text-2xl leading-tight tracking-tight text-ink md:text-[1.75rem]">
         Activity{live > 0 ? ` · ${live}` : ""}
       </h2>
 
-      <ol className="mt-4 max-w-prose space-y-5">
+      <ol className="mt-6 max-w-prose space-y-6">
         {items.map((item) =>
           item.kind === "status" ? (
             <StatusEvent key={item.entry.id} h={item.entry} />
@@ -68,12 +68,12 @@ export function RecordActivity({
       </ol>
 
       {tree.length === 0 && (
-        <p className="mt-6 text-sm text-ink-muted">
+        <p className="mt-6 max-w-prose text-sm text-ink-muted">
           No comments yet. Questions, ideas, and requests all belong here.
         </p>
       )}
 
-      <div className="mt-6 max-w-prose">
+      <div className="card mt-6 max-w-prose p-4">
         <CommentComposer useCaseId={useCaseId} people={people} />
       </div>
     </section>
@@ -82,8 +82,8 @@ export function RecordActivity({
 
 function FieldEvent({ h }: { h: FieldChangeEntry }) {
   return (
-    <li className="flex gap-4 text-sm">
-      <span className="w-24 shrink-0 text-ink-faint">
+    <li className="flex gap-4 rounded-md bg-surface px-3 py-2 text-sm text-ink">
+      <span className="w-24 shrink-0 tabular-nums text-ink-faint">
         {fmtDate(h.createdAt)}
       </span>
       <span>
@@ -98,8 +98,8 @@ function FieldEvent({ h }: { h: FieldChangeEntry }) {
 
 function StatusEvent({ h }: { h: StatusChangeEntry }) {
   return (
-    <li className="flex gap-4 text-sm">
-      <span className="w-24 shrink-0 text-ink-faint">
+    <li className="flex gap-4 rounded-md bg-surface px-3 py-2 text-sm text-ink">
+      <span className="w-24 shrink-0 tabular-nums text-ink-faint">
         {fmtDate(h.createdAt)}
       </span>
       <span>
@@ -113,7 +113,7 @@ function StatusEvent({ h }: { h: StatusChangeEntry }) {
         {h.changedByName && (
           <span className="text-ink-faint"> · {h.changedByName}</span>
         )}
-        {h.note && <span className="block text-ink-muted">{h.note}</span>}
+        {h.note && <span className="mt-0.5 block text-ink-muted">{h.note}</span>}
       </span>
     </li>
   );

@@ -36,13 +36,13 @@ export function OutcomeReadout({
   }
   return (
     <div
-      className={`rounded-md border border-hairline bg-paper p-3 text-sm ${className ?? ""}`}
+      className={`rounded-lg border border-accent/15 bg-wash p-4 text-sm ${className ?? ""}`}
     >
-      <p className="eyebrow">
+      <p className="eyebrow text-accent-deep">
         {label} change
       </p>
       <p
-        className={`mt-1 text-lg font-medium ${change.onPlan === false ? "text-flag" : ""}`}
+        className={`mt-1 font-serif text-2xl leading-tight tracking-tight ${change.onPlan === false ? "text-flag" : "text-ink"}`}
       >
         {fmtOutcomeChange(change, unit)}
       </p>
@@ -57,7 +57,7 @@ export function OutcomeReadout({
           not a failure: report it as measured.
         </p>
       )}
-      <p className="mt-2 text-xs text-ink-faint">
+      <p className="mt-3 text-xs text-ink-muted">
         An outcome is reported as the change in its own measure. There&rsquo;s
         no hours ROI: days a case stays open aren&rsquo;t hours anyone spent.
         Build hours stay on the record as the cost it&rsquo;s weighed against.

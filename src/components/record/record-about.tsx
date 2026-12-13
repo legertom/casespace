@@ -20,7 +20,7 @@ export function RecordAbout({
 }) {
   return (
     <section>
-      <h2 className="font-serif text-2xl tracking-tight">What it does</h2>
+      <h2 className="font-serif text-2xl leading-tight tracking-tight text-ink md:text-[1.75rem]">What it does</h2>
       <InlineField
         record={record}
         field="description"
@@ -29,9 +29,9 @@ export function RecordAbout({
         editor={{ kind: "textarea", rows: 6 }}
         canEdit={editable}
         required
-        className="mt-3"
+        className="mt-4"
       >
-        <p className="max-w-prose whitespace-pre-line leading-relaxed">
+        <p className="max-w-prose whitespace-pre-line text-[1.0625rem] leading-relaxed text-ink">
           {uc.description}
         </p>
       </InlineField>
@@ -44,10 +44,10 @@ export function RecordAbout({
           value={uc.aiTools}
           editor={{ kind: "tags" }}
           canEdit={editable}
-          className="mt-4"
+          className="mt-5"
         >
           <p className="text-sm text-ink-muted">
-            <strong className="text-ink">Tools:</strong>{" "}
+            <strong className="font-semibold text-ink">Tools:</strong>{" "}
             {uc.aiTools.length > 0 ? (
               uc.aiTools.join(", ")
             ) : (
@@ -68,7 +68,7 @@ export function RecordAbout({
           className="mt-1.5"
         >
           <p className="text-sm text-ink-muted">
-            <strong className="text-ink">Approach:</strong>{" "}
+            <strong className="font-semibold text-ink">Approach:</strong>{" "}
             {uc.approaches.length > 0 ? (
               approachLabels(uc.approaches)
             ) : (

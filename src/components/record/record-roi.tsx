@@ -77,15 +77,15 @@ export function RecordRoi({
   return (
     // The "scored" bell lands here — see openNotificationAction.
     <section id="roi" className="scroll-mt-6">
-      <h2 className="font-serif text-2xl tracking-tight">Success &amp; ROI</h2>
-      <p className="mt-1 max-w-prose text-sm text-ink-muted">
+      <h2 className="font-serif text-2xl leading-tight tracking-tight text-ink md:text-[1.75rem]">Success &amp; ROI</h2>
+      <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-ink-muted">
         Kate&rsquo;s method in three steps. Hours, counts and rates, never
         dollars.{" "}
         <a
           href={ROI_TRAINING_URL}
           target="_blank"
           rel="noopener"
-          className="text-accent underline underline-offset-2"
+          className="text-accent-deep underline underline-offset-2"
         >
           The training
         </a>{" "}
@@ -93,7 +93,7 @@ export function RecordRoi({
         through them with you.
       </p>
 
-      <div className="mt-4 max-w-prose space-y-3">
+      <div className="mt-5 max-w-prose space-y-3">
         {/* ---------- 1 · before you build */}
         <StepBox n={1} open={open === 1}>
           <InlineField
@@ -149,7 +149,7 @@ export function RecordRoi({
           )}
           {editable && timeSaved && looksLikeElapsedTime(uc.baselineMetric) && (
             // A nudge, not a block: the value-type field above is the switch.
-            <p role="note" className="rounded-md border border-hairline-strong bg-paper px-3 py-2 text-xs text-ink-muted">
+            <p role="note" className="rounded-r-md border-l-2 border-flag bg-flag-wash px-3 py-2 text-xs text-ink">
               {ELAPSED_TIME_NUDGE} Change &ldquo;Value&rdquo; above to
               Outcome and give it a unit.
             </p>
@@ -474,7 +474,7 @@ export function RecordRoi({
 
           {uc.status === "qualified" && gaps.length > 0 && (
             <div className="border-t border-hairline pt-3">
-              <p className="text-sm font-medium">
+              <p className="text-sm font-medium text-ink">
                 Standing between this record and Confirmed Positive ROI:
               </p>
               <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
@@ -485,7 +485,7 @@ export function RecordRoi({
             </div>
           )}
           {confirmed ? (
-            <p className="border-t border-hairline pt-3 text-sm">
+            <p className="border-t border-hairline pt-3 text-sm text-ink">
               <ConfirmedRoiBadge /> — confirmed
               {uc.roiConfirmedAt ? ` ${fmtDate(uc.roiConfirmedAt)}` : ""}.
               The annual-ROI note is in the activity below and rolls up
@@ -534,13 +534,15 @@ function StepBox({
   return (
     <details
       open={open}
-      className="rounded-md border border-hairline bg-surface"
+      className="group/step rounded-lg border border-hairline bg-surface transition-shadow open:bg-paper open:shadow-card"
     >
-      <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium">
-        <span className="mr-2 text-ink-faint">{n}</span>
+      <summary className="cursor-pointer select-none rounded-lg px-4 py-3 text-sm font-medium text-ink hover:text-accent-deep">
+        <span className="mr-2.5 inline-flex size-6 items-center justify-center rounded-full bg-wash align-middle text-xs font-semibold tabular-nums text-accent-deep group-open/step:bg-accent group-open/step:text-white">
+          {n}
+        </span>
         {ROI_STEP_TITLES[n]}
       </summary>
-      <div className="space-y-3 border-t border-hairline px-4 pb-4 pt-3 text-sm">
+      <div className="space-y-3 border-t border-hairline px-4 pb-4 pt-4 text-sm">
         {children}
       </div>
     </details>
@@ -550,8 +552,8 @@ function StepBox({
 function Line({ k, children }: { k: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="font-medium">{k}</dt>
-      <dd className="text-ink-muted">{children}</dd>
+      <dt className="font-medium text-ink">{k}</dt>
+      <dd className="mt-0.5 text-ink-muted">{children}</dd>
     </div>
   );
 }

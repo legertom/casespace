@@ -6,6 +6,7 @@ import { fmtDate, listNames } from "@/lib/format";
 import { canViewWins } from "@/lib/permissions";
 import { getWins, type WinRow } from "@/server/wins-queries";
 import { CopyWins } from "@/components/wins/copy-wins";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata = { title: "Wins" };
 
@@ -54,44 +55,63 @@ export default async function WinsPage() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-4xl tracking-tight">Wins</h1>
-          <p className="mt-2 max-w-prose text-ink-muted">
+      <PageHeader
+        eyebrow="Run the program"
+        title="Wins"
+        lede={
+          <p>
             Every workflow confirmed at positive ROI, with the annual-ROI note
             recorded at confirmation — the raw material for the end-of-year
             report. This page is admin-only: confirmation notes may carry
             dollars, and dollars stay off open surfaces.
           </p>
+        }
+        actions={
+          wins.length > 0 ? (
+            <CopyWins markdown={toMarkdown(wins, asOf)} />
+          ) : undefined
+        }
+      />
+
+      <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 rounded-2xl bg-highlight-wash px-6 py-6 md:px-8">
+        <p className="flex items-baseline gap-2 font-serif text-5xl leading-none tracking-tight tabular-nums text-ink">
+          {wins.length}
+          <span className="font-sans text-lg tracking-normal text-highlight-deep">
+            of {TARGET_ROI} confirmed
+          </span>
+        </p>
+        <div
+          role="presentation"
+          className="h-1.5 min-w-40 flex-1 overflow-hidden rounded-full bg-highlight/20"
+        >
+          <div
+            className="h-full rounded-full bg-highlight"
+            style={{
+              width: `${Math.min(1, wins.length / TARGET_ROI) * 100}%`,
+            }}
+          />
         </div>
-        {wins.length > 0 && <CopyWins markdown={toMarkdown(wins, asOf)} />}
       </div>
 
-      <p className="mt-8 font-serif text-2xl tracking-tight">
-        {wins.length}
-        <span className="text-lg text-ink-faint"> of {TARGET_ROI} confirmed</span>
-      </p>
-
       {wins.length === 0 ? (
-        <div className="mt-10 max-w-md">
-          <p className="font-serif text-xl">No confirmed wins yet.</p>
-          <p className="mt-2 text-ink-muted">
+        <div className="card mt-8 max-w-xl p-8">
+          <p className="font-serif text-2xl tracking-tight">
+            No confirmed wins yet.
+          </p>
+          <p className="mt-2 leading-relaxed text-ink-muted">
             When a Qualified record&rsquo;s ROI is measured and positive, move
             it to Confirmed Positive ROI from its record page. The required
             annual-ROI note lands here.
           </p>
         </div>
       ) : (
-        <ul className="mt-6 space-y-5">
+        <ul className="mt-8 space-y-5">
           {wins.map((w) => (
-            <li
-              key={w.id}
-              className="card p-5"
-            >
+            <li key={w.id} className="card p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <Link
                   href={`/use-cases/${w.id}`}
-                  className="font-serif text-xl hover:text-accent"
+                  className="font-serif text-2xl leading-snug tracking-tight text-ink hover:text-accent-deep"
                 >
                   {w.title}
                 </Link>
@@ -101,18 +121,22 @@ export default async function WinsPage() {
                 </span>
               </div>
               {winMeta(w) && (
-                <p className="mt-1 text-xs text-ink-faint">{winMeta(w)}</p>
+                <p className="mt-1.5 text-sm text-ink-muted">{winMeta(w)}</p>
               )}
-              <blockquote className="mt-3 border-l-2 border-st-confirmed pl-3 text-sm leading-relaxed">
-                {w.annualRoiNote ?? (
-                  <span className="text-ink-faint">
-                    No confirmation note on record.
-                  </span>
-                )}
-              </blockquote>
+              <div className="mt-4 rounded-r-md border-l-2 border-st-confirmed bg-highlight-wash/60 px-4 py-3">
+                <p className="eyebrow text-highlight-deep">Recorded at confirmation</p>
+                <blockquote className="mt-1 text-sm leading-relaxed text-ink">
+                  {w.annualRoiNote ?? (
+                    <span className="text-ink-muted">
+                      No confirmation note on record.
+                    </span>
+                  )}
+                </blockquote>
+              </div>
               {w.netImpactStatement && (
-                <p className="mt-2 text-sm text-ink-muted">
-                  Net impact: {w.netImpactStatement}
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                  <span className="font-medium text-ink">Net impact:</span>{" "}
+                  {w.netImpactStatement}
                 </p>
               )}
             </li>

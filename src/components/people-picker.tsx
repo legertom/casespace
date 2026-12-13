@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import type { PersonRef } from "@/lib/use-case-input";
+import { Avatar } from "@/components/ui/avatar";
 
 export interface PersonOption {
   id: string;
@@ -57,7 +58,7 @@ export function PeoplePicker({
 
   return (
     <div>
-      <label htmlFor={inputId} className="block text-sm font-medium">
+      <label htmlFor={inputId} className="block text-sm font-medium text-ink">
         {label}
       </label>
       {hint && <p className="mt-0.5 text-xs text-ink-faint">{hint}</p>}
@@ -67,8 +68,9 @@ export function PeoplePicker({
           {value.map((v, i) => (
             <li
               key={`${v.personId ?? v.displayName}-${i}`}
-              className="inline-flex items-center gap-1 rounded-full border border-hairline-strong bg-surface py-0.5 pl-2.5 pr-1 text-sm"
+              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-wash py-0.5 pl-0.5 pr-1 text-sm text-ink"
             >
+              <Avatar name={v.displayName} size="xs" />
               {v.displayName}
               {!v.personId && (
                 <span className="text-xs text-ink-faint">(as written)</span>
@@ -77,7 +79,7 @@ export function PeoplePicker({
                 type="button"
                 aria-label={`Remove ${v.displayName}`}
                 onClick={() => remove(i)}
-                className="rounded-full px-1 text-ink-faint hover:text-accent"
+                className="rounded-full px-1.5 text-ink-faint hover:bg-paper hover:text-accent-deep"
               >
                 ×
               </button>
@@ -106,13 +108,13 @@ export function PeoplePicker({
             onBlur={() => {
               blurTimer.current = setTimeout(() => setOpen(false), 150);
             }}
-            className="w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm"
+            className="w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm placeholder:text-ink-faint focus:border-accent"
           />
           {open && q.length > 0 && (
             <ul
               id={listId}
               role="listbox"
-              className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-hairline bg-paper shadow-lift"
+              className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-hairline bg-paper py-1 shadow-lift"
             >
               {matches.map((p) => (
                 <li key={p.id} role="option" aria-selected={false}>
@@ -122,10 +124,11 @@ export function PeoplePicker({
                     onClick={() =>
                       add({ personId: p.id, userId: null, displayName: p.name })
                     }
-                    className="flex w-full items-baseline justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-accent-wash"
+                    className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-ink hover:bg-accent-wash"
                   >
-                    <span>{p.name}</span>
-                    <span className="truncate text-xs text-ink-faint">
+                    <Avatar name={p.name} size="xs" />
+                    <span className="shrink-0">{p.name}</span>
+                    <span className="ml-auto truncate text-xs text-ink-faint">
                       {p.title}
                     </span>
                   </button>
@@ -143,7 +146,7 @@ export function PeoplePicker({
                         displayName: query.trim(),
                       })
                     }
-                    className="w-full border-t border-hairline px-3 py-2 text-left text-sm text-ink-muted hover:bg-accent-wash"
+                    className="w-full border-t border-hairline px-3 py-2 text-left text-sm text-ink-muted hover:bg-accent-wash hover:text-accent-deep"
                   >
                     Add &ldquo;{query.trim()}&rdquo; as written
                   </button>

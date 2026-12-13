@@ -194,7 +194,7 @@ export function InlineField({
   }
 
   const inputCls =
-    "w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm";
+    "w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm placeholder:text-ink-faint focus:border-accent";
 
   if (!canEdit) return <div className={className}>{children}</div>;
 
@@ -217,8 +217,11 @@ export function InlineField({
     // wraps before it reaches it rather than running underneath.
     <div className={`group relative ${editing ? "" : "pr-9"} ${className ?? ""}`}>
       {editing ? (
-        <div onKeyDown={onKeyDown} className="max-w-prose">
-          <p className="text-xs font-medium uppercase tracking-wide text-ink-faint">
+        <div
+          onKeyDown={onKeyDown}
+          className="max-w-prose rounded-lg bg-wash/70 p-3 ring-1 ring-accent/20"
+        >
+          <p className="eyebrow text-accent-deep">
             {label}
           </p>
           <div className="mt-1.5">
@@ -299,7 +302,7 @@ export function InlineField({
             {editor.kind === "checkboxes" && (
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 {editor.options.map((o) => (
-                  <label key={o.value} className="inline-flex items-center gap-1.5">
+                  <label key={o.value} className="inline-flex items-center gap-1.5 text-ink">
                     <input
                       type="checkbox"
                       checked={list.includes(o.value)}
@@ -312,6 +315,7 @@ export function InlineField({
                             ),
                         )
                       }
+                      className="accent-[var(--color-accent)]"
                     />
                     {o.label}
                   </label>
@@ -332,9 +336,9 @@ export function InlineField({
                 {RATING_FIELDS.map(([key, name]) => (
                   <div
                     key={key}
-                    className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline py-1.5 last:border-0"
+                    className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline/80 py-1.5 last:border-0"
                   >
-                    <span className="text-sm">{name}</span>
+                    <span className="text-sm text-ink">{name}</span>
                     <div role="radiogroup" aria-label={name} className="flex gap-1">
                       {[1, 2, 3, 4, 5].map((n) => (
                         <button
@@ -348,10 +352,10 @@ export function InlineField({
                               [key]: r[key] === n ? null : n,
                             }))
                           }
-                          className={`size-7 rounded-md border text-sm ${
+                          className={`size-7 rounded-md border text-sm tabular-nums transition-colors ${
                             ratingDraft[key] === n
-                              ? "border-accent bg-accent text-white"
-                              : "border-hairline-strong bg-surface hover:border-accent"
+                              ? "border-accent bg-accent font-semibold text-white"
+                              : "border-hairline-strong bg-paper text-ink hover:border-accent hover:text-accent-deep"
                           }`}
                         >
                           {n}
@@ -411,14 +415,14 @@ export function InlineField({
               type="button"
               onClick={save}
               disabled={pending}
-              className="rounded-md bg-ink px-3 py-1.5 text-sm text-paper hover:bg-ink/85 disabled:opacity-60"
+              className="btn-primary px-3.5 py-1.5 disabled:opacity-60"
             >
               {pending ? "Saving…" : "Save"}
             </button>
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-surface"
+              className="btn-secondary px-3.5 py-1.5"
             >
               Cancel
             </button>
@@ -434,7 +438,7 @@ export function InlineField({
           {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions,
               jsx-a11y/click-events-have-key-events -- the keyboard and screen
               reader path is the button below, which is always in the tree. */}
-          <div onClick={openFromContent} className="cursor-pointer">
+          <div onClick={openFromContent} className="-mx-2 cursor-pointer rounded-md px-2 transition-colors group-hover:bg-accent-wash/60">
             {children}
           </div>
           {/* A hint, not the mechanism: two dozen permanent pencils read as
@@ -446,7 +450,7 @@ export function InlineField({
             onClick={open}
             aria-label={`Edit ${label}`}
             title={`Edit ${label}`}
-            className="absolute right-0 top-0 rounded-md border border-hairline bg-paper p-1.5 text-ink-faint opacity-0 transition-opacity hover:text-accent focus-visible:opacity-100 group-hover:opacity-100"
+            className="absolute right-0 top-0 rounded-md border border-hairline bg-paper p-1.5 text-ink-faint opacity-0 shadow-card transition-opacity hover:border-accent hover:text-accent-deep focus-visible:opacity-100 group-hover:opacity-100"
           >
             <PencilIcon />
           </button>

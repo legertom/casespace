@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { MentionableUser } from "@/server/comment-queries";
 import { MENTIONABLE_LIMIT } from "@/lib/domain";
+import { Avatar } from "@/components/ui/avatar";
 
 interface Props {
   /** For screen readers — "Comment", "Reply", "Edit comment". */
@@ -113,10 +114,10 @@ export function MentionTextarea({
           }
         }}
         onBlur={() => setTimeout(() => setQuery(null), 150)}
-        className="w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm"
+        className="w-full rounded-lg border border-hairline-strong bg-paper px-3 py-2.5 text-sm leading-relaxed placeholder:text-ink-faint focus:border-accent"
       />
       {query && matches.length === 0 && maybeTruncated && q.length > 0 && (
-        <div className="absolute z-10 mt-1 w-64 rounded-lg border border-hairline bg-paper px-3 py-2 text-sm text-ink-muted shadow-lift">
+        <div className="absolute z-10 mt-1 w-64 rounded-lg border border-hairline bg-paper px-3 py-2.5 text-sm text-ink-muted shadow-lift">
           Nobody listed matches — but not everyone is listed. If someone seems
           missing, they may still have an account.
         </div>
@@ -125,7 +126,7 @@ export function MentionTextarea({
         <ul
           role="listbox"
           aria-label="Mention someone"
-          className="absolute z-10 mt-1 w-64 overflow-hidden rounded-lg border border-hairline bg-paper shadow-lift"
+          className="absolute z-10 mt-1 w-64 overflow-hidden rounded-lg border border-hairline bg-paper py-1 shadow-lift"
         >
           {matches.map((p) => (
             <li key={p.id} role="option" aria-selected={false}>
@@ -133,8 +134,9 @@ export function MentionTextarea({
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => insert(p)}
-                className="w-full px-3 py-2 text-left text-sm hover:bg-accent-wash"
+                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-ink hover:bg-accent-wash hover:text-accent-deep"
               >
+                <Avatar name={p.name} size="xs" />
                 {p.name}
               </button>
             </li>

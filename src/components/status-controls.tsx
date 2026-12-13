@@ -67,17 +67,15 @@ export function StatusControls({ id, current, role, canMove, roiGaps = [] }: Pro
   }
 
   return (
-    <div className="space-y-3">
-      <h2 className="eyebrow">
-        Move it forward
-      </h2>
+    <div className="card space-y-4 p-5">
+      <h2 className="eyebrow">Move it forward</h2>
       {options.length > 0 && (
         <div className="space-y-2">
           <select
             aria-label="New status"
             value={target}
             onChange={(e) => setTarget(e.target.value as UcStatus | "")}
-            className="w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm"
+            className="w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm placeholder:text-ink-faint focus:border-accent"
           >
             <option value="">Change status…</option>
             {options.map((s) => (
@@ -96,8 +94,8 @@ export function StatusControls({ id, current, role, canMove, roiGaps = [] }: Pro
               {confirming ? (
                 <>
                   {roiGaps.length > 0 && (
-                    <div className="border-l-2 border-flag bg-flag-wash px-3 py-2 text-sm">
-                      <p className="font-medium">
+                    <div className="rounded-r-md border-l-2 border-flag bg-flag-wash px-3 py-2.5 text-sm">
+                      <p className="font-medium text-ink">
                         Heads up — the ROI checklist still lists:
                       </p>
                       <ul className="mt-1 list-disc space-y-0.5 pl-5 text-ink-muted">
@@ -112,7 +110,7 @@ export function StatusControls({ id, current, role, canMove, roiGaps = [] }: Pro
                   )}
                   <label
                     htmlFor="annual-roi-note"
-                    className="block text-sm font-medium"
+                    className="block text-sm font-medium text-ink"
                   >
                     Annual ROI (required)
                   </label>
@@ -122,7 +120,7 @@ export function StatusControls({ id, current, role, canMove, roiGaps = [] }: Pro
                     rows={3}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    className="w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm"
+                    className="w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm placeholder:text-ink-faint focus:border-accent"
                   />
                 </>
               ) : (
@@ -131,14 +129,14 @@ export function StatusControls({ id, current, role, canMove, roiGaps = [] }: Pro
                   placeholder="Note (optional)"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  className="w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm placeholder:text-ink-faint focus:border-accent"
                 />
               )}
               <button
                 type="button"
                 onClick={apply}
                 disabled={pending || (confirming && !note.trim())}
-                className="w-full rounded-md bg-ink px-3 py-2 text-sm text-paper hover:bg-ink/85 disabled:opacity-60"
+                className="btn-primary w-full disabled:opacity-60"
               >
                 {pending ? "Applying…" : `Move to ${STATUS_LABELS[target as UcStatus]}`}
               </button>
@@ -148,12 +146,12 @@ export function StatusControls({ id, current, role, canMove, roiGaps = [] }: Pro
       )}
 
       {role === "admin" && (current === "launched" || current === "qualified") && (
-        <div className="border-t border-hairline pt-3">
+        <div className="border-t border-hairline pt-4">
           {!rejecting ? (
             <button
               type="button"
               onClick={() => setRejecting(true)}
-              className="text-sm text-ink-muted underline-offset-2 hover:text-accent hover:underline"
+              className="text-sm text-ink-muted underline-offset-2 hover:text-flag hover:underline"
             >
               Reject at the Qualified gate…
             </button>
@@ -165,21 +163,21 @@ export function StatusControls({ id, current, role, canMove, roiGaps = [] }: Pro
                 rows={3}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full rounded-md border border-hairline-strong bg-surface px-3 py-2 text-sm"
+                className="w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-sm placeholder:text-ink-faint focus:border-accent"
               />
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={reject}
                   disabled={pending || !reason.trim()}
-                  className="rounded-md bg-accent px-3 py-1.5 text-sm text-white hover:bg-accent-deep disabled:opacity-60"
+                  className="rounded-md bg-flag px-3.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-ink disabled:opacity-60"
                 >
                   Reject with reason
                 </button>
                 <button
                   type="button"
                   onClick={() => setRejecting(false)}
-                  className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm"
+                  className="btn-secondary px-3.5 py-1.5"
                 >
                   Cancel
                 </button>

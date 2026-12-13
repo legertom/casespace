@@ -18,15 +18,15 @@ function Gate({
     <li className="flex items-start gap-2 text-sm" title={help}>
       <span
         aria-hidden
-        className={`mt-0.5 inline-flex size-4 items-center justify-center rounded-sm border text-[10px] ${
+        className={`mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded border text-[10px] font-bold ${
           ok
-            ? "border-st-qualified bg-st-qualified text-white"
-            : "border-hairline-strong text-transparent"
+            ? "border-accent bg-accent text-white"
+            : "border-hairline-strong bg-paper text-transparent"
         }`}
       >
         ✓
       </span>
-      <span className={ok ? "" : "text-ink-muted"}>
+      <span className={ok ? "text-ink" : "text-ink-muted"}>
         {children}
         <span className="sr-only">{ok ? " — met" : " — not met"}</span>
       </span>
@@ -46,11 +46,11 @@ export function RecordGates({
 }) {
   const gates = documentedGatesComplete(uc);
   return (
-    <div className="card p-4">
+    <div className="card p-5">
       <h2 className="eyebrow">
         Documented gates {gates ? "· all four met" : ""}
       </h2>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-4 space-y-2.5">
         {editable ? (
           <>
             <GateToggle

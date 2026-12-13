@@ -4,6 +4,7 @@ import { fmtDate } from "@/lib/format";
 import { listCoachFailures } from "@/server/coach-failures";
 import { listFeedback } from "@/server/feedback-queries";
 import { FeedbackItem } from "@/components/feedback/feedback-item";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata = { title: "Feedback" };
 
@@ -50,22 +51,34 @@ export default async function FeedbackPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-4xl tracking-tight">Feedback</h1>
-      <p className="mt-2 max-w-prose text-ink-muted">
-        What people hit while using CaseSpace — reported from the error banner
-        or the feedback button, with the underlying error attached where there
-        was one. Admin-only; reporters see their own report land and nothing
-        else.
-      </p>
+      <PageHeader
+        eyebrow="Run the program"
+        title="Feedback"
+        lede={
+          <p>
+            What people hit while using CaseSpace — reported from the error
+            banner or the feedback button, with the underlying error attached
+            where there was one. Admin-only; reporters see their own report
+            land and nothing else.
+          </p>
+        }
+      />
 
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl tracking-tight">
-          Open {open.length > 0 && <span className="text-ink-faint">({open.length})</span>}
+      <section className="mt-12">
+        <h2 className="font-serif text-2xl tracking-tight text-ink md:text-[1.75rem]">
+          Open{" "}
+          {open.length > 0 && (
+            <span className="font-sans text-lg tracking-normal text-ink-faint">
+              ({open.length})
+            </span>
+          )}
         </h2>
         {open.length === 0 ? (
-          <p className="mt-3 text-ink-muted">Nothing open. Quiet is good.</p>
+          <p className="card mt-5 px-6 py-5 text-ink-muted">
+            Nothing open. Quiet is good.
+          </p>
         ) : (
-          <ul className="mt-3 space-y-3">
+          <ul className="mt-5 space-y-3">
             {open.map((f) => (
               <FeedbackItem key={f.id} item={{ ...f, createdAt: fmtDate(f.createdAt) }} />
             ))}
@@ -74,9 +87,11 @@ export default async function FeedbackPage() {
       </section>
 
       {done.length > 0 && (
-        <section className="mt-10">
-          <h2 className="font-serif text-2xl text-ink-muted">Resolved</h2>
-          <ul className="mt-3 space-y-3">
+        <section className="mt-12">
+          <h2 className="font-serif text-2xl tracking-tight text-ink-muted md:text-[1.75rem]">
+            Resolved
+          </h2>
+          <ul className="mt-5 space-y-3">
             {done.map((f) => (
               <FeedbackItem
                 key={f.id}
@@ -87,31 +102,35 @@ export default async function FeedbackPage() {
         </section>
       )}
 
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl tracking-tight">
+      <section className="mt-12">
+        <h2 className="font-serif text-2xl tracking-tight text-ink md:text-[1.75rem]">
           Coach failures{" "}
           {failures.length > 0 && (
-            <span className="text-ink-faint">({failures.length})</span>
+            <span className="font-sans text-lg tracking-normal text-ink-faint">
+              ({failures.length})
+            </span>
           )}
         </h2>
-        <p className="mt-2 max-w-prose text-sm text-ink-muted">
+        <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-ink-muted">
           Every Coach turn that failed in the last 30 days, whether or not
           anyone reported it. Who, when, and the error — never what they
           typed. The reference is the one they were shown.
         </p>
         {failures.length === 0 ? (
-          <p className="mt-3 text-ink-muted">None. Quiet is good.</p>
+          <p className="card mt-5 px-6 py-5 text-ink-muted">None. Quiet is good.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-hairline card">
+          <ul className="card mt-5 divide-y divide-hairline">
             {failures.map((f) => (
-              <li key={f.id} className="px-4 py-3">
+              <li key={f.id} className="px-5 py-4">
                 <p className="text-sm text-ink-faint">
                   {f.userName ?? "Someone"} · {failureTimeFmt.format(f.createdAt)}
                   {" · "}ref {f.ref}
                   {reportedRefs.has(f.ref) && <span> · reported above</span>}
                 </p>
                 <p className="mt-1 text-sm">
-                  {FAILURE_KINDS[f.kind] ?? f.kind}
+                  <span className="font-medium text-ink">
+                    {FAILURE_KINDS[f.kind] ?? f.kind}
+                  </span>
                   <span className="text-ink-faint">
                     {" · "}
                     {FAILURE_STAGES[f.stage] ?? f.stage}
@@ -121,7 +140,7 @@ export default async function FeedbackPage() {
                   </span>
                 </p>
                 {f.detail && (
-                  <p className="mt-1 break-words font-mono text-xs text-ink-muted">
+                  <p className="mt-2 break-words rounded-md border border-hairline bg-surface px-3 py-2 font-mono text-xs text-ink-muted">
                     {f.detail}
                   </p>
                 )}

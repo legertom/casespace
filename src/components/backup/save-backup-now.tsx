@@ -19,7 +19,7 @@ export function SaveBackupNow() {
             setResult(await saveBackupNowAction());
           })
         }
-        className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-surface disabled:opacity-60"
+        className="btn-secondary disabled:opacity-60"
       >
         {pending ? "Saving…" : "Save one now"}
       </button>

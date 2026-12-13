@@ -76,7 +76,7 @@ export function CommentComposer({
           type="button"
           onClick={submit}
           disabled={pending || !value.trim()}
-          className="rounded-md bg-ink px-3 py-1.5 text-sm text-paper hover:bg-ink/85 disabled:opacity-60"
+          className="btn-primary px-3.5 py-1.5 disabled:opacity-60"
         >
           {pending ? "Posting…" : submitLabel}
         </button>
@@ -84,7 +84,7 @@ export function CommentComposer({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm"
+            className="btn-secondary px-3.5 py-1.5"
           >
             Cancel
           </button>
@@ -93,7 +93,7 @@ export function CommentComposer({
       {error && (
         <p
           role="alert"
-          className="border-l-2 border-accent bg-accent-wash px-3 py-2 text-sm"
+          className="rounded-r-md border-l-2 border-flag bg-flag-wash px-3 py-2 text-sm text-ink"
         >
           {error}
         </p>

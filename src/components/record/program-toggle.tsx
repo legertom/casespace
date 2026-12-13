@@ -45,9 +45,9 @@ export function ProgramToggle({
           disabled={pending}
           onChange={(e) => toggle(e.target.checked)}
           aria-label="Counts toward the program"
-          className="mt-0.5"
+          className="mt-0.5 accent-[var(--color-accent)]"
         />
-        <span className={inProgram ? "" : "text-ink-muted"}>
+        <span className={inProgram ? "text-ink" : "text-ink-muted"}>
           Counts toward the program
         </span>
       </label>
