@@ -166,7 +166,7 @@ export default async function PersonPage({
           <p className="max-w-md text-ink-muted">
             {isMe ? (
               <>
-                Built something with AI, however small?{" "}
+                Built something with AI?{" "}
                 <Link
                   href="/use-cases/new"
                   className="font-medium text-accent-deep underline underline-offset-2"

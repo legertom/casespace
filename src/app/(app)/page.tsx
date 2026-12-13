@@ -283,7 +283,7 @@ export default async function Home() {
         >
           {mine.length === 0 ? (
             <p className="max-w-md text-ink-muted">
-              Nothing credits you yet. Built something with AI, however small?{" "}
+              Nothing credits you yet. Built something with AI?{" "}
               <Link
                 href="/use-cases/new"
                 className="font-medium text-accent-deep underline underline-offset-2"
@@ -320,8 +320,8 @@ export default async function Home() {
               Built something with AI?
             </h2>
             <p className="mt-2 max-w-lg text-paper/80">
-              However small. Log it in five minutes — the Coach can fill in
-              the form from a conversation or your notes.
+              Log it in five minutes. The Coach can fill in the form from a
+              conversation or your notes.
             </p>
           </div>
           <Link

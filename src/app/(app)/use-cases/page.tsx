@@ -242,7 +242,7 @@ export default async function UseCasesPage({
           </p>
           {canCreateUseCase(user.role) && (
             <p className="mt-2 text-ink-muted">
-              Built something with AI, however small?{" "}
+              Built something with AI?{" "}
               <Link
                 href="/use-cases/new"
                 className="font-medium text-accent-deep underline underline-offset-2"
