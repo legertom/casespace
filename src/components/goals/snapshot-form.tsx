@@ -13,7 +13,7 @@ export function SnapshotForm({ metricKey }: { metricKey: string }) {
 
   return (
     <form
-      className="flex flex-wrap items-end gap-2"
+      className="flex flex-wrap items-end gap-3"
       onSubmit={(e) => {
         e.preventDefault();
         setError(null);
@@ -32,7 +32,7 @@ export function SnapshotForm({ metricKey }: { metricKey: string }) {
         });
       }}
     >
-      <label className="text-xs text-ink-muted">
+      <label className="text-xs font-medium text-ink-muted">
         New reading (%)
         <input
           type="number"
@@ -42,28 +42,28 @@ export function SnapshotForm({ metricKey }: { metricKey: string }) {
           required
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          className="mt-1 block w-24 rounded-md border border-hairline-strong bg-surface px-2 py-1.5 text-sm text-ink"
+          className="mt-1 block w-24 rounded-md border border-hairline-strong bg-paper px-2.5 py-1.5 text-sm tabular-nums text-ink transition-colors hover:border-accent focus:border-accent"
         />
       </label>
-      <label className="text-xs text-ink-muted">
+      <label className="text-xs font-medium text-ink-muted">
         Survey date
         <input
           type="date"
           required
           value={takenOn}
           onChange={(e) => setTakenOn(e.target.value)}
-          className="mt-1 block rounded-md border border-hairline-strong bg-surface px-2 py-1.5 text-sm text-ink"
+          className="mt-1 block rounded-md border border-hairline-strong bg-paper px-2.5 py-1.5 text-sm text-ink transition-colors hover:border-accent focus:border-accent"
         />
       </label>
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md border border-hairline-strong px-3 py-1.5 text-sm hover:bg-paper disabled:opacity-60"
+        className="btn-secondary disabled:opacity-60"
       >
         {pending ? "Saving…" : "Record"}
       </button>
       {error && (
-        <p role="alert" className="w-full text-sm text-accent">
+        <p role="alert" className="w-full text-sm text-flag">
           {error}
         </p>
       )}

@@ -42,7 +42,7 @@ export function PipelineSwitcher({
       <div
         role="group"
         aria-label="Pipeline chart"
-        className="mb-4 flex flex-wrap items-center gap-2"
+        className="mb-6 inline-flex flex-wrap items-center gap-1 rounded-lg bg-surface p-1 ring-1 ring-inset ring-hairline"
       >
         {PIPELINE_CHARTS.map((option) => (
           <button
@@ -51,10 +51,10 @@ export function PipelineSwitcher({
             aria-pressed={choice === option}
             title={PIPELINE_CHART_HINTS[option]}
             onClick={() => pick(option)}
-            className={`rounded-md border px-3 py-1 text-sm transition-colors ${
+            className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
               choice === option
-                ? "border-accent bg-accent-wash font-medium text-accent"
-                : "border-hairline-strong text-ink-muted hover:text-ink"
+                ? "bg-paper text-ink shadow-card ring-1 ring-hairline"
+                : "text-ink-muted hover:text-ink"
             }`}
           >
             {PIPELINE_CHART_LABELS[option]}
@@ -62,7 +62,7 @@ export function PipelineSwitcher({
         ))}
       </div>
       {charts[choice]}
-      <p className="mt-3 text-sm text-ink-muted">{PIPELINE_CHART_HINTS[choice]}</p>
+      <p className="mt-4 text-sm text-ink-muted">{PIPELINE_CHART_HINTS[choice]}</p>
     </div>
   );
 }

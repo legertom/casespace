@@ -37,7 +37,7 @@ export function PulseChart({ points, targetValue, unit, label }: Props) {
       <ResponsiveContainer width="100%" height={180}>
         <LineChart
           data={points}
-          margin={{ top: 12, right: 76, bottom: 0, left: -18 }}
+          margin={{ top: 12, right: 76, bottom: 0, left: -6 }}
         >
           <CartesianGrid stroke={PALETTE.hairline} strokeWidth={1} vertical={false} />
           <XAxis
@@ -58,13 +58,16 @@ export function PulseChart({ points, targetValue, unit, label }: Props) {
           <Tooltip
             formatter={(value) => [`${value}${unit}`, label]}
             labelFormatter={(d) => fmtTick(String(d))}
+            cursor={{ stroke: PALETTE.hairlineStrong, strokeWidth: 1 }}
             contentStyle={{
               backgroundColor: PALETTE.paper,
-              border: `1px solid ${PALETTE.hairlineStrong}`,
-              borderRadius: 6,
+              border: `1px solid ${PALETTE.hairline}`,
+              borderRadius: 8,
+              boxShadow: "var(--shadow-lift)",
               fontSize: 13,
               color: PALETTE.ink,
             }}
+            labelStyle={{ color: PALETTE.inkMuted, marginBottom: 2 }}
           />
           <ReferenceLine
             y={targetValue}
@@ -81,9 +84,9 @@ export function PulseChart({ points, targetValue, unit, label }: Props) {
             type="monotone"
             dataKey="value"
             stroke={PALETTE.accent}
-            strokeWidth={2}
-            dot={{ r: 4, fill: PALETTE.accent, strokeWidth: 0 }}
-            activeDot={{ r: 5 }}
+            strokeWidth={2.5}
+            dot={{ r: 4.5, fill: PALETTE.accent, stroke: PALETTE.paper, strokeWidth: 2 }}
+            activeDot={{ r: 6, fill: PALETTE.accentDeep, stroke: PALETTE.paper, strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </LineChart>

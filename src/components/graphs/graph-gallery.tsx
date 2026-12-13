@@ -36,6 +36,7 @@ import {
   StandingFunnel,
   TaperedTrack,
 } from "./funnels";
+import { Section } from "@/components/ui/section";
 
 /** A plausible shape for the pipeline at the 45-record target. */
 const AT_TARGET = [12, 9, 6, 7, 4, 4, 3];
@@ -260,11 +261,22 @@ const NUMBERS = new Map<Entry, string>([[REPLACED, "00"]]);
   ...PROPOSALS,
 ].forEach((entry, i) => NUMBERS.set(entry, String(i + 1).padStart(2, "0")));
 
+/**
+ * Badge tones. The warm highlight is reserved for confirmed positive ROI, so
+ * "On the dashboard" takes the solid blue instead; the retired chart goes
+ * neutral, and the label always says what the colour means.
+ */
 const BADGES = {
-  shipped: { text: "On the dashboard", cls: "bg-st-confirmed/12 text-st-confirmed" },
-  replaced: { text: "Replaced", cls: "bg-accent-wash text-accent" },
+  shipped: { text: "On the dashboard", cls: "bg-accent text-paper" },
+  replaced: {
+    text: "Replaced",
+    cls: "bg-surface text-ink-muted ring-1 ring-inset ring-hairline-strong",
+  },
   "needs-data": { text: "Needs new data", cls: "bg-flag-wash text-flag" },
-  "keeps-figures": { text: "Keeps the figures", cls: "bg-accent-wash text-accent" },
+  "keeps-figures": {
+    text: "Keeps the figures",
+    cls: "bg-accent-wash text-accent-deep",
+  },
 } as const;
 
 function Specimen({ entry, n }: { entry: Entry; n: number[] }) {
@@ -272,23 +284,31 @@ function Specimen({ entry, n }: { entry: Entry; n: number[] }) {
   const badge = entry.badge ? BADGES[entry.badge] : null;
   return (
     <article
-      className={`overflow-hidden rounded-lg border bg-surface ${
-        entry.badge === "shipped" ? "border-st-confirmed/40" : "border-hairline"
+      className={`overflow-hidden rounded-lg border bg-paper shadow-card ${
+        entry.badge === "shipped" ? "border-accent/50" : "border-hairline"
       }`}
     >
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5 border-b border-hairline px-5 py-3.5">
-        <span className="font-mono text-xs tabular-nums text-ink-faint">
-          {NUMBERS.get(entry)}
-        </span>
-        <h3 className="font-serif text-lg">{entry.name}</h3>
-        {badge && (
-          <span className={`rounded px-2 py-0.5 text-[0.65rem] font-medium uppercase tracking-wide ${badge.cls}`}>
-            {badge.text}
+      <div className="border-b border-hairline bg-surface px-5 py-4 md:px-6">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+          <span className="font-mono text-xs tabular-nums text-ink-faint">
+            {NUMBERS.get(entry)}
           </span>
-        )}
-        <p className="basis-full max-w-prose text-sm text-ink-muted">{entry.verdict}</p>
+          <h3 className="font-serif text-lg tracking-tight text-ink">
+            {entry.name}
+          </h3>
+          {badge && (
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide ${badge.cls}`}
+            >
+              {badge.text}
+            </span>
+          )}
+        </div>
+        <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-ink-muted">
+          {entry.verdict}
+        </p>
       </div>
-      <div className="overflow-x-auto px-5 py-5">
+      <div className="overflow-x-auto px-5 py-6 md:px-6">
         <div className="min-w-[520px]">
           <Draw n={n} />
         </div>
@@ -316,25 +336,29 @@ export function GraphGallery({ live }: { live: number[] }) {
 
   return (
     <div>
-      <div className="sticky top-0 z-10 -mx-4 mb-10 border-y border-hairline bg-paper/95 px-4 py-2.5 backdrop-blur">
+      {/* Sticks under the app header (h-16), bleeding to the edges of the
+          page's px-6 gutter so the drawings scroll cleanly beneath it. */}
+      <div className="sticky top-16 z-10 -mx-6 mb-12 border-b border-hairline bg-paper/95 px-6 py-3 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="text-xs uppercase tracking-wider text-ink-faint">Data</span>
-          {controls.map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={mode === key}
-              onClick={() => choose(key)}
-              className={`rounded-md border px-3 py-1 text-sm transition-colors ${
-                mode === key
-                  ? "border-accent bg-accent-wash font-medium text-accent"
-                  : "border-hairline-strong text-ink-muted hover:text-ink"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-          <p className="basis-full text-xs tabular-nums text-ink-faint">
+          <span className="eyebrow">Data</span>
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-surface p-1 ring-1 ring-inset ring-hairline">
+            {controls.map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={mode === key}
+                onClick={() => choose(key)}
+                className={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${
+                  mode === key
+                    ? "bg-paper text-ink shadow-card ring-1 ring-hairline"
+                    : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="basis-full whitespace-pre-wrap text-xs tabular-nums text-ink-faint">
             {n
               .map(
                 (v, i) =>
@@ -346,131 +370,147 @@ export function GraphGallery({ live }: { live: number[] }) {
         </div>
       </div>
 
-      <div className="space-y-16">
-        <section className="space-y-5">
-          <div className="max-w-prose space-y-3">
-            <h2 className="font-serif text-2xl tracking-tight">What was wrong with the old one</h2>
-            <p className="text-ink-muted">
+      <div className="space-y-20">
+        <Section
+          title="What was wrong with the old one"
+          description={
+            <p>
               Seven bars, each scaled against the busiest stage. That works when
               the numbers are large and spread out; ours are neither. The busiest
               stage is always a full-width bar, so a stage holding 3 and a stage
               holding 40 look identical — and an empty stage got a stub of colour
               that read as a small non-zero value.
             </p>
-          </div>
+          }
+        >
           <Specimen entry={REPLACED} n={n} />
-        </section>
+        </Section>
 
-        <section className="space-y-5">
-          <div className="max-w-prose space-y-3">
-            <h2 className="font-serif text-2xl tracking-tight">What shipped</h2>
-            <p className="text-ink-muted">
+        <Section
+          title="What shipped"
+          description={
+            <p>
               A transit line. One station per status, one standing figure for
               every record waiting there, so a busy stage is a crowded platform.
               A figure is always the same size — a busier station stands deeper,
               never denser — and crowds wrap into ranks of eight, spread evenly,
               so no rank is ever left holding a single figure.
             </p>
-          </div>
+          }
+        >
           <Specimen entry={SHIPPED} n={n} />
-        </section>
+        </Section>
 
-        <section className="space-y-5">
-          <div className="max-w-prose space-y-3">
-            <h2 className="font-serif text-2xl tracking-tight">As a sales funnel</h2>
-            <p className="text-ink-muted">
-              Five ways to restructure it the way Kate asked. All of them encode{" "}
-              <strong className="font-medium text-ink">cumulative reach</strong>{" "}
-              — the width at a stage is how many records are at that stage or
-              beyond — which is what makes a funnel a funnel. The first two keep
-              the standing figures from the current chart; the last three are
-              funnels proper.
-            </p>
-            <div className="space-y-2 rounded-md border border-flag/30 bg-flag-wash/60 px-4 py-3 text-sm">
-              <p className="font-medium">Two things to weigh before choosing one</p>
-              <p className="text-ink-muted">
-                <strong className="font-medium text-ink">
-                  A funnel implies passed through; this shows at or beyond.
-                </strong>{" "}
-                An admin can move a record from any status to any other,
-                including straight to Confirmed Positive ROI without it ever
-                being Qualified. So the widths are true of the casebook right
-                now, but the conversion percentages are computed from that
-                snapshot rather than from the transitions in{" "}
-                <code className="rounded bg-accent-wash px-1">status_changes</code>
-                . Reading them as real conversion needs that query first.
+        <Section
+          title="As a sales funnel"
+          description={
+            <div className="space-y-4">
+              <p>
+                Five ways to restructure it the way Kate asked. All of them encode{" "}
+                <strong className="font-medium text-ink">cumulative reach</strong>{" "}
+                — the width at a stage is how many records are at that stage or
+                beyond — which is what makes a funnel a funnel. The first two keep
+                the standing figures from the current chart; the last three are
+                funnels proper.
               </p>
-              <p className="text-ink-muted">
-                <strong className="font-medium text-ink">
-                  A funnel can never look wrong.
-                </strong>{" "}
-                Cumulative reach only falls as you move down the pipeline, so
-                every drawing here narrows tidily whatever the data does — hit{" "}
-                <em>Shuffle</em> and watch none of them look surprised. That is
-                the property the rest of this page argues against. It is a fair
-                trade for a shape everyone already reads fluently, but it should
-                be a knowing one.
-              </p>
+              <div className="space-y-2 rounded-lg border border-flag/30 bg-flag-wash px-5 py-4 text-sm leading-relaxed">
+                <p className="font-medium text-ink">
+                  Two things to weigh before choosing one
+                </p>
+                <p className="text-ink-muted">
+                  <strong className="font-medium text-ink">
+                    A funnel implies passed through; this shows at or beyond.
+                  </strong>{" "}
+                  An admin can move a record from any status to any other,
+                  including straight to Confirmed Positive ROI without it ever
+                  being Qualified. So the widths are true of the casebook right
+                  now, but the conversion percentages are computed from that
+                  snapshot rather than from the transitions in{" "}
+                  <code className="rounded bg-paper px-1 text-ink">status_changes</code>
+                  . Reading them as real conversion needs that query first.
+                </p>
+                <p className="text-ink-muted">
+                  <strong className="font-medium text-ink">
+                    A funnel can never look wrong.
+                  </strong>{" "}
+                  Cumulative reach only falls as you move down the pipeline, so
+                  every drawing here narrows tidily whatever the data does — hit{" "}
+                  <em>Shuffle</em> and watch none of them look surprised. That is
+                  the property the rest of this page argues against. It is a fair
+                  trade for a shape everyone already reads fluently, but it should
+                  be a knowing one.
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="space-y-5">
+          }
+        >
+          <div className="space-y-6">
             {FUNNELS.map((entry) => (
               <Specimen key={entry.name} entry={entry} n={n} />
             ))}
           </div>
-        </section>
+        </Section>
 
-        <section className="space-y-12">
-          <div className="max-w-prose space-y-3">
-            <h2 className="font-serif text-2xl tracking-tight">The fourteen it beat</h2>
-            <p className="text-ink-muted">
+        <Section
+          title="The fourteen it beat"
+          description={
+            <p>
               Fifteen designs were drawn against the same data. Here are the
               fourteen that were not chosen, grouped into three families by what
               they encode — the family matters more than the styling, because it
               decides which question a chart can answer at all.
             </p>
+          }
+        >
+          <div className="space-y-14">
+            {FAMILIES.map((family) => (
+              <div key={family.title} className="space-y-6">
+                <div className="max-w-prose space-y-1.5 border-t border-hairline pt-6">
+                  <h3 className="font-serif text-xl tracking-tight text-ink">
+                    {family.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-ink-muted">
+                    {family.note}
+                  </p>
+                </div>
+                <div className="space-y-6">
+                  {family.entries.map((entry) => (
+                    <Specimen key={entry.name} entry={entry} n={n} />
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-          {FAMILIES.map((family) => (
-            <div key={family.title} className="space-y-5">
-              <div className="max-w-prose space-y-2 border-t border-hairline pt-5">
-                <h3 className="font-serif text-xl">{family.title}</h3>
-                <p className="text-sm text-ink-muted">{family.note}</p>
-              </div>
-              <div className="space-y-5">
-                {family.entries.map((entry) => (
-                  <Specimen key={entry.name} entry={entry} n={n} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </section>
+        </Section>
 
-        <section className="space-y-5">
-          <div className="max-w-prose space-y-3 border-t border-hairline pt-5">
-            <h2 className="font-serif text-2xl tracking-tight">Five worth considering next</h2>
-            <p className="text-ink-muted">
-              Every drawing above answers the same question: how many records are
-              at each status right now. These five ask something the dashboard
-              cannot currently answer, because each needs a dimension we record
-              but never query — how long a record has stood where it is, how the
-              crowd moved week to week, whose team it belongs to.
-            </p>
-            <p className="text-sm text-flag">
-              The shapes are real. The numbers in them are derived from the
-              counts above, not measured, so read the form and ignore the
-              figures.
-            </p>
-          </div>
-          <div className="space-y-5">
+        <Section
+          title="Five worth considering next"
+          description={
+            <div className="space-y-3">
+              <p>
+                Every drawing above answers the same question: how many records
+                are at each status right now. These five ask something the
+                dashboard cannot currently answer, because each needs a dimension
+                we record but never query — how long a record has stood where it
+                is, how the crowd moved week to week, whose team it belongs to.
+              </p>
+              <p className="text-sm text-flag">
+                The shapes are real. The numbers in them are derived from the
+                counts above, not measured, so read the form and ignore the
+                figures.
+              </p>
+            </div>
+          }
+        >
+          <div className="space-y-6">
             {PROPOSALS.map((entry) => (
               <Specimen key={entry.name} entry={entry} n={n} />
             ))}
           </div>
-        </section>
+        </Section>
 
-        <section className="max-w-prose space-y-4 border-t border-hairline pt-5">
-          <h2 className="font-serif text-2xl tracking-tight">How it was decided</h2>
-          <dl className="space-y-3 text-sm">
+        <Section title="How it was decided">
+          <dl className="card max-w-3xl divide-y divide-hairline text-sm">
             {[
               ["Honest at 1", "Most stages hold a handful of records. Anything needing large numbers to say something was out."],
               ["Honest at 45", `Every design was drawn against the live casebook, the ${TARGET_DOCUMENTED}-record target, and randomly shuffled counts.`],
@@ -478,13 +518,13 @@ export function GraphGallery({ live }: { live: number[] }) {
               ["The number you click matches the number you land on", "Each station links to its own filtered list. A chart of running totals would show one number and deliver another."],
               ["Legible without instruction", "No legend, no scale to consult. A crowded platform explains itself to someone opening the dashboard for the first time."],
             ].map(([term, detail]) => (
-              <div key={term}>
-                <dt className="font-medium">{term}</dt>
-                <dd className="text-ink-muted">{detail}</dd>
+              <div key={term} className="px-5 py-4">
+                <dt className="font-medium text-ink">{term}</dt>
+                <dd className="mt-0.5 leading-relaxed text-ink-muted">{detail}</dd>
               </div>
             ))}
           </dl>
-        </section>
+        </Section>
       </div>
     </div>
   );
