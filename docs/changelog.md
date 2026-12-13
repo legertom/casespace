@@ -44,6 +44,16 @@ in-app report it came from.
 
 ## 2026-12-13
 
+### Before you sign in, CaseSpace explains itself
+Requested by: Tom Leger
+
+The sign-in page is now a proper introduction to CaseSpace: what it is,
+what it does for the people building with AI, for leaders and for
+everyone else at Clever, how a workflow goes from first idea to confirmed
+result, and the rules the app keeps. Send the link to someone who hasn't
+been in yet — they'll know what they're looking at before they sign in.
+Nothing on it is company data; the real numbers are one sign-in away.
+
 ### CaseSpace has a new look, and opens on what Clever has achieved
 Requested by: Tom Leger
 

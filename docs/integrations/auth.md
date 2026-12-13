@@ -4,8 +4,10 @@ surface:
   - /signin
   - /api/auth/[...nextauth]
 audience: engineering
-updated: 2026-08-26
+updated: 2026-12-13
 code:
+  - src/components/landing/landing-mock.tsx
+  - src/components/landing/landing-sections.tsx
   - src/lib/login-role.ts
   - src/lib/auth-provision.ts
   - src/app/signin/page.tsx
@@ -30,9 +32,15 @@ turned away.
 ## What an anonymous visitor sees
 
 Every page redirects an anonymous request to `/signin`, so that page is
-CaseSpace's entire public face. It carries what a link unfurl (Slack,
-iMessage) or an AI scraper needs to understand the app: a paragraph of prose
-describing what's inside, Open Graph and Twitter tags with the app's public
+CaseSpace's entire public face — and it is built as one. It reads like a
+product page: a headline and a picture of an example record, then what
+CaseSpace does (capture, prove, share), its six features, how a workflow
+moves from idea to confirmed result, who it's for, and the rules it keeps
+(hours not dollars; AI drafts, people decide; names on work, not
+leaderboards; open to everyone at Clever). Sign in with Google sits in the
+hero and again at the foot of the page. The page also carries what a link
+unfurl (Slack, iMessage) or an AI scraper needs to understand the app:
+prose describing what's inside, Open Graph and Twitter tags with the app's public
 description (in the root layout, so every route serves them), a generated
 social card at `/opengraph-image`, and schema.org JSON-LD. The public
 description lives in one place — `PUBLIC_DESCRIPTION` in
@@ -136,6 +144,18 @@ That role is the owner's **real** role, re-derived per request like the
 browser's — tokens are deliberately not subject to `view as` — so the same
 `POST /api/v1/use-cases` body creates a program record from an AI Lead's
 token and a community record from an employee's. See [counting rules](../concepts/counting-rules.md#program-and-community).
+
+## Rules that surprise people
+
+**Nothing on the sign-in page comes from the database.** No counts, no
+records, no names: anyone on the internet can load `/signin`, and so can
+every scraper and link preview. The example record in the picture is
+invented and labelled "Example"; its numbers are illustrative. The live
+story — how many workflows, who built them, the hours they give back — is
+[the home page](../features/home.md), one sign-in away.
+
+**The access-denied message names no one.** It says to ask "a CaseSpace
+admin", not a person, for the same reason.
 
 ## Related
 
