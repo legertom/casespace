@@ -40,14 +40,15 @@ export function RecordHeader({
   // Score the ROI with the Coach, or have it reviewed for confirmation —
   // one door, labelled by what the record still needs. See lib/roi.
   const roiAction = roiCoachAction(uc, editable);
-  // The ROI nudge is for the person whose record it is: an admin who can edit
-  // everything would otherwise meet it on every unscored record they open.
+  // An unscored record of your own has a clearer next step than the discovery
+  // hint points at, so that hint steps aside. (The Score button itself carries
+  // no hint bubble: an admin met it on every unscored record they opened.)
   const nudgeRoi = roiAction === "score" && mine;
   // The record's next step as a big band under the title: Move to Launched
   // before launch, Score the ROI once it is live with no number yet. Both
-  // are for the record's own people. While one shows, the small buttons in
-  // the row drop their hint bubbles, which would otherwise sit on the band,
-  // and the row's Score button steps aside for the band's.
+  // are for the record's own people. While one shows, the discovery hint
+  // stays down, since it would otherwise sit on the band, and the row's
+  // Score button steps aside for the band's.
   const roiBand = offersRoiButton(uc, { mine, editable });
   const band = canLaunch || roiBand;
 
@@ -128,8 +129,8 @@ export function RecordHeader({
           {/* Open to anyone who can see the record, unlike the two beside it:
               thinking about somebody else's problem with them is not an edit,
               and the checkpoint it produces is the thinker's own note. Its
-              hint steps aside while the ROI one is showing — two marks on one
-              row point at nothing. */}
+              hint steps aside when the record has a clearer next step: an
+              ROI of your own to score, or a big band. */}
           {nudgeRoi || band ? (
             discovery
           ) : (
@@ -137,23 +138,11 @@ export function RecordHeader({
               {discovery}
             </Coachmark>
           )}
-          {roiAction === "score" && !roiBand && (band ? (
+          {roiAction === "score" && !roiBand && (
             <Link href={`/coach?review=${uc.id}`} className="btn-primary">
               Score the ROI with the Coach
             </Link>
-          ) : (
-            <Coachmark
-              id={`score-roi-${uc.id}`}
-              note="Not scored yet. The Coach walks you through Kate's three steps and drafts the record for you to confirm."
-            >
-              <Link
-                href={`/coach?review=${uc.id}`}
-                className="btn-primary"
-              >
-                Score the ROI with the Coach
-              </Link>
-            </Coachmark>
-          ))}
+          )}
           {roiAction === "review" && (
             <Link
               href={`/coach?review=${uc.id}`}
