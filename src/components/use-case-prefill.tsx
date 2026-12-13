@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { ActionResult, ProposalLearning } from "@/server/actions";
 import { computeGapFlags } from "@/lib/gap-flags";
 import type { UseCaseCreateInput } from "@/lib/use-case-input";
@@ -33,9 +33,34 @@ interface PrefillPayload {
 
 /**
  * The review screen the AI doors converge on: the full form, pre-filled, with
- * gap flags on top. Reads the handoff from sessionStorage exactly once.
+ * gap flags on top.
+ *
+ * The handoff lives in sessionStorage, which the server can't see, so this
+ * renders in the browser only. Rendered on the server too, the HTML would hold
+ * the blank form while the first client render held the pre-filled one — a
+ * hydration mismatch. A full page load leaves this spot empty until React
+ * hydrates; arriving by client-side navigation (how both doors get here)
+ * shows the form on the first render.
  */
-export function PrefillUseCaseForm({
+export function PrefillUseCaseForm(props: Props) {
+  const inBrowser = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+  return inBrowser ? <PrefillReview {...props} /> : null;
+}
+
+/** Being in the browser never changes, so there is nothing to listen to. */
+function subscribeToNothing() {
+  return () => {};
+}
+
+/**
+ * Reads the handoff from sessionStorage exactly once, as it mounts: the form
+ * takes its initial values on mount, so the payload must be in hand first.
+ */
+function PrefillReview({
   people,
   teams,
   eltOrgs,
@@ -43,7 +68,6 @@ export function PrefillUseCaseForm({
   onSubmit,
 }: Props) {
   const [payload] = useState<PrefillPayload | null>(() => {
-    if (typeof window === "undefined") return null;
     try {
       const raw = sessionStorage.getItem("casespace-prefill");
       if (!raw) return null;
