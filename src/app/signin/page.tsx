@@ -84,7 +84,7 @@ export default async function SignInPage({
                 id="landing-title"
                 className="mt-5 text-balance font-serif text-[2.75rem] leading-[1.04] tracking-tight sm:text-6xl"
               >
-                See every way Clever is putting AI{" "}
+                Clever is putting AI{" "}
                 <span className="underline decoration-highlight decoration-[3px] underline-offset-[10px]">
                   to work
                 </span>
