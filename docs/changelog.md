@@ -42,6 +42,19 @@ in-app report it came from.
 
 ---
 
+## 2026-12-14
+
+### Delete a use case you logged by mistake, and get it back if you need to
+Requested by: Tom Leger
+
+You can now delete a use case you logged, own, or are credited on. Scroll to
+the very bottom of the record, click the red **Delete use case** button, and
+type "delete" to confirm. It leaves the casebook, the counts and search
+straight away. Nothing is lost for good: deleted records go to a trash that
+only admins can see, under **Trash** in the admin menu, where any of them can
+be restored exactly as it was, with its status, credit, links and comments.
+The record's Activity shows who deleted it and who brought it back.
+
 ## 2026-12-13
 
 ### Every program number on one page, ready to copy

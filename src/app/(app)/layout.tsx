@@ -5,6 +5,7 @@ import { aiConfigured } from "@/lib/ai/config";
 import {
   canCreateUseCase,
   canViewCoachLearnings,
+  canViewTrash,
   canViewWins,
 } from "@/lib/permissions";
 import { VIEW_AS_LABELS, VIEW_AS_PROSE, VIEW_AS_ROLES } from "@/lib/view-as";
@@ -35,6 +36,7 @@ export default async function AppLayout({
     user.role === "admin" && { href: "/groups", label: "Saved groups" },
     user.role === "admin" && { href: "/feedback", label: "Feedback" },
     user.role === "admin" && { href: "/backup", label: "Backup" },
+    canViewTrash(user.role) && { href: "/trash", label: "Trash" },
   ].filter((x): x is { href: string; label: string } => !!x);
 
   return (

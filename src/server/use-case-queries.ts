@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, ilike, inArray, isNull, or, sql } from "drizzle-orm";
+import { and, desc, eq, ilike, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import {
   eltOrgs,
@@ -263,6 +263,77 @@ export async function getUseCase(id: string) {
 }
 
 export type UseCaseDetail = NonNullable<Awaited<ReturnType<typeof getUseCase>>>;
+
+export interface TrashedUseCase {
+  id: string;
+  title: string;
+  description: string;
+  status: UcStatus;
+  inProgram: boolean;
+  ownerName: string | null;
+  teamName: string | null;
+  createdByName: string | null;
+  deletedAt: Date;
+  /** Null for records trashed before the audit row existed (2026-12-14). */
+  deletedByName: string | null;
+}
+
+/**
+ * Everything in the trash, most recently trashed first — the admin Trash
+ * page. Who trashed each one comes from its latest `trashed` audit row; there
+ * is no column for it on use_cases.
+ */
+export async function listTrashedUseCases(): Promise<TrashedUseCase[]> {
+  const db = getDb();
+  const rows = await db
+    .select({
+      id: useCases.id,
+      title: useCases.title,
+      description: useCases.description,
+      status: useCases.status,
+      inProgram: useCases.inProgram,
+      ownerName: useCases.ownerName,
+      teamName: teams.name,
+      createdByName: users.name,
+      deletedAt: useCases.deletedAt,
+    })
+    .from(useCases)
+    .leftJoin(teams, eq(useCases.teamId, teams.id))
+    .leftJoin(users, eq(useCases.createdById, users.id))
+    .where(isNotNull(useCases.deletedAt))
+    .orderBy(desc(useCases.deletedAt));
+  if (rows.length === 0) return [];
+
+  const trashings = await db
+    .select({
+      useCaseId: fieldChanges.useCaseId,
+      byName: users.name,
+    })
+    .from(fieldChanges)
+    .leftJoin(users, eq(fieldChanges.changedById, users.id))
+    .where(
+      and(
+        inArray(
+          fieldChanges.useCaseId,
+          rows.map((r) => r.id),
+        ),
+        eq(fieldChanges.field, "trashed"),
+        eq(fieldChanges.toValue, "true"),
+      ),
+    )
+    .orderBy(desc(fieldChanges.createdAt));
+  // Newest first, so the first row seen per record is its latest trashing.
+  const byWhom = new Map<string, string | null>();
+  for (const t of trashings) {
+    if (!byWhom.has(t.useCaseId)) byWhom.set(t.useCaseId, t.byName);
+  }
+
+  return rows.map((r) => ({
+    ...r,
+    deletedAt: r.deletedAt!,
+    deletedByName: byWhom.get(r.id) ?? null,
+  }));
+}
 
 /** Minimal ownership shape for permission checks. */
 export async function getOwnership(id: string) {

@@ -45,10 +45,13 @@ an API you have not verified in this repo, read the bundled docs for the
 - Model choices live in `src/lib/ai/config.ts` only. Log token usage to
   `ai_usage` for every model call.
 - Every page is visible to every authenticated user — What's New included.
-  Two read exceptions: the adoption pulse charts on Goals (`canViewPulse`)
-  and the `/wins` report (`canViewWins` — annual-ROI notes may carry
-  dollars, which never appear on open surfaces). The casebook and every
-  record's status stay open to all. Admin gating is otherwise for writes
+  Four read exceptions: the adoption pulse charts on Goals (`canViewPulse`),
+  the `/wins` report (`canViewWins` — annual-ROI notes may carry
+  dollars, which never appear on open surfaces), Coach learnings
+  (`canViewCoachLearnings`), and the `/trash` of deleted records
+  (`canViewTrash`). The casebook and every live record's status stay open
+  to all. Deleting is soft (`deleted_at`): every read of `use_cases` must
+  filter it out, and nothing hard-deletes a record. Admin gating is otherwise for writes
   (drafting/editing posts, program controls); enforce it server-side, not
   just in nav.
 - Seeds (`pnpm db:seed`) are idempotent; demo data (`pnpm db:demo`) is

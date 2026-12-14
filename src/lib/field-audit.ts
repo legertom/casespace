@@ -47,6 +47,10 @@ export function describeFieldChange(
       if (fromValue === null) return `ROI scored: ${toValue}`;
       if (toValue === null) return `ROI measurement removed (was ${fromValue})`;
       return `ROI re-scored: ${toValue} (was ${fromValue})`;
+    case "trashed":
+      return toValue === "true"
+        ? "Moved to the trash"
+        : "Restored from the trash";
     default:
       return `${toValue === "true" ? "Gate met" : "Gate unmet"}: ${GATE_NAMES[field]}`;
   }

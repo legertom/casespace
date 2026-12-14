@@ -42,6 +42,15 @@ describe("field-change sentences", () => {
     );
   });
 
+  it("says when a record went into the trash and came back", () => {
+    expect(describeFieldChange("trashed", "false", "true")).toBe(
+      "Moved to the trash",
+    );
+    expect(describeFieldChange("trashed", "true", "false")).toBe(
+      "Restored from the trash",
+    );
+  });
+
   it("reads the ROI measurement arriving, changing, and going away", () => {
     const first = "20% in year one · payback about 10 months · 96 hours saved a year";
     const second = "35% in year one · payback about 9 months · 108 hours saved a year";

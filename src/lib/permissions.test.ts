@@ -3,6 +3,7 @@ import {
   canComment,
   canDownloadBackup,
   canCreateUseCase,
+  canDeleteUseCase,
   canEditUseCase,
   canLinkUseCases,
   canMoveUseCaseStatus,
@@ -11,6 +12,7 @@ import {
   canUseChat,
   canViewCoachLearnings,
   canViewPulse,
+  canViewTrash,
   offersLaunchButton,
   visibleHistoryNote,
 } from "./permissions";
@@ -50,6 +52,40 @@ describe("use case editing", () => {
  * they had no hand in. Which *transitions* they may make is canSetStatus's
  * question (domain.test.ts): pre-Qualified only, the gate stays Kate's.
  */
+describe("the trash", () => {
+  it("admins trash any record", () => {
+    expect(canDeleteUseCase({ id: "someone", role: "admin" }, uc)).toBe(true);
+  });
+
+  it("a record's own people trash it, whatever their writing role", () => {
+    for (const role of ["employee", "contributor"] as const) {
+      expect(canDeleteUseCase({ id: "creator", role }, uc)).toBe(true);
+      expect(canDeleteUseCase({ id: "owner", role }, uc)).toBe(true);
+      expect(canDeleteUseCase({ id: "author-1", role }, uc)).toBe(true);
+    }
+  });
+
+  it("nobody else does — not even an AI Lead, who may move any record", () => {
+    expect(canDeleteUseCase({ id: "stranger", role: "contributor" }, uc)).toBe(
+      false,
+    );
+    expect(canDeleteUseCase({ id: "stranger", role: "employee" }, uc)).toBe(
+      false,
+    );
+  });
+
+  it("viewers never, even on a record that names them", () => {
+    expect(canDeleteUseCase({ id: "owner", role: "viewer" }, uc)).toBe(false);
+  });
+
+  it("only admins see the trash or restore from it", () => {
+    expect(canViewTrash("admin")).toBe(true);
+    expect(canViewTrash("contributor")).toBe(false);
+    expect(canViewTrash("employee")).toBe(false);
+    expect(canViewTrash("viewer")).toBe(false);
+  });
+});
+
 describe("moving records through the pipeline", () => {
   it("admins and AI Leads move any record", () => {
     expect(canMoveUseCaseStatus({ id: "stranger", role: "admin" }, uc)).toBe(

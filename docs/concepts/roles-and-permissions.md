@@ -1,7 +1,7 @@
 ---
 title: Roles and permissions
 audience: everyone
-updated: 2026-10-02
+updated: 2026-12-14
 code:
   - src/lib/permissions.ts
   - src/lib/auth-provision.ts
@@ -38,13 +38,14 @@ are.
 **Every page is visible to every authenticated user.** What's New included.
 The casebook, every record, and every record's status stay open to all.
 
-There are exactly **three read exceptions**:
+There are exactly **four read exceptions**:
 
 | Surface | Helper | Why |
 |---|---|---|
 | Adoption pulse charts on Goals | `canViewPulse` | Survey readings, admin-only |
 | The Wins report | `canViewWins` | Annual-ROI notes may carry dollar figures, which never appear on an open surface |
 | Coach learnings | `canViewCoachLearnings` | Being measured is a different thing from being helped — see the helper's own note |
+| The [trash](../features/trash.md) | `canViewTrash` | Somebody deleted these on purpose; listing them to everyone would undo the delete for every purpose but the counts |
 
 Taking a [backup](../operations/backup.md) is admin-only as well
 (`canDownloadBackup`). It is not a fourth page of gated content — it is a
@@ -68,6 +69,7 @@ server-side in the actions, not just by hiding nav links.
 | Create a use case | — | ✅ | ✅ | ✅ |
 | Edit a record | — | own¹ | own¹ | any |
 | Move status among the first five | — | own¹ | own¹ | any |
+| Delete a record (to the trash) | — | own¹ | own¹ | any |
 | New records they own count toward the 45 / 15 | — | —³ | ✅ | —³ |
 | Link workflows | — | —² | ✅ | ✅ |
 | Unlink from a record they can edit | — | ✅ | ✅ | ✅ |
@@ -77,6 +79,7 @@ server-side in the actions, not just by hiding nav links.
 | Regenerate / edit What's New posts | — | — | — | ✅ |
 | See pulse charts, Wins, and Coach learnings | — | — | — | ✅ |
 | Download a backup | — | — | — | ✅ |
+| See the trash, restore from it | — | — | — | ✅ |
 
 ¹ "Own" means creator, named owner, or credited author (`canEditUseCase`).
 ² Employees are narrower than AI Leads here, and only here — see below.

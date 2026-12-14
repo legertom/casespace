@@ -1,0 +1,1 @@
+ALTER TYPE "public"."audited_field" ADD VALUE 'trashed';

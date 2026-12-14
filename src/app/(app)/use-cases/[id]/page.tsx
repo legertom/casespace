@@ -7,6 +7,7 @@ import {
   DEPARTMENT_LABELS,
 } from "@/lib/domain";
 import {
+  canDeleteUseCase,
   canEditUseCase,
   canLinkUseCases,
   canManageProgram,
@@ -156,8 +157,10 @@ export default async function UseCaseDetailPage({
               isAdmin={user.role === "admin"}
             />
 
-            {editable && (
-              <div className="border-t border-hairline pt-6">
+            {/* Last on the page on purpose: deleting means scrolling past
+                everything else first. */}
+            {canDeleteUseCase(sessionUser, ownership) && (
+              <div className="border-t border-hairline pt-10">
                 <DeleteUseCase id={uc.id} title={uc.title} />
               </div>
             )}

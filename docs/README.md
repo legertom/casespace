@@ -30,7 +30,7 @@ The rules everything else cites.
 | [Statuses](concepts/statuses.md) | The seven statuses, who can move what, the Qualified gate |
 | [Counting rules](concepts/counting-rules.md) | What the 45 and the 15 actually count, program vs community, and what "in flight" is |
 | [Gates and ROI evidence](concepts/gates-and-roi.md) | The four gates, the ROI checklist, why gaps warn but never block |
-| [Roles and permissions](concepts/roles-and-permissions.md) | Viewer / Employee / AI Lead / admin, the three read exceptions, the four deliberate ones |
+| [Roles and permissions](concepts/roles-and-permissions.md) | Viewer / Employee / AI Lead / admin, the four read exceptions, the four deliberate ones |
 | [Taxonomy](concepts/taxonomy.md) | Departments, approaches, sources, ratings, link kinds |
 | [People, roster, and ELT](concepts/people-and-elt.md) | Directory vs users vs roster vs ELT allocation |
 | [Look and feel](concepts/look-and-feel.md) | Clever's palette and type, the building blocks, swapping in the real fonts |
@@ -63,6 +63,7 @@ One doc per surface.
 | [Wins](features/wins.md) | `/wins` (admin-only) |
 | [MCP & API](features/profile.md) | `/profile` |
 | [Feedback](features/feedback.md) | `/feedback` |
+| [Deleting a use case, and the trash](features/trash.md) | `/trash` (admin-only), the delete panel on every record |
 | [View as](features/view-as.md) | admin preview |
 | [In-app documentation](features/documentation.md) | `/docs` |
 

@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, inArray, isNull, or, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { getDb, type DbTx } from "@/db/client";
 import {
   aiLeads,
@@ -38,9 +38,11 @@ import {
 } from "@/lib/domain";
 import {
   canCreateUseCase,
+  canDeleteUseCase,
   canEditUseCase,
   canMoveUseCaseStatus,
   canManageProgram,
+  canViewTrash,
 } from "@/lib/permissions";
 import { foldName } from "@/lib/people-match";
 import {
@@ -787,20 +789,71 @@ export async function setProgramMembership(
   });
 }
 
+/**
+ * Move a record to the trash. Soft: `deleted_at` is set and every read that
+ * filters on it (all of them — see db/scopes.ts) stops seeing the record, its
+ * links, and its notifications. Nothing is removed, so restoreUseCase brings
+ * all of it back.
+ *
+ * The audit row is the only record of who trashed it (see AUDITED_FIELDS),
+ * written in the same transaction. The update is conditional on the record
+ * still being alive, so a double-submit writes one row, not two.
+ */
 export async function softDeleteUseCase(
   actor: Actor,
   id: string,
 ): Promise<void> {
   const ownership = await getOwnership(id);
   if (!ownership) throw new NotFoundError("Use case not found.");
-  if (!canEditUseCase(actor, ownership)) {
+  if (!canDeleteUseCase(actor, ownership)) {
     throw new ForbiddenError(
       "You can only delete use cases you created, own, or authored.",
     );
   }
   const db = getDb();
-  await db
-    .update(useCases)
-    .set({ deletedAt: new Date() })
-    .where(eq(useCases.id, id));
+  await db.transaction(async (tx) => {
+    const trashed = await tx
+      .update(useCases)
+      .set({ deletedAt: new Date() })
+      .where(and(eq(useCases.id, id), isNull(useCases.deletedAt)))
+      .returning({ id: useCases.id });
+    if (trashed.length === 0) return;
+    await tx.insert(fieldChanges).values({
+      useCaseId: id,
+      field: "trashed",
+      fromValue: "false",
+      toValue: "true",
+      changedById: actor.id,
+    });
+  });
+}
+
+/**
+ * Bring a record back out of the trash, exactly as it was: same status, same
+ * links, same comments and credit. Admin-only (canViewTrash). Throws
+ * NotFoundError when the record isn't in the trash — already restored by
+ * another admin, or never trashed.
+ */
+export async function restoreUseCase(actor: Actor, id: string): Promise<void> {
+  if (!canViewTrash(actor.role)) {
+    throw new ForbiddenError("Only admins can restore from the trash.");
+  }
+  const db = getDb();
+  await db.transaction(async (tx) => {
+    const restored = await tx
+      .update(useCases)
+      .set({ deletedAt: null })
+      .where(and(eq(useCases.id, id), isNotNull(useCases.deletedAt)))
+      .returning({ id: useCases.id });
+    if (restored.length === 0) {
+      throw new NotFoundError("That use case isn't in the trash any more.");
+    }
+    await tx.insert(fieldChanges).values({
+      useCaseId: id,
+      field: "trashed",
+      fromValue: "true",
+      toValue: "false",
+      changedById: actor.id,
+    });
+  });
 }

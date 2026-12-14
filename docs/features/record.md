@@ -4,7 +4,7 @@ surface:
   - /use-cases/[id]
   - /use-cases/[id]/edit
 audience: everyone
-updated: 2026-12-13
+updated: 2026-12-14
 code:
   - src/components/record/record-impact.tsx
   - src/components/record/feature-toggle.tsx
@@ -33,6 +33,7 @@ code:
   - src/lib/permissions.ts
   - src/components/use-case-form.tsx
   - src/components/status-badge.tsx
+  - src/components/delete-use-case.tsx
   - src/lib/ready-to-confirm.ts
   - src/lib/roi-scored.ts
   - src/lib/field-audit.ts
@@ -246,9 +247,14 @@ incomplete ROI panel shows the gaps and proceeds anyway.
 | Move status (first five) | — | any record | any |
 | Link / unlink | — | any record | any |
 | Qualify / reject / confirm ROI | — | — | ✅ |
-| Delete | — | own | any |
+| Delete (to the trash) | — | own | any |
 
 "Own" means creator, named owner, or credited author.
+
+**Delete is the last thing on the page,** in a red panel below Activity, and
+it wants the word `delete` typed before it goes. The record moves to the
+admin-only trash, where an admin can restore it. See
+[deleting a use case, and the trash](trash.md).
 
 ## Program membership
 

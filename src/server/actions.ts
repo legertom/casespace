@@ -11,11 +11,13 @@ import {
   type UseCaseCreateInput,
   type UseCaseUpdateInput,
 } from "@/lib/use-case-input";
+import { DELETE_CONFIRMATION_WORD, isDeleteConfirmed } from "@/lib/trash";
 import { recordProposalEdit } from "./coach-events";
 import { failure, requireAdminActor } from "./guards";
 import {
   createUseCase,
   rejectAtQualifiedGate,
+  restoreUseCase,
   setProgramMembership,
   setStatus,
   softDeleteUseCase,
@@ -154,15 +156,45 @@ export async function rejectGateAction(
   return {};
 }
 
-export async function deleteUseCaseAction(id: string): Promise<ActionResult> {
+/**
+ * Move a record to the trash. `confirmation` is what the person typed in the
+ * box; the word is checked here as well as in the browser (lib/trash), so the
+ * delete needs it however the action is reached.
+ *
+ * Revalidates the whole app, not one path: a trashed record leaves the
+ * casebook, every count on the dashboard and home page, person profiles, the
+ * snapshot, and the records it was linked to.
+ */
+export async function deleteUseCaseAction(
+  id: string,
+  confirmation: string,
+): Promise<ActionResult> {
   const user = await requireUser();
+  if (!isDeleteConfirmed(confirmation)) {
+    return {
+      error: `Type "${DELETE_CONFIRMATION_WORD}" in the box to confirm. Nothing was deleted.`,
+    };
+  }
   try {
     await softDeleteUseCase({ id: user.id, role: user.role }, id);
   } catch (err) {
     return failure(err);
   }
-  revalidatePath("/use-cases");
+  revalidatePath("/", "layout");
   redirect("/use-cases");
+}
+
+/** Bring a record back from the trash. Admin-only; see restoreUseCase. */
+export async function restoreUseCaseAction(id: string): Promise<ActionResult> {
+  const gate = await requireAdminActor();
+  if (gate.denied) return gate.denied;
+  try {
+    await restoreUseCase({ id: gate.user.id, role: gate.user.role }, id);
+  } catch (err) {
+    return failure(err);
+  }
+  revalidatePath("/", "layout");
+  return {};
 }
 
 /**

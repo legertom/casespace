@@ -2,9 +2,9 @@
  * Permission rules — pure functions, unit-tested.
  *
  * Visibility rule: every page is visible to every authenticated user, with
- * three read exceptions — the adoption pulse charts on Goals (canViewPulse),
- * the Wins report (canViewWins), and Coach learnings
- * (canViewCoachLearnings). Taking a backup (canDownloadBackup) is admin-only
+ * four read exceptions — the adoption pulse charts on Goals (canViewPulse),
+ * the Wins report (canViewWins), Coach learnings (canViewCoachLearnings),
+ * and the Trash (canViewTrash). Taking a backup (canDownloadBackup) is admin-only
  * too: not a page of program content but a copy of all of it. The other
  * helpers govern writes (What's New
  * drafting/editing goes through canManageProgram-style admin checks in the
@@ -144,6 +144,35 @@ export function offersLaunchButton(
     statusRank(status) < statusRank("launched") &&
     canSetStatus(user.role, status, "launched")
   );
+}
+
+/**
+ * Who may move a record to the trash: admins on any record, and the record's
+ * own people (creator, named owner, or credited author) on theirs — the same
+ * people who can edit it, so "own" means one thing across the app. Viewers
+ * never.
+ *
+ * Deleting is a soft delete: the record leaves every list, count, and search,
+ * but stays in the database where an admin can restore it from the Trash
+ * (canViewTrash). That is why it can be this wide — nothing anyone does here
+ * is unrecoverable.
+ */
+export function canDeleteUseCase(
+  user: SessionUser,
+  uc: UseCaseOwnership,
+): boolean {
+  return canEditUseCase(user, uc);
+}
+
+/**
+ * The Trash page, and restoring a record from it, are admin-only — the fourth
+ * read exception. A trashed record is one somebody took out of the casebook
+ * on purpose; whether it comes back is a program decision, and listing
+ * trashed records to everyone would undo the delete for every purpose except
+ * the counts.
+ */
+export function canViewTrash(role: Role): boolean {
+  return role === "admin";
 }
 
 /** Only an admin can promote to (or demote from) Qualified — it records Kate's decision. */

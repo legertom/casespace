@@ -1,7 +1,7 @@
 ---
 title: Look and feel
 audience: everyone
-updated: 2026-12-13
+updated: 2026-12-14
 code:
   - src/app/globals.css
   - src/app/layout.tsx
@@ -43,6 +43,7 @@ and nowhere else.
 | `accent` / `accent-deep` | #1464ff / #0044cc | Clever Blue: buttons; the deep one for text links |
 | `highlight` / `highlight-deep` / `highlight-wash` | #f7931e / #b5500b / #fff3e6 | Confirmed positive ROI, and the hero's underline |
 | `flag` / `flag-wash` | #8f6a1e / #fdf6e7 | Errors, warnings and attention — amber, not alarm red |
+| `danger` / `danger-deep` / `danger-wash` | #b42318 / #8a1a12 / #fef3f2 | The delete panel on a record, and nothing else. Never a number or a status |
 | `st-*` | a blue ramp, then orange | Status dots, light to deep, confirmed in the highlight |
 
 Every text color clears WCAG AA (4.5:1) on `paper`, `surface` and `wash` —

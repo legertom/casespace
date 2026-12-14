@@ -425,6 +425,12 @@ export function roiGaps(uc: RoiFields): string[] {
  * arrive, change, or are removed — not one per ROI field, and never for the
  * prose around them. Until 2026-12-02 scoring a record left no trace in its
  * Activity at all. Appended last: array order is the Postgres enum order.
+ *
+ * `trashed` is the record going into the trash ("true") or coming back out
+ * ("false"). It is the only place who trashed a record is kept: use_cases
+ * holds only `deleted_at`, and the admin Trash page reads its "Deleted by"
+ * from here. A record trashed before 2026-12-14 has no row, so the page says
+ * when, not who.
  */
 export const AUDITED_FIELDS = [
   "in_program",
@@ -436,6 +442,7 @@ export const AUDITED_FIELDS = [
   "gate_adoption",
   "gate_owner",
   "roi",
+  "trashed",
 ] as const;
 export type AuditedField = (typeof AUDITED_FIELDS)[number];
 
